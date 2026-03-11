@@ -1,0 +1,508 @@
+Código OACI;Nome;Município;UF;Latitude;Longitude;Altitude;Tipo de Uso
+SSVI;Ângelo Ponzoni;VIDEIRA;SC;"26°59'59,0""S";"051°08'29,0""W";843 m;Público
+SBCN;Nelson Rodrigues Guimarães;CALDAS NOVAS;GO;"17°43'30,0""S";"048°36'23,0""W";703 m;Público
+SNUN;Unaí;UNAÍ;MG;"16°21'14,0""S";"046°55'37,0""W";600 m;Público
+SDFD;Coronel Aviador Carlos Orleans Guimarães;FERNANDÓPOLIS;SP;"20°16'36,0""S";"050°12'50,0""W";499 m;Público
+SBJE;Comandante Ariston Pessoa;CRUZ;CE;"02°54'24,0""S";"040°21'29,0""W";27 m;Público
+SWUD;Deputado Oswaldo Tolentino;CLÁUDIO;MG;"20°26'45,0""S";"044°48'47,0""W";820 m;Público
+SDBB;Bebedouro;BEBEDOURO;SP;"20°54'01,0""S";"048°28'25,0""W";592 m;Público
+SDKK;Mococa;MOCOCA;SP;"21°29'14,0""S";"047°02'02,0""W";651 m;Público
+SBTK;Tarauacá;TARAUACÁ;AC;"08°09'19,0""S";"070°46'59,0""W";192 m;Público
+SNAE;Arcoverde;ARCOVERDE;PE;"08°24'28,0""S";"037°05'18,0""W";648 m;Público
+SBVT;Eurico de Aguiar Salles;VITÓRIA;ES;"20°15'29,0""S";"040°17'11,0""W";3 m;Público
+SBVT;Eurico de Aguiar Salles;VITÓRIA;ES;"20°15'29,0""S";"040°17'11,0""W";3 m;Público
+SBBI;Bacacheri;CURITIBA;PR;"25°24'12,0""S";"049°14'01,0""W";932 m;Público
+SSRF;Castro Alves;CASTRO ALVES;BA;"12°46'04,0""S";"039°26'41,0""W";261 m;Público
+SBMK;Mário Ribeiro;MONTES CLAROS;MG;"16°42'22,0""S";"043°49'19,0""W";668 m;Público
+SWUA;São Miguel do Araguaia;SÃO MIGUEL DO ARAGUAIA;GO;"13°20'02,0""S";"050°12'21,0""W";384 m;Público
+SBAC;Aeroporto Regional de Canoa Quebrada Dragão do Mar;ARACATI;CE;"04°34'07,0""S";"037°48'17,0""W";36 m;Público
+SNTS;BRIGADEIRO FIRMINO AYRES;PATOS;PB;"07°02'16,0""S";"037°15'27,0""W";265 m;Público
+SSOG;Arapongas;ARAPONGAS;PR;"23°21'10,0""S";"051°29'30,0""W";794 m;Público
+SNQD;Sousa;SOUSA;PB;"06°47'08,0""S";"038°14'02,0""W";227 m;Público
+SWXM;Regional Orlando Villas Boas;MATUPÁ;MT;"10°10'12,0""S";"054°57'14,0""W";270 m;Público
+SNKF;Das Bandeirinhas;CONSELHEIRO LAFAIETE;MG;"20°44'19,0""S";"043°47'51,0""W";1057 m;Público
+SNGB;Gilbués;GILBUÉS;PI;"09°50'01,0""S";"045°22'02,0""W";450 m;Público
+SBPC;Embaixador Walther Moreira Salles;POÇOS DE CALDAS;MG;"21°50'33,0""S";"046°34'10,0""W";1261 m;Público
+SSRG;Aeroporto Estadual de Registro;REGISTRO;SP;"24°31'54,0""S";"047°50'25,0""W";25 m;Público
+SBTT;Tabatinga;TABATINGA;AM;"04°15'02,0""S";"069°56'16,0""W";80 m;Público
+SSKK;Capão da Canoa;CAPÃO DA CANOA;RS;"29°45'49,0""S";"050°02'13,0""W";10 m;Público
+SIBY;Lourival Nunes de Farias;MONTEIRO;PB;"07°52'42,0""S";"037°08'12,0""W";622 m;Público
+SSXX;Municipal João Winckler;XANXERÊ;SC;"26°52'30,0""S";"052°22'22,0""W";910 m;Público
+SBPL;Aeroporto Internacional Senador Nilo Coelho;PETROLINA;PE;"09°22'03,0""S";"040°33'49,0""W";384 m;Público
+SBJI;Ji-Paraná;JI-PARANÁ;RO;"10°52'14,0""S";"061°50'48,0""W";182 m;Público
+SNOX;Oriximiná;ORIXIMINÁ;PA;"01°42'49,0""S";"055°50'09,0""W";80 m;Público
+SNKR;Corrente;CORRENTE;PI;"10°27'07,0""S";"045°08'11,0""W";473 m;Público
+SSCL;Cassilândia;CASSILÂNDIA;MS;"19°08'49,0""S";"051°40'35,0""W";481 m;Público
+SSCR;Ruben Berta;MARECHAL CÂNDIDO RONDON;PR;"24°30'46,0""S";"054°03'17,0""W";421 m;Público
+SDAI;Americana;AMERICANA;SP;"22°45'19,0""S";"047°16'05,0""W";611 m;Público
+SBIC;Itacoatiara;ITACOATIARA;AM;"03°07'35,0""S";"058°28'54,0""W";43 m;Público
+SNGG;Bom Jesus do Gurguéia;BOM JESUS;PI;"09°03'34,0""S";"044°22'09,0""W";338 m;Público
+SNKN;Currais Novos;CURRAIS NOVOS;RN;"06°16'51,0""S";"036°32'25,0""W";367 m;Público
+SJGU;Araguatins;ARAGUATINS;TO;"05°41'09,0""S";"048°06'51,0""W";125 m;Público
+SSQC;Siqueira Campos;SIQUEIRA CAMPOS;PR;"23°40'29,0""S";"049°48'56,0""W";705 m;Público
+SSGA;Garibaldi;GARIBALDI;RS;"29°16'06,0""S";"051°31'56,0""W";680 m;Público
+SSRU;São Lourenço do Sul;SÃO LOURENÇO DO SUL;RS;"31°23'05,0""S";"052°01'57,0""W";27 m;Público
+SNED;Sócrates Rezende;CANAVIEIRAS;BA;"15°39'59,0""S";"038°57'19,0""W";6 m;Público
+SBCB;Cabo Frio;CABO FRIO;RJ;"22°55'15,0""S";"042°04'17,0""W";7 m;Público
+SSGB;Municipal de Guaratuba;GUARATUBA;PR;"25°52'50,0""S";"048°36'44,0""W";15 m;Público
+SBCD;Prefeito Dr. Carlos Alberto da Costa Neves;CAÇADOR;SC;"26°47'17,0""S";"050°56'24,0""W";1029 m;Público
+SBAR;Santa Maria;ARACAJU;SE;"10°59'07,0""S";"037°04'24,0""W";7 m;Público
+SBPG;Comandante Antônio Amilton Beraldo;PONTA GROSSA;PR;"25°11'04,0""S";"050°08'38,0""W";789 m;Público
+SWNK;Novo Campo;BOCA DO ACRE;AM;"08°50'05,0""S";"067°18'45,0""W";120 m;Público
+SNUI;Araçuaí;ARAÇUAÍ;MG;"16°51'07,0""S";"042°02'46,0""W";328 m;Público
+SNDC;Redenção;REDENÇÃO;PA;"08°01'52,0""S";"049°58'47,0""W";207 m;Público
+SSFL;João Pereira dos Santos Filho;FRONTEIRAS;PI;"07°06'00,0""S";"040°37'42,0""W";448 m;Público
+SBSJ;PROFESSOR URBANO ERNESTO STUMPF;SÃO JOSÉ DOS CAMPOS;SP;"23°13'44,0""S";"045°52'16,0""W";647 m;Público
+SBMA;João Corrêa da Rocha;MARABÁ;PA;"05°22'05,0""S";"049°08'17,0""W";109 m;Público
+SBMT;Campo de Marte;SÃO PAULO;SP;"23°30'24,0""S";"046°38'02,0""W";722 m;Público
+SDOV;Mozarlândia;MOZARLÂNDIA;GO;"14°46'08,0""S";"050°33'54,0""W";328 m;Público
+SDUN;Itaperuna;ITAPERUNA;RJ;"21°13'09,0""S";"041°52'33,0""W";110 m;Público
+SSWS;Caçapava do Sul;CAÇAPAVA DO SUL;RS;"30°32'59,0""S";"053°27'29,0""W";416 m;Público
+SDIG;Ibitinga;IBITINGA;SP;"21°44'50,0""S";"048°51'21,0""W";542 m;Público
+SWFX;São Félix do Araguaia;SÃO FÉLIX DO ARAGUAIA;MT;"11°37'57,0""S";"050°41'22,0""W";199 m;Público
+SDNH;Novo Horizonte;NOVO HORIZONTE;SP;"21°29'52,0""S";"049°14'04,0""W";465 m;Público
+SBBH;Pampulha - Carlos Drummond de Andrade;BELO HORIZONTE;MG;"19°51'07,0""S";"043°57'02,0""W";789 m;Público
+SBSI;Presidente João Batista Figueiredo;SINOP;MT;"11°53'06,0""S";"055°35'10,0""W";374 m;Público
+SNMZ;Porto de Moz;PORTO DE MOZ;PA;"01°44'29,0""S";"052°14'09,0""W";16 m;Público
+SWPZ;Ouriçanga de Abreu;POSSE;GO;"14°07'05,0""S";"046°20'43,0""W";841 m;Público
+SSKU;Lauro Antônio da Costa;CURITIBANOS;SC;"27°17'14,0""S";"050°36'14,0""W";978 m;Público
+SNWS;Crateús;CRATEÚS;CE;"05°12'40,0""S";"040°42'15,0""W";318 m;Público
+SNGX;Guaxupé;GUAXUPÉ;MG;"21°19'36,0""S";"046°43'49,0""W";849 m;Público
+SBPS;Porto Seguro;PORTO SEGURO;BA;"16°26'17,0""S";"039°04'40,0""W";51 m;Público
+SDJO;São Joaquim da Barra;SÃO JOAQUIM DA BARRA;SP;"20°35'36,0""S";"047°50'32,0""W";650 m;Público
+SDPY;Pirassununga;PIRASSUNUNGA;SP;"22°01'40,0""S";"047°25'18,0""W";683 m;Público
+SWCA;Carauari;CARAUARI;AM;"04°52'17,0""S";"066°53'51,0""W";108 m;Público
+SNMX;São Mateus;SÃO MATEUS;ES;"18°43'17,0""S";"039°50'01,0""W";30 m;Público
+SDLY;Armando Natali;MATÃO;SP;"21°37'27,0""S";"048°21'03,0""W";635 m;Público
+SNYE;Pinheiro;PINHEIRO;MA;"02°28'39,0""S";"045°06'18,0""W";20 m;Público
+SWEI;Eirunepé;EIRUNEPÉ;AM;"06°38'22,0""S";"069°52'47,0""W";122 m;Público
+SNHS;Santa Magalhães;SERRA TALHADA;PE;"08°03'41,0""S";"038°19'43,0""W";470 m;Público
+SBUG;Rubem Berta;URUGUAIANA;RS;"29°47'00,0""S";"057°02'13,0""W";78 m;Público
+SWVC;Vila Rica;VILA RICA;MT;"09°58'52,0""S";"051°08'26,0""W";254 m;Público
+SDNM;Brigadeiro Eduardo Gomes;NOVA MUTUM;MT;"13°49'16,0""S";"056°02'19,0""W";430 m;Público
+SSKS;Brigadeiro Nero Moura;CACHOEIRA DO SUL;RS;"30°00'08,0""S";"052°56'25,0""W";77 m;Público
+SWPK;Poconé;POCONÉ;MT;"16°16'18,0""S";"056°39'04,0""W";185 m;Público
+SIBU;JERÔNIMO SÉRGIO ROSADO MAIA;CATOLÉ DO ROCHA;PB;"06°21'45,0""S";"037°45'19,0""W";272 m;Público
+SWGI;Gurupi;GURUPI;TO;"11°44'22,0""S";"049°08'00,0""W";350 m;Público
+SWNQ;Niquelândia;NIQUELÂNDIA;GO;"14°26'11,0""S";"048°29'31,0""W";840 m;Público
+SNGD;Guadalupe;GUADALUPE;PI;"06°46'59,0""S";"043°34'51,0""W";180 m;Público
+SDTK;Paraty;PARATY;RJ;"23°13'26,0""S";"044°43'24,0""W";3 m;Público
+SSTB;Três Barras;TRÊS BARRAS;SC;"26°07'58,0""S";"050°18'35,0""W";780 m;Público
+SNAX;Marcelo Pires Halzhausen;ASSIS;SP;"22°38'19,0""S";"050°27'21,0""W";564 m;Público
+SWRO;Aeroclube de Rondônia;PORTO VELHO;RO;"08°47'39,0""S";"063°51'27,0""W";113 m;Público
+SBAE;Bauru/Arealva;BAURU;SP;"22°09'28,0""S";"049°04'06,0""W";598 m;Público
+SWDN;Dianópolis;DIANÓPOLIS;TO;"11°35'43,0""S";"046°50'52,0""W";736 m;Público
+SBSL;MARECHAL CUNHA MACHADO;SÃO LUÍS;MA;"02°35'13,0""S";"044°14'10,0""W";54 m;Público
+SBSG;Aeroporto Internacional do Rio Grande do Norte / São Gonçalo do Amarante - Governador Aluizio Alves;SÃO GONÇALO DO AMARANTE;RN;"05°46'08,0""S";"035°21'59,0""W";83 m;Público
+SBMD;Monte Dourado;ALMEIRIM;PA;"00°53'23,0""S";"052°36'08,0""W";206 m;Público
+SDWQ;Alenquer;ALENQUER;PA;"01°55'01,0""S";"054°43'22,0""W";31 m;Público
+SJ4Y;Morrinhos;MORRINHOS;GO;"17°45'42,0""S";"049°07'18,0""W";803 m;Público
+SWEK;Canarana;CANARANA;MT;"13°34'39,0""S";"052°16'05,0""W";398 m;Público
+SBRB;Plácido de Castro;RIO BRANCO;AC;"09°52'06,0""S";"067°53'53,0""W";193 m;Público
+SDVG;Domingos Pignatari;VOTUPORANGA;SP;"20°27'26,0""S";"050°00'09,0""W";511 m;Público
+SBCG;CAMPO GRANDE;CAMPO GRANDE;MS;"20°28'10,0""S";"054°40'13,0""W";559 m;Público
+SSNB;Ariosto da Riva;NAVIRAÍ;MS;"23°02'03,0""S";"054°10'40,0""W";406 m;Público
+SSVL;Telêmaco Borba;TELÊMACO BORBA;PR;"24°18'59,0""S";"050°39'08,0""W";796 m;Público
+SSSS;São Francisco do Sul;SÃO FRANCISCO DO SUL;SC;"26°13'16,0""S";"048°33'52,0""W";15 m;Público
+SWLC;General Leite de Castro;RIO VERDE;GO;"17°50'05,0""S";"050°57'22,0""W";751 m;Público
+SNPX;Pirapora;PIRAPORA;MG;"17°18'50,0""S";"044°51'31,0""W";551 m;Público
+SSOE;Hélio Wasum;DESCANSO;SC;"26°46'52,0""S";"053°30'12,0""W";665 m;Público
+SBGO;SANTA GENOVEVA/GOIÂNIA;GOIÂNIA;GO;"16°37'57,0""S";"049°13'16,0""W";747 m;Público
+SBGO;SANTA GENOVEVA/GOIÂNIA;GOIÂNIA;GO;"16°37'57,0""S";"049°13'16,0""W";747 m;Público
+SBGO;SANTA GENOVEVA/GOIÂNIA;GOIÂNIA;GO;"16°37'57,0""S";"049°13'16,0""W";747 m;Público
+SBGO;SANTA GENOVEVA/GOIÂNIA;GOIÂNIA;GO;"16°37'57,0""S";"049°13'16,0""W";747 m;Público
+SBTD;Luiz Dalcanale Filho;TOLEDO;PR;"24°41'07,0""S";"053°41'47,0""W";562 m;Público
+SSJI;Jardim;JARDIM;MS;"21°29'34,0""S";"056°09'09,0""W";321 m;Público
+SBPF;Lauro Kurtz;PASSO FUNDO;RS;"28°14'39,0""S";"052°19'42,0""W";725 m;Público
+SWPI;Parintins;PARINTINS;AM;"02°40'25,0""S";"056°46'39,0""W";25 m;Público
+SNRU;Caruaru;CARUARU;PE;"08°17'04,0""S";"036°00'39,0""W";576 m;Público
+SSLO;Attillio Accorsi;LOANDA;PR;"22°55'04,0""S";"053°08'59,0""W";470 m;Público
+SNQX;Quixadá;QUIXADÁ;CE;"04°58'44,0""S";"038°59'16,0""W";225 m;Público
+SJBY;João Silva;SANTA INÊS;MA;"03°39'16,0""S";"045°20'43,0""W";21 m;Público
+SBTU;Tucuruí;TUCURUÍ;PA;"03°46'37,0""S";"049°43'11,0""W";253 m;Público
+SNNE;Sebastião Carlos Leite;SÃO JOÃO NEPOMUCENO;MG;"21°32'32,0""S";"043°01'16,0""W";403 m;Público
+SSZR;Luis Alberto Lehr;SANTA ROSA;RS;"27°54'32,0""S";"054°31'20,0""W";309 m;Público
+SDTF;Tatuí;TATUÍ;SP;"23°19'55,0""S";"047°52'48,0""W";635 m;Público
+SBPO;AEROPORTO REGIONAL DE PATO BRANCO - PROFESSOR JUVENAL LOUREIRO CARDOSO;PATO BRANCO;PR;"26°13'02,0""S";"052°41'40,0""W";823 m;Público
+SNCA;Campo Belo;CAMPO BELO;MG;"20°53'33,0""S";"045°20'08,0""W";970 m;Público
+SBEK;Jacareacanga;JACAREACANGA;PA;"06°14'07,0""S";"057°46'33,0""W";90 m;Público
+SBDO;Dourados;DOURADOS;MS;"22°12'02,0""S";"054°55'32,0""W";458 m;Público
+SNSM;Salinópolis;SALINÓPOLIS;PA;"00°41'47,0""S";"047°20'12,0""W";36 m;Público
+SBVC;Glauber de Andrade Rocha;VITÓRIA DA CONQUISTA;BA;"14°54'28,0""S";"040°54'53,0""W";894 m;Público
+SNTI;Óbidos;ÓBIDOS;PA;"01°52'05,0""S";"055°30'52,0""W";100 m;Público
+SSKM;Campo Mourão;CAMPO MOURÃO;PR;"24°00'09,0""S";"052°21'25,0""W";574 m;Público
+SSPM;Porto Murtinho;PORTO MURTINHO;MS;"21°42'46,0""S";"057°52'45,0""W";132 m;Público
+SBIL;Bahia - Jorge Amado;ILHÉUS;BA;"14°48'54,0""S";"039°02'00,0""W";4 m;Público
+SDMH;Mirassol;MIRASSOL;SP;"20°48'26,0""S";"049°29'10,0""W";584 m;Público
+SWTP;SANTA ISABEL DO RIO NEGRO;SANTA ISABEL DO RIO NEGRO;AM;"00°22'43,0""S";"064°59'35,0""W";43 m;Público
+SNEB;Nagib Demachki;PARAGOMINAS;PA;"03°01'11,0""S";"047°18'59,0""W";135 m;Público
+SICB;Pedro Simões Pimenta;CUITÉ;PB;"06°29'15,0""S";"036°08'24,0""W";652 m;Público
+SNBA;Chafei Amsei;BARRETOS;SP;"20°35'08,0""S";"048°35'45,0""W";580 m;Público
+SSAN;João Galdino;ANDIRÁ;PR;"23°01'38,0""S";"050°13'37,0""W";490 m;Público
+SNBI;Bacabal;BACABAL;MA;"04°13'41,0""S";"044°49'11,0""W";21 m;Público
+SBFN;Fernando de Noronha;FERNANDO DE NORONHA;PE;"03°51'17,0""S";"032°25'42,0""W";58 m;Público
+SBZM;Presidente Itamar Franco;GOIANÁ;MG;"21°30'47,0""S";"043°10'23,0""W";412 m;Público
+SBCR;Corumbá Internacional;CORUMBÁ;MS;"19°00'43,0""S";"057°40'17,0""W";141 m;Público
+SBPP;Aeroporto Internacional de Ponta Porã;PONTA PORÃ;MS;"22°32'59,0""S";"055°42'11,0""W";657 m;Público
+SNPJ;Patrocínio;PATROCÍNIO;MG;"18°54'33,0""S";"046°58'58,0""W";985 m;Público
+SSCD;Chapadão do Sul;CHAPADÃO DO SUL;MS;"18°50'21,0""S";"052°29'17,0""W";818 m;Público
+SNMR;Maraú;MARAÚ;BA;"14°08'36,0""S";"039°00'24,0""W";9 m;Público
+SNAS;Três Marias;TRÊS MARIAS;MG;"18°13'30,0""S";"045°11'26,0""W";786 m;Público
+SNUB;Ubá;UBÁ;MG;"21°07'12,0""S";"042°53'01,0""W";317 m;Público
+SWKQ;Serra da Capivara/São Raimundo Nonato;SÃO RAIMUNDO NONATO;PI;"09°05'00,0""S";"042°38'41,0""W";415 m;Público
+SBML;Frank Miloye Milenkovich;MARÍLIA;SP;"22°11'49,0""S";"049°55'35,0""W";650 m;Público
+SBJP;Presidente Castro Pinto;BAYEUX;PB;"07°08'54,0""S";"034°57'01,0""W";66 m;Público
+SNBC;Barra do Corda;BARRA DO CORDA;MA;"05°30'09,0""S";"045°12'58,0""W";160 m;Público
+SBSN;Maestro Wilson Fonseca;SANTARÉM;PA;"02°25'29,0""S";"054°47'09,0""W";60 m;Público
+SBSN;Maestro Wilson Fonseca;SANTARÉM;PA;"02°25'29,0""S";"054°47'09,0""W";60 m;Público
+SDFX;Casa Nova;CASA NOVA;BA;"09°09'27,0""S";"040°56'15,0""W";405 m;Público
+SSFB;Paulo Abdala;FRANCISCO BELTRÃO;PR;"26°03'32,0""S";"053°03'48,0""W";644 m;Público
+SNLO;São Lourenço;SÃO LOURENÇO;MG;"22°05'27,0""S";"045°02'40,0""W";875 m;Público
+SNSG;Salgueiro;SALGUEIRO;PE;"08°02'48,0""S";"039°08'02,0""W";469 m;Público
+SSUV;José Cleto;UNIÃO DA VITÓRIA;PR;"26°13'55,0""S";"051°04'03,0""W";750 m;Público
+SSIR;Ibirubá;IBIRUBÁ;RS;"28°36'15,0""S";"053°04'43,0""W";457 m;Público
+SNGA;Guarapari;GUARAPARI;ES;"20°38'47,0""S";"040°29'30,0""W";9 m;Público
+SBMI;Maricá;MARICÁ;RJ;"22°55'05,0""S";"042°49'44,0""W";0 m;Público
+SDAM;Estadual de Campos Dos Amarais - Prefeito Francisco Amaral;CAMPINAS;SP;"22°51'33,0""S";"047°06'29,0""W";612 m;Público
+SJQN;Quirinópolis;QUIRINÓPOLIS;GO;"18°26'46,0""S";"050°24'33,0""W";586 m;Público
+SDH2;Porto Alegre do Norte;PORTO ALEGRE DO NORTE;MT;"10°55'05,0""S";"051°36'32,0""W";217 m;Público
+SBMQ;Alberto Alcolumbre;MACAPÁ;AP;"00°03'02,0""N";"051°04'20,0""W";17 m;Público
+SIZX;Juara Sul;JUARA;MT;"11°17'48,0""S";"057°32'56,0""W";302 m;Público
+SNIO;Cipó;CIPÓ;BA;"11°07'31,0""S";"038°29'13,0""W";223 m;Público
+SSRS;Barreirinhas;BARREIRINHAS;MA;"02°45'24,0""S";"042°48'12,0""W";12 m;Público
+SSUM;Orlando de Carvalho;UMUARAMA;PR;"23°47'57,0""S";"053°18'50,0""W";473 m;Público
+SJTS;Terra Santa;TERRA SANTA;PA;"02°04'22,0""S";"056°29'20,0""W";25 m;Público
+SNYU;ITURAMA;ITURAMA;MG;"19°43'02,0""S";"050°13'13,0""W";475 m;Público
+SDDN;Paulino Ribeiro de Andrade;ANDRADINA;SP;"20°55'30,0""S";"051°22'55,0""W";380 m;Público
+SSSZ;Sertanópolis;SERTANÓPOLIS;PR;"23°03'43,0""S";"051°00'50,0""W";361 m;Público
+SN6L;Dr. Luciano de Arruda Coelho;SOBRAL;CE;"03°36'53,0""S";"040°13'56,0""W";91 m;Público
+SBNF;Ministro Victor Konder;NAVEGANTES;SC;"26°52'43,0""S";"048°39'03,0""W";5 m;Público
+SBUF;Paulo Afonso;PAULO AFONSO;BA;"09°24'04,0""S";"038°15'04,0""W";269 m;Público
+SNMH;Pirenópolis;PIRENÓPOLIS;GO;"15°50'55,0""S";"048°58'58,0""W";784 m;Público
+SDCG;Senadora Eunice Michiles;SÃO PAULO DE OLIVENÇA;AM;"03°28'09,0""S";"068°55'16,0""W";102 m;Público
+SBLE;HORÁCIO DE MATTOS;LENÇÓIS;BA;"12°28'56,0""S";"041°16'37,0""W";506 m;Público
+SNGI;Aeródromo de Guanambi;GUANAMBI;BA;"14°12'29,0""S";"042°44'46,0""W";553 m;Público
+SSVN;Veranópolis;VERANÓPOLIS;RS;"28°56'08,0""S";"051°34'04,0""W";676 m;Público
+SNMJ;Maracás;MARACÁS;BA;"13°23'10,0""S";"040°27'58,0""W";962 m;Público
+SSGY;Guaíra;GUAÍRA;PR;"24°04'47,0""S";"054°11'17,0""W";271 m;Público
+SDCA;Capão Bonito;CAPÃO BONITO;SP;"24°02'01,0""S";"048°21'25,0""W";714 m;Público
+SDBA;Batatais;BATATAIS;SP;"20°52'37,0""S";"047°35'09,0""W";881 m;Público
+SNTF;Teixeira de Freitas;TEIXEIRA DE FREITAS;BA;"17°31'28,0""S";"039°40'06,0""W";105 m;Público
+SBKG;Presidente João Suassuna;CAMPINA GRANDE;PB;"07°16'09,0""S";"035°53'42,0""W";502 m;Público
+SBSP;SÃO PAULO/CONGONHAS - DEPUTADO FREITAS NOBRE;SÃO PAULO;SP;"23°37'34,0""S";"046°39'23,0""W";802 m;Público
+SSOI;Pederneiras;PEDERNEIRAS;SP;"22°18'26,0""S";"048°46'23,0""W";536 m;Público
+SDSC;Mário Pereira Lopes;SÃO CARLOS;SP;"21°52'35,0""S";"047°54'12,0""W";807 m;Público
+SBLO;Governador José Richa;LONDRINA;PR;"23°19'49,0""S";"051°08'12,0""W";569 m;Público
+SDRK;Rio Claro;RIO CLARO;SP;"22°25'54,0""S";"047°33'45,0""W";600 m;Público
+SNLN;Municipal de Linhares;LINHARES;ES;"19°21'19,0""S";"040°04'17,0""W";42 m;Público
+SBCJ;Carajás;PARAUAPEBAS;PA;"06°06'55,0""S";"050°00'05,0""W";629 m;Público
+SBME;Macaé;MACAÉ;RJ;"22°20'34,0""S";"041°45'50,0""W";2 m;Público
+SNSE;Sento Sé;SENTO SÉ;BA;"09°45'27,0""S";"041°51'18,0""W";398 m;Público
+SNIP;Itapetinga;ITAPETINGA;BA;"15°14'40,0""S";"040°16'38,0""W";270 m;Público
+SBFI;Cataratas;FOZ DO IGUAÇU;PR;"25°36'01,0""S";"054°29'06,0""W";240 m;Público
+SJOG;Ariquemes;ARIQUEMES;RO;"09°52'50,0""S";"063°02'50,0""W";142 m;Público
+SNLT;Paulistana;PAULISTANA;PI;"08°09'59,0""S";"041°09'14,0""W";360 m;Público
+SSCT;Engenheiro Gastão de Mesquita Filho;CIANORTE;PR;"23°41'30,0""S";"052°38'32,0""W";540 m;Público
+SSAK;Carlos Ruhl;CRUZ ALTA;RS;"28°39'31,0""S";"053°36'41,0""W";481 m;Público
+SNIE;Caetité;CAETITÉ;BA;"14°00'44,0""S";"042°29'38,0""W";976 m;Público
+SBBG;Comandante Gustavo Kraemer;BAGÉ;RS;"31°23'27,0""S";"054°06'35,0""W";186 m;Público
+SDZG;Pedro Teixeira Castelo Regional Tauá;TAUÁ;CE;"05°56'00,0""S";"040°17'51,0""W";444 m;Público
+SNFU;Frutal;FRUTAL;MG;"20°00'17,0""S";"048°57'32,0""W";549 m;Público
+SIBW;Conceição;CONCEIÇÃO;PB;"07°33'45,0""S";"038°29'51,0""W";370 m;Público
+SSST;Santiago;SANTIAGO;RS;"29°12'54,0""S";"054°50'30,0""W";441 m;Público
+SBCP;Bartolomeu Lisandro;CAMPOS DOS GOYTACAZES;RJ;"21°42'04,0""S";"041°18'28,0""W";17 m;Público
+SBFZ;Pinto Martins;FORTALEZA;CE;"03°46'33,0""S";"038°31'56,0""W";25 m;Público
+SNYB;Tito Teixeira;ITUIUTABA;MG;"19°00'05,0""S";"049°29'14,0""W";612 m;Público
+SNOE;Oeiras;OEIRAS;PI;"07°01'08,0""S";"042°10'02,0""W";250 m;Público
+SDBK;Tancredo de Almeida Neves;BOTUCATU;SP;"22°56'16,0""S";"048°28'05,0""W";888 m;Público
+SJAU;Araguacema;ARAGUACEMA;TO;"08°50'16,0""S";"049°33'28,0""W";207 m;Público
+SNPQ;Pesqueira;PESQUEIRA;PE;"08°22'29,0""S";"036°38'16,0""W";630 m;Público
+SBLJ;Lages;LAGES;SC;"27°46'56,0""S";"050°16'54,0""W";934 m;Público
+SNCP;Aeroporto Regional do Planalto Serrano;CORREIA PINTO;SC;"27°38'03,0""S";"050°21'30,0""W";880 m;Público
+SNFX;São Félix do Xingu;SÃO FÉLIX DO XINGU;PA;"06°38'29,0""S";"051°57'08,0""W";183 m;Público
+SSER;Erechim;ERECHIM;RS;"27°39'48,0""S";"052°16'19,0""W";761 m;Público
+SDTP;José Vicente Faria Lima;TUPÃ;SP;"21°53'24,0""S";"050°30'21,0""W";550 m;Público
+SBVH;Vilhena;VILHENA;RO;"12°41'40,0""S";"060°05'54,0""W";615 m;Público
+SBFL;Hercílio Luz;FLORIANÓPOLIS;SC;"27°40'13,0""S";"048°33'09,0""W";5 m;Público
+SWOB;Fonte Boa;FONTE BOA;AM;"02°31'57,0""S";"066°05'00,0""W";63 m;Público
+SBLP;Bom Jesus da Lapa;BOM JESUS DA LAPA;BA;"13°15'41,0""S";"043°24'27,0""W";443 m;Público
+SBUR;Mario de Almeida Franco;UBERABA;MG;"19°45'53,0""S";"047°57'58,0""W";809 m;Público
+SNIC;Irecê;IRECÊ;BA;"11°20'24,0""S";"041°50'49,0""W";784 m;Público
+SBAX;Romeu Zema;ARAXÁ;MG;"19°33'47,0""S";"046°57'38,0""W";998 m;Público
+SBCX;Hugo Cantergiani;CAXIAS DO SUL;RS;"29°11'53,0""S";"051°11'12,0""W";754 m;Público
+SIMK;Tenente Lund Pressoto;FRANCA;SP;"20°35'25,0""S";"047°22'57,0""W";1003 m;Público
+SSRZ;Dário Brasil Capoano de Oliveira;ROSÁRIO DO SUL;RS;"30°16'39,0""S";"054°55'31,0""W";102 m;Público
+SSNP;Nova Prata;NOVA PRATA;RS;"28°48'09,0""S";"051°36'15,0""W";690 m;Público
+SDIM;Dr. Antonio Ribeiro Nogueira Júnior;ITANHAÉM;SP;"24°09'53,0""S";"046°47'08,0""W";3 m;Público
+SNIT;Ibotirama;IBOTIRAMA;BA;"12°10'06,0""S";"043°13'21,0""W";422 m;Público
+SSTE;Torres;TORRES;RS;"29°24'54,0""S";"049°48'36,0""W";9 m;Público
+SBGM;Guajará-Mirim;GUAJARÁ-MIRIM;RO;"10°47'18,0""S";"065°16'54,0""W";146 m;Público
+SNMK;Mocambinho;JAÍBA;MG;"15°05'35,0""S";"043°58'45,0""W";450 m;Público
+SNUH;Piumhi;PIUMHI;MG;"20°26'20,0""S";"045°59'32,0""W";751 m;Público
+SNMA;Monte Alegre;MONTE ALEGRE;PA;"01°59'48,0""S";"054°04'17,0""W";99 m;Público
+SBCH;Serafin Enoss Bertaso;CHAPECÓ;SC;"27°08'02,0""S";"052°39'32,0""W";654 m;Público
+SDAE;São Pedro;SÃO PEDRO;SP;"22°35'01,0""S";"047°53'46,0""W";566 m;Público
+SNSI;Santa Maria do Suaçuí;SANTA MARIA DO SUAÇUÍ;MG;"18°11'55,0""S";"042°27'58,0""W";480 m;Público
+SDOU;Jornalista Benedito Pimentel;OURINHOS;SP;"22°58'25,0""S";"049°54'41,0""W";462 m;Público
+SNPY;São Sebastião do Paraíso;SÃO SEBASTIÃO DO PARAÍSO;MG;"20°56'54,0""S";"046°58'59,0""W";950 m;Público
+SN3Y;Novo Aeroporto de Bom Jesus da Lapa;BOM JESUS DA LAPA;BA;"13°16'21,0""S";"043°18'53,0""W";443 m;Público
+SWCB;Campos Belos;CAMPOS BELOS;GO;"13°00'25,0""S";"046°42'39,0""W";690 m;Público
+SBDN;Presidente Prudente;PRESIDENTE PRUDENTE;SP;"22°10'30,0""S";"051°25'28,0""W";452 m;Público
+SBJU;Orlando Bezerra de Menezes;JUAZEIRO DO NORTE;CE;"07°13'09,0""S";"039°16'10,0""W";409 m;Público
+SBAT;PILOTO OSVALDO MARQUES DIAS;ALTA FLORESTA;MT;"09°51'59,0""S";"056°06'18,0""W";289 m;Público
+SDNO;Nelson Garófalo;SÃO MANUEL;SP;"22°41'46,0""S";"048°34'34,0""W";734 m;Público
+SNBM;Cristiano Ferreira Varella;MURIAÉ;MG;"21°07'44,0""S";"042°22'01,0""W";270 m;Público
+SI68;Gelindo Stefanuto;CAMPO NOVO DO PARECIS;MT;"13°43'53,0""S";"057°53'30,0""W";593 m;Público
+SSEE;Regional do Vale do Taquari;ESTRELA;RS;"29°27'12,0""S";"051°56'03,0""W";32 m;Público
+SSSC;Santa Cruz do Sul;SANTA CRUZ DO SUL;RS;"29°41'03,0""S";"052°24'44,0""W";199 m;Público
+SSIQ;Itaqui;ITAQUI;RS;"29°10'19,0""S";"056°32'18,0""W";84 m;Público
+SWXV;Xavantina;NOVA XAVANTINA;MT;"14°41'27,0""S";"052°20'57,0""W";316 m;Público
+SNVS;Breves;BREVES;PA;"01°38'11,0""S";"050°26'36,0""W";30 m;Público
+SSCP;Francisco Lacerda Júnior;CORNÉLIO PROCÓPIO;PR;"23°09'09,0""S";"050°36'09,0""W";567 m;Público
+SNVI;Mello Viana;TRÊS CORAÇÕES;MG;"21°47'21,0""S";"045°16'05,0""W";976 m;Público
+SSCI;Coxim;COXIM;MS;"18°28'53,0""S";"054°42'57,0""W";294 m;Público
+SDMO;Monte Alto;MONTE ALTO;SP;"21°15'29,0""S";"048°31'27,0""W";750 m;Público
+SBRJ;Santos Dumont;RIO DE JANEIRO;RJ;"22°54'36,0""S";"043°09'45,0""W";3 m;Público
+SBCI;Brigadeiro Lysias Augusto Rodrigues;CAROLINA;MA;"07°19'14,0""S";"047°27'31,0""W";172 m;Público
+SWCQ;Costa Marques;COSTA MARQUES;RO;"12°25'18,0""S";"064°15'06,0""W";169 m;Público
+SSAQ;Aeroclube de Passo Fundo;PASSO FUNDO;RS;"28°15'02,0""S";"052°31'00,0""W";600 m;Público
+SWMW;Maués;MAUÉS;AM;"03°22'19,0""S";"057°43'29,0""W";21 m;Público
+SNJP;João Pinheiro;JOÃO PINHEIRO;MG;"17°47'15,0""S";"046°07'13,0""W";911 m;Público
+SSLG;São Luiz Gonzaga;SÃO LUIZ GONZAGA;RS;"28°22'35,0""S";"055°02'15,0""W";200 m;Público
+SNWC;Camocim;CAMOCIM;CE;"02°53'45,0""S";"040°51'32,0""W";14 m;Público
+SNQU;Mucugê;MUCUGÊ;BA;"13°01'54,0""S";"041°26'40,0""W";1055 m;Público
+SWFN;Flores;MANAUS;AM;"03°04'22,0""S";"060°01'16,0""W";62 m;Público
+SSGW;Manoel Ribas;GOIOERÊ;PR;"24°13'11,0""S";"053°02'38,0""W";491 m;Público
+SNJQ;Jequitinhonha;JEQUITINHONHA;MG;"16°26'29,0""S";"041°02'14,0""W";234 m;Público
+SNKD;Conceição do Mato Dentro;CONCEIÇÃO DO MATO DENTRO;MG;"19°01'07,0""S";"043°26'07,0""W";668 m;Público
+SSSG;São Gabriel;SÃO GABRIEL;RS;"30°20'42,0""S";"054°16'04,0""W";145 m;Público
+SDCO;Sorocaba;SOROCABA;SP;"23°28'40,0""S";"047°29'24,0""W";635 m;Público
+SSCN;Canela;CANELA;RS;"29°22'14,0""S";"050°49'56,0""W";827 m;Público
+SBHT;Altamira;ALTAMIRA;PA;"03°15'03,0""S";"052°15'08,0""W";112 m;Público
+SWNS;Anápolis;ANÁPOLIS;GO;"16°21'45,0""S";"048°55'41,0""W";1112 m;Público
+SNMN;Minas Novas;MINAS NOVAS;MG;"17°15'50,0""S";"042°32'21,0""W";825 m;Público
+SNLI;Abaeté;ABAETÉ;MG;"19°09'21,0""S";"045°29'42,0""W";664 m;Público
+SSNQ;Nioaque;NIOAQUE;MS;"21°11'04,0""S";"055°49'52,0""W";202 m;Público
+SSNH;Novo Hamburgo;NOVO HAMBURGO;RS;"29°41'57,0""S";"051°04'55,0""W";15 m;Público
+SDIY;João Durval Carneiro;FEIRA DE SANTANA;BA;"12°12'02,0""S";"038°54'23,0""W";238 m;Público
+SDLP;Municipal José Boso;LENÇÓIS PAULISTA;SP;"22°34'42,0""S";"048°46'28,0""W";621 m;Público
+SDPD;Pindamonhangaba;PINDAMONHANGABA;SP;"22°56'38,0""S";"045°25'55,0""W";574 m;Público
+SNRX;Riachão;RIACHÃO;MA;"07°20'47,0""S";"046°37'39,0""W";400 m;Público
+SSKZ;Carazinho;CARAZINHO;RS;"28°19'18,0""S";"052°49'00,0""W";590 m;Público
+SSIE;Teruel Ipanema Estância;CAMPO GRANDE;MS;"20°36'14,0""S";"054°35'43,0""W";528 m;Público
+SBPV;Governador Jorge Teixeira de Oliveira;PORTO VELHO;RO;"08°42'49,0""S";"063°54'10,0""W";90 m;Público
+SBPV;Governador Jorge Teixeira de Oliveira;PORTO VELHO;RO;"08°42'49,0""S";"063°54'10,0""W";90 m;Público
+SWWA;Porangatu;PORANGATU;GO;"13°24'16,0""S";"049°09'26,0""W";366 m;Público
+SJVO;Aragarças;ARAGARÇAS;GO;"15°53'58,0""S";"052°14'27,0""W";323 m;Público
+SNRZ;Oliveira;OLIVEIRA;MG;"20°42'52,0""S";"044°51'55,0""W";1015 m;Público
+SSKW;Cacoal;CACOAL;RO;"11°29'44,0""S";"061°27'03,0""W";249 m;Público
+SDLL;Yolanda Penteado;LEME;SP;"22°13'33,0""S";"047°22'51,0""W";627 m;Público
+SWTY;Taguatinga;TAGUATINGA;TO;"12°26'06,0""S";"046°24'01,0""W";597 m;Público
+SWLB;Lábrea;LÁBREA;AM;"07°16'44,0""S";"064°46'10,0""W";74 m;Público
+SNOF;Ouro Fino;OURO FINO;MG;"22°17'50,0""S";"046°23'33,0""W";857 m;Público
+SDRS;Resende;;;"22°28'43,0""S";"044°28'54,0""W";402 m;Público
+SDGC;Garça;GARÇA;SP;"22°11'01,0""S";"049°39'22,0""W";664 m;Público
+SBJD;Comandante Rolim Adolfo Amaro;JUNDIAÍ;SP;"23°10'54,0""S";"046°56'37,0""W";753 m;Público
+SBEG;Eduardo Gomes;MANAUS;AM;"03°02'28,0""S";"060°03'02,0""W";80 m;Público
+SSLT;Gaudêncio Machado Ramos;ALEGRETE;RS;"29°48'45,0""S";"055°53'36,0""W";125 m;Público
+SBJF;Francisco de Assis;JUIZ DE FORA;MG;"21°47'35,0""S";"043°23'08,0""W";911 m;Público
+SWPY;Primavera do Leste;PRIMAVERA DO LESTE;MT;"15°33'45,0""S";"054°19'50,0""W";655 m;Público
+SSQP;Monte Santo;MONTE SANTO;BA;"10°27'55,0""S";"039°17'10,0""W";442 m;Público
+SWBE;WALFRIDO SALMITO DE ALMEIDA;SÃO BENEDITO;CE;"04°02'34,0""S";"040°53'38,0""W";884 m;Público
+SSAB;Moisés Lupion;IBAITI;PR;"23°45'46,0""S";"050°15'47,0""W";636 m;Público
+SWBC;Barcelos;BARCELOS;AM;"00°58'52,0""S";"062°55'10,0""W";34 m;Público
+SNCS;Campos Sales;CAMPOS SALES;CE;"07°03'06,0""S";"040°21'30,0""W";615 m;Público
+SSKG;Estância Santa Maria;CAMPO GRANDE;MS;"20°30'20,0""S";"054°31'29,0""W";618 m;Público
+SSIJ;Ijuí;IJUÍ;RS;"28°22'07,0""S";"053°50'47,0""W";365 m;Público
+SWBG;André Antônio Maggi;PONTES E LACERDA;MT;"15°11'36,0""S";"059°23'07,0""W";247 m;Público
+SSEP;São Sepé;SÃO SEPÉ;RS;"30°10'56,0""S";"053°34'46,0""W";153 m;Público
+SDKJ;Formosa do Rio Preto;FORMOSA DO RIO PRETO;BA;"11°01'16,0""S";"045°11'14,0""W";511 m;Público
+SBKP;Viracopos;CAMPINAS;SP;"23°00'25,0""S";"047°08'04,0""W";661 m;Público
+SDJV;Municipal de São João da Boa Vista;SÃO JOÃO DA BOA VISTA;SP;"22°01'00,0""S";"046°50'26,0""W";762 m;Público
+SWIQ;Aeroporto Municipal José Caires de Oliveira;MINAÇU;GO;"13°32'57,0""S";"048°11'44,0""W";427 m;Público
+SNAP;Janaúba;JANAÚBA;MG;"15°43'55,0""S";"043°19'23,0""W";532 m;Público
+SBPB;Prefeito Doutor João Silva Filho;PARNAÍBA;PI;"02°53'36,0""S";"041°43'49,0""W";7 m;Público
+SDTI;Tupi Paulista;TUPI PAULISTA;SP;"21°23'35,0""S";"051°35'56,0""W";365 m;Público
+SWKO;Coari;COARI;AM;"04°08'03,0""S";"063°07'57,0""W";40 m;Público
+SNCZ;Ponte Nova;PONTE NOVA;MG;"20°24'11,0""S";"042°55'00,0""W";572 m;Público
+SBSO;Regional de Sorriso Adolino Bedin;SORRISO;MT;"12°28'22,0""S";"055°40'08,0""W";386 m;Público
+SDTB;Atibaia;ATIBAIA;SP;"23°07'42,0""S";"046°34'29,0""W";797 m;Público
+SNEE;Vacaria Novo;VACARIA;RS;"28°25'55,0""S";"051°01'22,0""W";914 m;Público
+SDUB;Estadual Gastão Madeira;UBATUBA;SP;"23°26'29,0""S";"045°04'34,0""W";3 m;Público
+SNJR;Prefeito Octávio de Almeida Neves;SÃO JOÃO DEL REI;MG;"21°05'08,0""S";"044°13'31,0""W";945 m;Público
+SSPT;Brasílio Marques;PALOTINA;PR;"24°20'36,0""S";"053°49'43,0""W";373 m;Público
+SSLN;Helmuth Baungartem;LONTRAS;SC;"27°09'35,0""S";"049°32'34,0""W";334 m;Público
+SNJM;Elias Breder;MANHUAÇU;MG;"20°15'35,0""S";"042°11'02,0""W";829 m;Público
+SNPC;Picos;PICOS;PI;"07°03'41,0""S";"041°31'33,0""W";335 m;Público
+SJZA;Pedro Vieira Moreira;CAJAZEIRAS;PB;"06°52'58,0""S";"038°36'57,0""W";335 m;Público
+SBJA;Regional Sul;JAGUARUNA;SC;"28°40'31,0""S";"049°03'34,0""W";35 m;Público
+SWBR;Borba;BORBA;AM;"04°24'22,0""S";"059°36'09,0""W";30 m;Público
+SNRP;Rio Paranaíba;RIO PARANAÍBA;MG;"19°12'45,0""S";"046°14'26,0""W";1145 m;Público
+SSBV;Bela Vista;BELA VISTA;MS;"22°04'56,0""S";"056°32'18,0""W";235 m;Público
+SBNM;Santo Ângelo;SANTO ÂNGELO;RS;"28°16'54,0""S";"054°10'06,0""W";322 m;Público
+SBRP;Leite Lopes;RIBEIRÃO PRETO;SP;"21°08'11,0""S";"047°46'36,0""W";550 m;Público
+SDIV;Ituverava;ITUVERAVA;SP;"20°22'31,0""S";"047°46'07,0""W";623 m;Público
+SDRR;Avaré-Arandu;AVARÉ;SP;"23°05'32,0""S";"048°59'14,0""W";798 m;Público
+SNVD;Santa Maria da Vitória;SANTA MARIA DA VITÓRIA;BA;"13°24'17,0""S";"044°13'23,0""W";465 m;Público
+SBJR;Jacarepaguá - Roberto Marinho;RIO DE JANEIRO;RJ;"22°59'15,0""S";"043°22'12,0""W";3 m;Público
+SWKC;Cáceres;CÁCERES;MT;"16°02'33,0""S";"057°37'48,0""W";151 m;Público
+SSQT;Castro;CASTRO;PR;"24°48'27,0""S";"049°57'34,0""W";1010 m;Público
+SBGR;Guarulhos - Governador André Franco Montoro;GUARULHOS;SP;"23°26'08,0""S";"046°28'23,0""W";750 m;Público
+SBAA;Conceição do Araguaia;CONCEIÇÃO DO ARAGUAIA;PA;"08°20'55,0""S";"049°18'11,0""W";199 m;Público
+SWJW;Jataí;JATAÍ;GO;"17°49'48,0""S";"051°46'31,0""W";771 m;Público
+SWHP;Frederico Carlos Müller;ÁGUA BOA;MT;"14°01'11,0""S";"052°09'07,0""W";450 m;Público
+SDPV;Presidente Venceslau;PRESIDENTE VENCESLAU;SP;"21°53'36,0""S";"051°53'04,0""W";445 m;Público
+SSGG;Aeroporto Regional de Guarapuava - Tancredo Thomás de Faria;GUARAPUAVA;PR;"25°23'18,0""S";"051°31'25,0""W";1065 m;Público
+SSHZ;Walter Bündchen;HORIZONTINA;RS;"27°38'18,0""S";"054°20'20,0""W";310 m;Público
+SSMJ;Maracaju;MARACAJU;MS;"21°38'02,0""S";"055°08'42,0""W";390 m;Público
+SNNU;Nanuque;NANUQUE;MG;"17°49'23,0""S";"040°19'47,0""W";200 m;Público
+SBTG;Três Lagoas;TRÊS LAGOAS;MS;"20°45'05,0""S";"051°40'49,0""W";323 m;Público
+SWCZ;Ceres;CERES;GO;"15°20'38,0""S";"049°36'16,0""W";598 m;Público
+SNQV;Curvelo;CURVELO;MG;"18°44'58,0""S";"044°27'29,0""W";672 m;Público
+SNSS;Salinas;SALINAS;MG;"16°12'30,0""S";"042°19'19,0""W";763 m;Público
+SBDB;Aeródromo Público de Bonito;BONITO;MS;"21°14'50,0""S";"056°27'09,0""W";334 m;Público
+SBMG;SÍLVIO NAME JÚNIOR;MARINGÁ;PR;"23°28'35,0""S";"052°01'04,0""W";549 m;Público
+SWYN;Apuí;APUÍ;AM;"07°10'20,0""S";"059°50'20,0""W";60 m;Público
+SSPG;Santos Dumont;PARANAGUÁ;PR;"25°32'25,0""S";"048°31'52,0""W";11 m;Público
+SBRD;Rondonópolis - Maestro Marinho Franco;RONDONÓPOLIS;MT;"16°35'17,0""S";"054°43'18,0""W";447 m;Público
+SSMR;Manoel Ribas;MANOEL RIBAS;PR;"24°31'46,0""S";"051°39'06,0""W";886 m;Público
+SBMO;Zumbi dos Palmares;MACEIÓ;AL;"09°30'39,0""S";"035°47'30,0""W";118 m;Público
+SDET;Tietê;TIETÊ;SP;"23°06'17,0""S";"047°43'28,0""W";501 m;Público
+SNBZ;Paramirim;PARAMIRIM;BA;"13°29'26,0""S";"042°13'45,0""W";639 m;Público
+SWFR;Formosa;FORMOSA;GO;"15°33'22,0""S";"047°20'41,0""W";973 m;Público
+SBMY;Manicoré;MANICORÉ;AM;"05°48'40,0""S";"061°16'42,0""W";53 m;Público
+SSAE;Arroio Grande;ARROIO GRANDE;RS;"32°13'45,0""S";"053°03'21,0""W";49 m;Público
+SSPL;Palmeira das Missões;PALMEIRA DAS MISSÕES;RS;"27°54'06,0""S";"053°19'48,0""W";613 m;Público
+SDAD;Everaldo Moraes Barreto;ADAMANTINA;SP;"21°41'46,0""S";"051°05'47,0""W";425 m;Público
+SWTO;Paraíso do Tocantins;PARAÍSO DO TOCANTINS;TO;"10°10'26,0""S";"048°55'58,0""W";353 m;Público
+SNBX;Barra;BARRA;BA;"11°04'52,0""S";"043°08'51,0""W";389 m;Público
+SSCB;Municipal de Casa Branca;CASA BRANCA;SP;"21°47'17,0""S";"047°03'20,0""W";712 m;Público
+SBAU;Araçatuba;ARAÇATUBA;SP;"21°08'39,0""S";"050°25'35,0""W";414 m;Público
+SBJH;São Paulo Catarina Aeroporto Executivo;SÃO ROQUE;SP;"23°25'37,0""S";"047°09'57,0""W";777 m;Público
+SBJH;São Paulo Catarina Aeroporto Executivo;SÃO ROQUE;SP;"23°25'37,0""S";"047°09'57,0""W";777 m;Público
+SBJV;Lauro Carneiro de Loyola;JOINVILLE;SC;"26°13'23,0""S";"048°47'52,0""W";5 m;Público
+SNTO;Juscelino Kubitscheck;TEÓFILO OTONI;MG;"17°53'27,0""S";"041°30'54,0""W";480 m;Público
+SNIB;Itaberaba;ITABERABA;BA;"12°29'59,0""S";"040°16'13,0""W";283 m;Público
+SSIM;Forquilhinha-Criciúma;FORQUILHINHA;SC;"28°43'33,0""S";"049°25'29,0""W";28 m;Público
+SNFO;Formiga;FORMIGA;MG;"20°23'41,0""S";"045°28'59,0""W";1017 m;Público
+SWXQ;Lins;LINS;SP;"21°39'46,0""S";"049°43'52,0""W";480 m;Público
+SDAA;Araras;ARARAS;SP;"22°20'13,0""S";"047°21'30,0""W";685 m;Público
+SSEZ;Espumoso;ESPUMOSO;RS;"28°44'17,0""S";"052°51'20,0""W";390 m;Público
+SNBR;Dom Ricardo Weberberger;BARREIRAS;BA;"12°04'45,0""S";"045°00'34,0""W";747 m;Público
+SDUQ;Paraguaçu Paulista;PARAGUAÇU PAULISTA;SP;"22°25'37,0""S";"050°36'25,0""W";486 m;Público
+SWJN;Juína;JUÍNA;MT;"11°25'10,0""S";"058°42'36,0""W";330 m;Público
+SNTQ;Buritirama;BURITIRAMA;BA;"10°43'18,0""S";"043°39'13,0""W";499 m;Público
+SSPI;Edu Chaves;PARANAVAÍ;PR;"23°05'24,0""S";"052°29'19,0""W";474 m;Público
+SBGW;Guaratinguetá;GUARATINGUETÁ;SP;"22°47'30,0""S";"045°12'16,0""W";537 m;Público
+SBTC;UNA/COMANDATUBA;UNA;BA;"15°21'12,0""S";"038°59'50,0""W";7 m;Público
+SNZA;Pouso Alegre;POUSO ALEGRE;MG;"22°17'20,0""S";"045°55'10,0""W";885 m;Público
+SNVC;Viçosa;VIÇOSA;MG;"20°44'42,0""S";"042°50'29,0""W";659 m;Público
+SDBY;Bariri;BARIRI;SP;"22°04'09,0""S";"048°42'23,0""W";493 m;Público
+SNPU;COMANDANTE VIRGILIO BORIM;PARAGUAÇU;MG;"21°33'41,0""S";"045°45'17,0""W";898 m;Público
+SDEP;Geraldo Moacir Bordon;PRESIDENTE EPITÁCIO;SP;"21°46'30,0""S";"052°08'37,0""W";297 m;Público
+SNCT;Caratinga;UBAPORANGA;MG;"19°43'31,0""S";"042°06'44,0""W";599 m;Público
+SNAB;Araripina;ARARIPINA;PE;"07°35'11,0""S";"040°32'07,0""W";740 m;Público
+SWKT;Catalão;CATALÃO;GO;"18°13'01,0""S";"047°53'58,0""W";802 m;Público
+SWME;Mineiros;MINEIROS;GO;"17°33'05,0""S";"052°33'24,0""W";843 m;Público
+SDVE;Vera Cruz;VERA CRUZ;SP;"22°13'49,0""S";"049°49'01,0""W";640 m;Público
+SBFS;Farol de São Tomé;CAMPOS DOS GOYTACAZES;RJ;"22°01'50,0""S";"041°04'07,0""W";2 m;Público
+SSAP;Capitão João Busse;APUCARANA;PR;"23°36'44,0""S";"051°23'06,0""W";800 m;Público
+SNAR;Cirilo Queiróz;ALMENARA;MG;"16°09'57,0""S";"040°41'03,0""W";195 m;Público
+SBTB;Trombetas;ORIXIMINÁ;PA;"01°29'23,0""S";"056°23'49,0""W";51 m;Público
+SNIU;Ipiaú;IPIAÚ;BA;"14°10'24,0""S";"039°41'03,0""W";132 m;Público
+SDDR;Dracena;DRACENA;SP;"21°27'38,0""S";"051°36'25,0""W";372 m;Público
+SWPG;Porto dos Gaúchos;PORTO DOS GAÚCHOS;MT;"11°32'24,0""S";"057°22'41,0""W";400 m;Público
+SDMJ;Mogi Mirim;MOGI MIRIM;SP;"22°24'39,0""S";"046°54'20,0""W";695 m;Público
+SNDT;JUSCELINO KUBITSCHEK;DIAMANTINA;MG;"18°13'56,0""S";"043°39'01,0""W";1356 m;Público
+SDPN;Penápolis;PENÁPOLIS;SP;"21°24'36,0""S";"050°02'01,0""W";412 m;Público
+SBPA;Salgado Filho;PORTO ALEGRE;RS;"29°59'41,0""S";"051°10'16,0""W";4 m;Público
+SSCK;Olavo Cecco Rigon;CONCÓRDIA;SC;"27°10'50,0""S";"052°03'04,0""W";751 m;Público
+SNJB;Jacobina;JACOBINA;BA;"11°09'47,0""S";"040°33'12,0""W";489 m;Público
+SNFE;Comandante Paschoal Patrocínio Filho;ALFENAS;MG;"21°25'53,0""S";"045°55'56,0""W";881 m;Público
+SWPR;Pires do Rio;PIRES DO RIO;GO;"17°19'08,0""S";"048°20'07,0""W";781 m;Público
+SBBV;Atlas Brasil Cantanhede;BOA VISTA;RR;"02°50'29,0""N";"060°41'32,0""W";84 m;Público
+SDJC;Jaboticabal;JABOTICABAL;SP;"21°13'51,0""S";"048°17'08,0""W";615 m;Público
+SBSR;Professor Eriberto Manoel Reino;SÃO JOSÉ DO RIO PRETO;SP;"20°49'02,0""S";"049°24'25,0""W";544 m;Público
+SBAQ;Bartolomeu de Gusmão;ARARAQUARA;SP;"21°48'43,0""S";"048°07'59,0""W";711 m;Público
+SWUZ;Brigadeiro Araripe Macedo;LUZIÂNIA;GO;"16°15'42,0""S";"047°58'07,0""W";996 m;Público
+SNXB;Caxambu;CAXAMBU;MG;"21°55'03,0""S";"044°58'10,0""W";865 m;Público
+SJRG;Regional de Rio Grande;RIO GRANDE;RS;"32°05'01,0""S";"052°10'04,0""W";6 m;Público
+SSJA;Santa Terezinha;JOAÇABA;SC;"27°10'22,0""S";"051°33'06,0""W";776 m;Público
+SNKI;AERÓDROMO DE CACHOEIRO DE ITAPEMIRIM;CACHOEIRO DE ITAPEMIRIM;ES;"20°50'07,0""S";"041°11'11,0""W";78 m;Público
+SWGN;Araguaína;ARAGUAÍNA;TO;"07°13'42,0""S";"048°14'27,0""W";235 m;Público
+SNZR;Pedro Rabelo de Souza;PARACATU;MG;"17°14'34,0""S";"046°52'59,0""W";730 m;Público
+SWDM;Diamantino;DIAMANTINO;MT;"14°22'36,0""S";"056°24'02,0""W";469 m;Público
+SNPA;Pará de Minas;PARÁ DE MINAS;MG;"19°50'33,0""S";"044°36'03,0""W";839 m;Público
+SILC;AEROPORTO MUNICIPAL BOM FUTURO;LUCAS DO RIO VERDE;MT;"13°02'16,0""S";"055°57'01,0""W";414 m;Público
+SBGL;RIO DE JANEIRO/GALEÃO – ANTÔNIO CARLOS JOBIM;RIO DE JANEIRO;RJ;"22°48'36,0""S";"043°15'02,0""W";9 m;Público
+SSBL;Blumenau;BLUMENAU;SC;"26°49'54,0""S";"049°05'37,0""W";18 m;Público
+SDPW;Pedro Morganti;PIRACICABA;SP;"22°42'43,0""S";"047°37'05,0""W";584 m;Público
+SBTF;Prefeito Orlando Marinho;TEFÉ;AM;"03°22'49,0""S";"064°43'31,0""W";57 m;Público
+SBCZ;Cruzeiro do Sul;CRUZEIRO DO SUL;AC;"07°35'58,0""S";"072°46'10,0""W";194 m;Público
+SBCZ;Cruzeiro do Sul;CRUZEIRO DO SUL;AC;"07°35'58,0""S";"072°46'10,0""W";194 m;Público
+SBPJ;BRIGADEIRO LYSIAS RODRIGUES;PALMAS;TO;"10°17'24,0""S";"048°21'28,0""W";236 m;Público
+SBBW;Barra do Garças;BARRA DO GARÇAS;MT;"15°51'41,0""S";"052°23'20,0""W";350 m;Público
+SDPE;Porto Nacional;PORTO NACIONAL;TO;"10°43'05,0""S";"048°23'56,0""W";270 m;Público
+SNAL;Arapiraca;ARAPIRACA;AL;"09°46'35,0""S";"036°37'50,0""W";270 m;Público
+SWTS;Tangará da Serra;TANGARÁ DA SERRA;MT;"14°39'43,0""S";"057°26'38,0""W";449 m;Público
+SNIG;Iguatu;IGUATU;CE;"06°20'48,0""S";"039°17'40,0""W";215 m;Público
+SJXI;Santa Rita do Sapucaí;SANTA RITA DO SAPUCAÍ;MG;"22°16'22,0""S";"045°38'24,0""W";882 m;Público
+SBIH;Itaituba;ITAITUBA;PA;"04°14'32,0""S";"056°00'03,0""W";33 m;Público
+SSSB;São Borja;SÃO BORJA;RS;"28°39'17,0""S";"056°02'05,0""W";80 m;Público
+SBGV;Coronel Altino Machado;GOVERNADOR VALADARES;MG;"18°53'46,0""S";"041°59'00,0""W";171 m;Público
+SDK7;Nova Andradina;NOVA ANDRADINA;MS;"22°09'45,0""S";"053°19'49,0""W";419 m;Público
+SNCX;Colatina;COLATINA;ES;"19°29'15,0""S";"040°34'46,0""W";153 m;Público
+SWNH;Aruanã;ARUANÃ;GO;"14°55'59,0""S";"051°02'54,0""W";250 m;Público
+SNAG;Araguari;ARAGUARI;MG;"18°40'05,0""S";"048°11'25,0""W";947 m;Público
+SBSM;Santa Maria;SANTA MARIA;RS;"29°42'39,0""S";"053°41'32,0""W";88 m;Público
+SSOL;Padre Israel (Israel Batista de Carvalho);LAVRAS;MG;"21°14'26,0""S";"044°57'51,0""W";959 m;Público
+SNPD;Patos de Minas;PATOS DE MINAS;MG;"18°40'20,0""S";"046°29'29,0""W";851 m;Público
+SWII;Ipiranga;SANTO ANTÔNIO DO IÇÁ;AM;"02°56'25,0""S";"069°41'39,0""W";67 m;Público
+SNBS;Balsas;BALSAS;MA;"07°31'31,0""S";"046°03'12,0""W";289 m;Público
+SBCA;Aeroporto Regional do Oeste — Cel. Adalberto Mendes da Silva — Cascavel — Paraná;CASCAVEL;PR;"25°00'08,0""S";"053°30'07,0""W";759 m;Público
+SBNV;Aeródromo Nacional de Aviação;GOIÂNIA;GO;"16°37'32,0""S";"049°20'58,0""W";831 m;Público
+SBBE;INTERNACIONAL DE BELÉM/VAL DE CANS/JÚLIO CEZAR RIBEIRO;BELÉM;PA;"01°23'05,0""S";"048°28'44,0""W";17 m;Público
+SBUA;São Gabriel da Cachoeira;SÃO GABRIEL DA CACHOEIRA;AM;"00°08'53,0""S";"066°59'09,0""W";76 m;Público
+SNYA;Aeródromo Público de Almeirim;ALMEIRIM;PA;"01°28'45,0""S";"052°34'41,0""W";178 m;Público
+SSBN;Belém Novo;PORTO ALEGRE;RS;"30°11'21,0""S";"051°10'57,0""W";5 m;Público
+SWPM;Pimenta Bueno;PIMENTA BUENO;RO;"11°38'29,0""S";"061°10'44,0""W";208 m;Público
+SBRF;AEROPORTO INTERNACIONAL RECIFE/GUARARAPES - GILBERTO FREYRE;RECIFE;PE;"08°07'35,0""S";"034°55'22,0""W";10 m;Público
+SBIZ;Prefeito Renato Moreira;IMPERATRIZ;MA;"05°31'50,0""S";"047°27'30,0""W";131 m;Público
+SBCF;Tancredo Neves;CONFINS;MG;"19°37'28,0""S";"043°58'19,0""W";829 m;Público
+SBBU;Bauru;BAURU;SP;"22°20'42,0""S";"049°03'14,0""W";617 m;Público
+SBBR;Presidente Juscelino Kubitschek;BRASÍLIA;DF;"15°52'16,0""S";"047°55'07,0""W";1066 m;Público
+SBUL;TEN CEL AVIADOR CÉSAR BOMBONATO;UBERLÂNDIA;MG;"18°53'01,0""S";"048°13'31,0""W";943 m;Público
+SBIP;Usiminas;SANTANA DO PARAÍSO;MG;"19°28'14,0""S";"042°29'17,0""W";240 m;Público
+SSJK;Júlio de Castilhos;TUPANCIRETÃ;RS;"29°09'11,0""S";"053°44'36,0""W";498 m;Público
+SSPS;Dimorvan Carraro;PALMAS;PR;"26°28'20,0""S";"051°58'32,0""W";1100 m;Público
+SIBZ;Itaporanga;ITAPORANGA;PB;"07°18'40,0""S";"038°06'49,0""W";292 m;Público
+SBPK;"Aeroporto Internacional de Pelotas/RS - João Simões Lopes Neto;";PELOTAS;RS;"31°42'58,0""S";"052°19'52,0""W";18 m;Público
+SNDV;Brigadeiro Antônio Cabral;DIVINÓPOLIS;MG;"20°10'55,0""S";"044°52'12,0""W";795 m;Público
+SNBG;Baixo Guandu - Aimorés;BAIXO GUANDU;ES;"19°29'56,0""S";"041°02'31,0""W";80 m;Público
+SDAG;Angra Dos Reis;ANGRA DOS REIS;RJ;"22°58'31,0""S";"044°18'26,0""W";3 m;Público
+SBVG;Major Brigadeiro Trompowsky;VARGINHA;MG;"21°35'20,0""S";"045°28'24,0""W";922 m;Público
+SBSV;DEPUTADO LUÍS EDUARDO MAGALHÃES;SALVADOR;BA;"12°54'31,0""S";"038°19'21,0""W";20 m;Público
+SNXQ;Xique-Xique;XIQUE-XIQUE;BA;"10°50'03,0""S";"042°41'00,0""W";427 m;Público
+SNVB;Valença;VALENÇA;BA;"13°17'47,0""S";"038°59'33,0""W";5 m;Público
+SNRM;Remanso;REMANSO;BA;"09°34'48,0""S";"042°06'57,0""W";406 m;Público
+SDOW;Ourilândia do Norte;OURILÂNDIA DO NORTE;PA;"06°45'47,0""S";"051°03'00,0""W";229 m;Público
+SBCT;Afonso Pena;CURITIBA;PR;"25°31'54,0""S";"049°10'34,0""W";911 m;Público
+SSRE;Realeza;REALEZA;PR;"25°48'04,0""S";"053°30'47,0""W";501 m;Público
+SNGN;Garanhuns;GARANHUNS;PE;"08°50'04,0""S";"036°28'17,0""W";759 m;Público
+SNRD;Prado;PRADO;BA;"17°17'49,0""S";"039°16'19,0""W";27 m;Público
+SDXF;Alto Paraíso de Goiás;ALTO PARAÍSO DE GOIÁS;GO;"14°07'09,0""S";"047°31'49,0""W";1339 m;Público
+SBMS;Dix-Sept Rosado;MOSSORÓ;RN;"05°11'45,0""S";"037°21'42,0""W";23 m;Público
+SSPN;Paranaíba;PARANAÍBA;MS;"19°39'04,0""S";"051°11'58,0""W";442 m;Público
+SSSD;Soledade;SOLEDADE;RS;"28°51'48,0""S";"052°32'26,0""W";673 m;Público
+SSNG;HELIO ALVES DE OLIVEIRA;MONTENEGRO;RS;"29°43'11,0""S";"051°29'20,0""W";24 m;Público
+SSMT;Mostardas;MOSTARDAS;RS;"31°06'04,0""S";"050°54'29,0""W";18 m;Público
+SWWU;Uruaçu;URUAÇU;GO;"14°32'41,0""S";"049°05'28,0""W";520 m;Público
+SBBP;Estadual Arthur Siqueira;BRAGANÇA PAULISTA;SP;"22°58'44,0""S";"046°32'14,0""W";893 m;Público
+SBOI;Oiapoque;OIAPOQUE;AP;"03°51'41,0""N";"051°47'46,0""W";19 m;Público
+SSOS;Osório;OSÓRIO;RS;"29°54'08,0""S";"050°14'57,0""W";17 m;Público
+SDXJ;Costa Rica;COSTA RICA;MS;"18°29'29,0""S";"053°10'06,0""W";738 m;Público
+SNQG;Cangapara;FLORIANO;PI;"06°50'46,0""S";"043°04'41,0""W";210 m;Público
+SNOS;Municipal José Figueiredo;PASSOS;MG;"20°43'55,0""S";"046°39'43,0""W";822 m;Público
+SNJK;Jequié;JEQUIÉ;BA;"13°52'40,0""S";"040°04'17,0""W";197 m;Público
+SBCY;Marechal Rondon;CUIABÁ;MT;"15°39'00,0""S";"056°07'03,0""W";188 m;Público
+SBTE;SENADOR PETRÔNIO PORTELLA;TERESINA;PI;"05°03'38,0""S";"042°49'28,0""W";67 m;Público
