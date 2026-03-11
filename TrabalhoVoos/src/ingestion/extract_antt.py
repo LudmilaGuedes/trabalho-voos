@@ -7,11 +7,11 @@ from bs4 import BeautifulSoup
 
 
 DATASET_URL = "https://dados.antt.gov.br/dataset/linhas-acordadas-mercosul"
-DESTINO = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/ANTT")
+DESTINO = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/bronze")
 TIMEOUT = 60
 
 
-def listar_csvs_2026():
+def listar_csvs_2025():
     response = requests.get(DATASET_URL, timeout=TIMEOUT)
     response.raise_for_status()
 
@@ -27,7 +27,7 @@ def listar_csvs_2026():
         if not href_lower.endswith(".csv"):
             continue
 
-        if "2026" not in href_lower:
+        if "2025" not in href_lower:
             continue
 
         if "linhas-acordadas-mercosul" not in href_lower:
@@ -36,7 +36,7 @@ def listar_csvs_2026():
         url_absoluta = urljoin(DATASET_URL, href)
         nome_arquivo = url_absoluta.split("/")[-1]
 
-        match = re.search(r"-(\d{2})-2026\.csv$", nome_arquivo.lower())
+        match = re.search(r"-(\d{2})-2025\.csv$", nome_arquivo.lower())
         if not match:
             continue
 
@@ -62,10 +62,10 @@ def baixar_arquivo(url, destino_arquivo):
 def main():
     DESTINO.mkdir(parents=True, exist_ok=True)
 
-    arquivos = listar_csvs_2026()
+    arquivos = listar_csvs_2025()
 
     if not arquivos:
-        print("Nenhum CSV de 2026 encontrado.")
+        print("Nenhum CSV de 2025 encontrado.")
         return
 
     print(f"{len(arquivos)} arquivo(s) encontrado(s):")
