@@ -2,23 +2,66 @@ import pandas as pd
 import glob
 import os
 from pathlib import Path
+import re  # Biblioteca necessária para usar as expressões regulares (regex)
+
+# ==========================================
+# FUNÇÃO DE CONVERSÃO MATEMÁTICA
+# ==========================================
+def converter_dms_para_decimal(coordenada_str):
+    """
+    Converte uma string de coordenada DMS da ANAC (ex: "15°52'16,0""S") para decimal float.
+    """
+    # Se for nulo ou não for texto, ignora
+    if pd.isna(coordenada_str) or not isinstance(coordenada_str, str):
+        return None
+    
+    # Limpa aspas duplas extras que vieram sujas no CSV
+    coordenada_limpa = coordenada_str.replace('"', '').strip()
+    
+    # Busca o padrão: Numeros°Numeros'Numeros,NumerosLetra (ex: 15°52'16,0S)
+    match = re.search(r"(\d+)°(\d+)'([\d,]+).*?([NSWE])", coordenada_limpa)
+    
+    if not match:
+        return None
+        
+    # Extrai as partes da coordenada
+    graus = float(match.group(1))
+    minutos = float(match.group(2))
+    segundos = float(match.group(3).replace(',', '.')) # Troca vírgula por ponto para o Python
+    direcao = match.group(4).upper()
+    
+    # Aplica a fórmula matemática
+    decimal = graus + (minutos / 60) + (segundos / 3600)
+    
+    # Deixa negativo se for Sul (S) ou Oeste (W)
+    if direcao in ['S', 'W']:
+        decimal = -decimal
+        
+    return round(decimal, 6)
+
 
 def clean_flights_data(input_path_voos: str, input_path_aerodromos: str, output_path: str):
     """
     Lê arquivos de voos (Bronze), aplica limpeza, cruza com os aeródromos (Silver)
-    para buscar Latitude e Longitude, e salva o resultado final na Silver.
+    para buscar Latitude e Longitude, converte as coordenadas para decimal
+    e salva o resultado final na Silver.
     """
     # ==========================================
-    # 1. CARREGAR DADOS DOS AERÓDROMOS (SILVER)
+    # 1. CARREGAR E CONVERTER DADOS DOS AERÓDROMOS (SILVER)
     # ==========================================
     if not os.path.exists(input_path_aerodromos):
         print(f"Erro: Arquivo {input_path_aerodromos} não encontrado.")
         print("Você precisa rodar o 'clean_airports.py' primeiro!")
         return
 
-    # Lê o arquivo de aeródromos que acabamos de limpar e separa só o que importa
+    # Lê o arquivo de aeródromos
     df_aero = pd.read_csv(input_path_aerodromos, sep=';', encoding='utf-8')
     df_aero = df_aero[['Código OACI', 'Latitude', 'Longitude']]
+
+    print("Convertendo coordenadas dos aeródromos para formato Decimal (API)...")
+    # Aplica a função de conversão nas colunas de Latitude e Longitude
+    df_aero['Latitude'] = df_aero['Latitude'].apply(converter_dms_para_decimal)
+    df_aero['Longitude'] = df_aero['Longitude'].apply(converter_dms_para_decimal)
 
     # ==========================================
     # 2. CARREGAR E LIMPAR DADOS DOS VOOS (BRONZE)
@@ -54,9 +97,6 @@ def clean_flights_data(input_path_voos: str, input_path_aerodromos: str, output_
 
             df['Atraso_Saida_Minutos'] = (df['Partida Real'] - df['Partida Prevista']).dt.total_seconds() / 60
             df['Atraso_Saida_Minutos'] = df['Atraso_Saida_Minutos'].round(2)
-            
-            # (Opcional) Zerar os adiantamentos, se quiser considerar apenas atrasos reais
-            # df.loc[df['Atraso_Saida_Minutos'] < 0, 'Atraso_Saida_Minutos'] = 0
 
         dataframes.append(df)
 
@@ -66,18 +106,16 @@ def clean_flights_data(input_path_voos: str, input_path_aerodromos: str, output_
     # ==========================================
     # 3. CRUZAMENTO DOS DADOS (MERGE / JOIN)
     # ==========================================
-    print("Enriquecendo dados com Latitude e Longitude da Origem e Destino...")
+    print("Enriquecendo dados de voos com as coordenadas limpas...")
 
     # A) Merge para a ORIGEM
-    # Preparamos o df_aero renomeando as colunas para ficar claro de onde são
     aero_origem = df_aero.rename(columns={
         'Código OACI': 'OACI_Join_Origem', 
         'Latitude': 'Latitude_Origem', 
         'Longitude': 'Longitude_Origem'
     })
-    # Fazemos o PROCV (left join)
     df_completo = pd.merge(df_completo, aero_origem, how='left', left_on='ICAO Aeródromo Origem', right_on='OACI_Join_Origem')
-    df_completo = df_completo.drop(columns=['OACI_Join_Origem']) # Tira a coluna duplicada
+    df_completo = df_completo.drop(columns=['OACI_Join_Origem'])
 
     # B) Merge para o DESTINO
     aero_destino = df_aero.rename(columns={
@@ -86,8 +124,7 @@ def clean_flights_data(input_path_voos: str, input_path_aerodromos: str, output_
         'Longitude': 'Longitude_Destino'
     })
     df_completo = pd.merge(df_completo, aero_destino, how='left', left_on='ICAO Aeródromo Destino', right_on='OACI_Join_Destino')
-    df_completo = df_completo.drop(columns=['OACI_Join_Destino']) # Tira a coluna duplicada
-
+    df_completo = df_completo.drop(columns=['OACI_Join_Destino'])
 
     # ==========================================
     # 4. SALVAR RESULTADO FINAL
@@ -95,11 +132,10 @@ def clean_flights_data(input_path_voos: str, input_path_aerodromos: str, output_
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     df_completo.to_csv(output_path, index=False, sep=';', encoding='utf-8')
     
-    print(f"\nLimpeza e enriquecimento concluídos! Total de registros: {len(df_completo)}.")
+    print(f"\nLimpeza, conversão e enriquecimento concluídos! Total de registros: {len(df_completo)}.")
     print(f"Arquivo salvo com sucesso em: {output_path}")
 
 if __name__ == "__main__":
-    # Configuração dos caminhos dinâmicos
     DIRETORIO_ATUAL = Path(__file__).resolve().parent 
     DIRETORIO_RAIZ = DIRETORIO_ATUAL.parent.parent 
     
