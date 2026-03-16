@@ -16,7 +16,7 @@ params = {
 	"longitude": -51.925,
 	"start_date": "2025-01-01",
 	"end_date": "2025-12-31",
-	"daily": ["weather_code", "rain_sum", "snowfall_sum", "precipitation_hours", "precipitation_sum"],
+	"daily": ["weather_code", "rain_su8m", "snowfall_sum", "precipitation_hours", "precipitation_sum"],
 	"hourly": ["temperature_2m", "precipitation", "rain", "snowfall", "weather_code", "pressure_msl", "cloud_cover", "cloud_cover_low", "cloud_cover_high", "cloud_cover_mid", "wind_speed_10m", "wind_speed_100m", "wind_gusts_10m", "is_day"],
 }
 responses = openmeteo.weather_api(url, params=params)
