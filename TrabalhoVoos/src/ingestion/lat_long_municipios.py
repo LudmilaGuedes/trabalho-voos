@@ -8,6 +8,7 @@ import time
 # =========================
 # 1) LEITURA E TRATAMENTO
 # =========================
+#ajustar para fazer isso com todos os arquivos de vendas de passagens
 
 url_geo = "https://raw.githubusercontent.com/kelvins/Municipios-Brasileiros/main/csv/municipios.csv"
 df_lat_long = pd.read_csv(url_geo)
@@ -87,7 +88,6 @@ print(nulos_destino["Cidade_destino"].value_counts())
 # =========================
 # 4) SESSÃO + RATE LIMIT + CACHE
 # =========================
-
 cache_session = requests_cache.CachedSession(".cache", expire_after=3600)
 session = retry(cache_session, retries=3, backoff_factor=0.5)
 
@@ -180,7 +180,6 @@ def coletar_clima_diario(lat, lon, start_date, end_date, max_tentativas=6):
 # =========================
 # 5) CLIMA ORIGEM
 # =========================
-
 coords_origem = (
     df_final[["lat_origem", "lon_origem"]]
     .dropna()
@@ -311,3 +310,4 @@ df_final = df_final.merge(
 
 print("Shape final:", df_final.shape)
 print(df_final.head())
+df_bilhetes.to_csv('dados_clima_viagens_onibus')
