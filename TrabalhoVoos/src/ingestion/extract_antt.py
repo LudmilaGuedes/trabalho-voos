@@ -142,6 +142,7 @@ def baixar_arquivo(url, destino_arquivo: Path):
 
 def main():
     DESTINO.mkdir(parents=True, exist_ok=True)
+<<<<<<< Updated upstream
 
     arquivos = listar_recursos_csv(ano_filtro=ANO_FILTRO)
 
@@ -170,5 +171,20 @@ def main():
     print("Concluído.")
 
 
+=======
+    arquivos = listar_csvs_2025()
+    if not arquivos:
+        raise RuntimeError("Nenhum CSV de 2025 foi encontrado na página do dataset.")
+    print(f"{len(arquivos)} arquivo(s) encontrado(s):")
+    for nome, url in arquivos.items():
+        print(f" - {nome}")
+        print(f"   {url}")
+    for nome, url in arquivos.items():
+        caminho_saida = DESTINO / nome
+        print(f"\nBaixando {nome}...")
+        baixar_arquivo(url, caminho_saida)
+        print(f"Salvo em: {caminho_saida}")
+    print("\nDownload concluído.")
+>>>>>>> Stashed changes
 if __name__ == "__main__":
     main()
