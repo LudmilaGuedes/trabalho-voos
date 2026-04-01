@@ -49,7 +49,7 @@ ANALYTICS_DIR = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/
 # Thresholds de clima adverso
 LIMIAR_PRECIPITACAO_MM = 5.0
 LIMIAR_CHUVA_MM        = 5.0
-LIMIAR_VENTO_KMPH      = 50.0
+LIMIAR_VENTO_KMPH      = 35.0
 
 # Limiar de atraso por grupo para classificar como logística
 LIMIAR_PCT_ATRASO = 0.65
