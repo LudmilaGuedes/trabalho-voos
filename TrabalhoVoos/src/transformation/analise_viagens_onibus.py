@@ -43,8 +43,8 @@ import pandas as pd
 
 # ── Configurações ─────────────────────────────────────────────────────────────
 
-GOLD_DIR      = Path("/home/ec2-user/projetocd4/TrabalhoVoos/data/gold")
-ANALYTICS_DIR = Path("/home/ec2-user/projetocd4/TrabalhoVoos/data/analytics")
+GOLD_DIR      = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/gold")
+ANALYTICS_DIR = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/analytics")
 
 # Thresholds de clima adverso
 LIMIAR_PRECIPITACAO_MM = 5.0

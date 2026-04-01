@@ -30,7 +30,7 @@ from bs4 import BeautifulSoup
 # ── Configurações ─────────────────────────────────────────────────────────────
 
 BASE_URL = "https://dados.antt.gov.br/dataset/monitriip-servico-regular-viagens"
-DOWNLOAD_DIR = Path("/home/ec2-user/projetocd4/TrabalhoVoos/data/bronze")
+DOWNLOAD_DIR = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/bronze")
 STATE_FILE = Path("./antt_state.json")   # rastreia arquivos já baixados
 ANO_MINIMO = 2024                        # filtro: apenas arquivos a partir deste ano
 CHECK_INTERVAL_MINUTES = 60             # intervalo de verificação no modo --monitor
