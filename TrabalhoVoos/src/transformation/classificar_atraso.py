@@ -12,10 +12,6 @@ def classificar_motivo_atraso(row):
     vento = row['Clima_Vento_kmh']
     cond = str(row['Clima_Condicao']).lower()
 
-    # Se a API falhou ou não encontrou os dados daquele voo
-    if pd.isna(precip) or pd.isna(vento):
-        return "Sem Dados de Clima (Não Classificado)"
-
     # REGRA 1: CLIMA SEVERO (Tempestade, Neve, Chuva Forte ou Ventania)
     if precip >= 5.0 or vento >= 35.0 or "storm" in cond or "snow" in cond:
         return "Clima Adverso Severo"
