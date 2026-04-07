@@ -35,7 +35,7 @@ def upload_folder_to_s3(local_directory, bucket_name, s3_prefix=""):
     print("\nProcesso de upload finalizado!")
 
 # --- CONFIGURAÇÃO ---
-PASTA_LOCAL = './ TrabalhoVoos/data'  # Altere para o caminho da sua pasta
+PASTA_LOCAL = './data'  # Altere para o caminho da sua pasta
 NOME_BUCKET = 'sematrasovoos'      # Altere para o nome do seu bucket
  # Opcional: pasta de destino dentro do bucket
 
