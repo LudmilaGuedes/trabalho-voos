@@ -37,7 +37,7 @@ def upload_folder_to_s3(local_directory, bucket_name, s3_prefix=""):
 # --- CONFIGURAÇÃO ---
 PASTA_LOCAL = './ TrabalhoVoos/data'  # Altere para o caminho da sua pasta
 NOME_BUCKET = 'sematrasovoos'      # Altere para o nome do seu bucket
-PREFIXO_S3 = 'dados/'    # Opcional: pasta de destino dentro do bucket
+ # Opcional: pasta de destino dentro do bucket
 
 if __name__ == "__main__":
-    upload_folder_to_s3(PASTA_LOCAL, NOME_BUCKET, PREFIXO_S3)
+    upload_folder_to_s3(PASTA_LOCAL, NOME_BUCKET)
