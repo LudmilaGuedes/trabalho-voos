@@ -148,13 +148,15 @@ def buscar_links_csv(ano_minimo: int = ANO_MINIMO) -> list[dict]:
 
 # ── Download ──────────────────────────────────────────────────────────────────
 
-def baixar_arquivo(info: dict, estado: dict) -> bool:
+def baixar_arquivo(info: dict, estado: dict, download_dir: Path = DOWNLOAD_DIR) -> bool:
     """
     Baixa um arquivo CSV se ainda não foi baixado.
     Retorna True se o download foi realizado, False se já existia.
     """
     nome = info["nome_arquivo"]
-    destino = DOWNLOAD_DIR / nome
+    destino = download_dir / nome  # ← era DOWNLOAD_DIR / nome
+    # ... resto igual, substituindo DOWNLOAD_DIR por download_dir
+    download_dir.mkdir(parents=True, exist_ok=True)
 
     # Verifica se já foi baixado anteriormente
     if nome in estado and destino.exists():
@@ -198,7 +200,7 @@ def baixar_arquivo(info: dict, estado: dict) -> bool:
 
 # ── Fluxos principais ─────────────────────────────────────────────────────────
 
-def executar_download(ano_minimo: int = ANO_MINIMO):
+def executar_download(ano_minimo: int = ANO_MINIMO, download_dir: Path = DOWNLOAD_DIR):
     """Baixa todos os arquivos disponíveis a partir do ano_minimo."""
     estado = carregar_estado()
     arquivos = buscar_links_csv(ano_minimo)
@@ -209,8 +211,8 @@ def executar_download(ano_minimo: int = ANO_MINIMO):
 
     novos = 0
     for info in arquivos:
-        if baixar_arquivo(info, estado):
+        if baixar_arquivo(info, estado, download_dir=download_dir):
             novos += 1
 
     log.info(f"Concluído. {novos} arquivo(s) novo(s) baixado(s).")
-    log.info(f"Arquivos salvos em: {DOWNLOAD_DIR.resolve()}")
+    log.info(f"Arquivos salvos em: {download_dir.resolve()}")
