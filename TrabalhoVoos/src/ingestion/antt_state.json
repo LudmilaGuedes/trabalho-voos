@@ -1,0 +1,98 @@
+{
+  "viagem_regular_01_2024.csv": {
+    "url": "https://dados.antt.gov.br/dataset/a7bcf9d2-3659-4783-8a9d-d91c69204ebb/resource/a35ba342-48a2-4ea7-b1b7-8c8d22bd8e6e/download/viagem_regular_01_2024.csv",
+    "baixado_em": "2026-03-29T18:00:41.414489",
+    "tamanho_bytes": 27431391,
+    "sha256": "4d63f71d02d7edb8ac624175a1ea7e48f133206e988de52add8823bf53d9bdc0",
+    "ano": 2024,
+    "mes": 1
+  },
+  "viagem_regular_02_2024.csv": {
+    "url": "https://dados.antt.gov.br/dataset/a7bcf9d2-3659-4783-8a9d-d91c69204ebb/resource/6fa6e58f-f71f-4045-98b7-c643ebb94e01/download/viagem_regular_02_2024.csv",
+    "baixado_em": "2026-03-29T18:00:50.655548",
+    "tamanho_bytes": 24477398,
+    "sha256": "edeb66ac4bd3d1d5537e6aed24a57005a74b809dec3fc68e8cf62d316f2902f1",
+    "ano": 2024,
+    "mes": 2
+  },
+  "viagem_regular_03_2024.csv": {
+    "url": "https://dados.antt.gov.br/dataset/a7bcf9d2-3659-4783-8a9d-d91c69204ebb/resource/9df7eb5f-6d4d-45df-980a-6dbb3659f0c6/download/viagem_regular_03_2024.csv",
+    "baixado_em": "2026-03-29T18:01:02.267709",
+    "tamanho_bytes": 25979320,
+    "sha256": "1b0eb023e64c7b0a2b161dd23c6db4273084f7259e4989dcaa228d46ce6c4b2b",
+    "ano": 2024,
+    "mes": 3
+  },
+  "viagem_regular_04_2024.csv": {
+    "url": "https://dados.antt.gov.br/dataset/a7bcf9d2-3659-4783-8a9d-d91c69204ebb/resource/cfce9bd7-ad28-473a-bbb1-274fddc5ef22/download/viagem_regular_04_2024.csv",
+    "baixado_em": "2026-03-29T18:01:08.295403",
+    "tamanho_bytes": 15882280,
+    "sha256": "ccd7e41514fd2e2d22f382b01eff1508fe122e54e69148c35e74e1992b383cd8",
+    "ano": 2024,
+    "mes": 4
+  },
+  "viagem_regular_05_2024.csv": {
+    "url": "https://dados.antt.gov.br/dataset/a7bcf9d2-3659-4783-8a9d-d91c69204ebb/resource/27509725-9477-4ac4-9e5f-134e7d068f59/download/viagem_regular_05_2024.csv",
+    "baixado_em": "2026-03-29T18:01:17.557475",
+    "tamanho_bytes": 24599668,
+    "sha256": "8fa0837fb145bb6b81fb65d70e9a7f1d60edd8abb795519409e6fcd4412cf119",
+    "ano": 2024,
+    "mes": 5
+  },
+  "viagem_regular_06_2024.csv": {
+    "url": "https://dados.antt.gov.br/dataset/a7bcf9d2-3659-4783-8a9d-d91c69204ebb/resource/5595ff01-1de6-49ba-90f4-60593f50face/download/viagem_regular_06_2024.csv",
+    "baixado_em": "2026-03-29T18:01:28.079473",
+    "tamanho_bytes": 24357552,
+    "sha256": "bf5d88a6290c52421eb5c484784dc757ae384c59d7cab27d89c90b2be7c90ecd",
+    "ano": 2024,
+    "mes": 6
+  },
+  "viagem_regular_07_2024.csv": {
+    "url": "https://dados.antt.gov.br/dataset/a7bcf9d2-3659-4783-8a9d-d91c69204ebb/resource/8a0810f2-fe48-42bd-b7cb-718487fff017/download/viagem_regular_07_2024.csv",
+    "baixado_em": "2026-03-29T18:01:37.606735",
+    "tamanho_bytes": 26237273,
+    "sha256": "e654c038525ed315fb637ae9717dda733c419e0c5c5297fbf3a3c8e1b235c71a",
+    "ano": 2024,
+    "mes": 7
+  },
+  "viagem_regular_08_2024.csv": {
+    "url": "https://dados.antt.gov.br/dataset/a7bcf9d2-3659-4783-8a9d-d91c69204ebb/resource/b1c0d457-5c5d-4523-98a7-1cb31a4f4b34/download/viagem_regular_08_2024.csv",
+    "baixado_em": "2026-03-29T18:01:51.473764",
+    "tamanho_bytes": 24613001,
+    "sha256": "8a11235160c3202ee690cdd2944d59ce4a7024c8fc53870ea418bef761f8440f",
+    "ano": 2024,
+    "mes": 8
+  },
+  "viagem_regular_09_2024.csv": {
+    "url": "https://dados.antt.gov.br/dataset/a7bcf9d2-3659-4783-8a9d-d91c69204ebb/resource/ce281e76-6b86-49dc-af31-a63d99ca77af/download/viagem_regular_09_2024.csv",
+    "baixado_em": "2026-03-29T18:02:01.822173",
+    "tamanho_bytes": 23501066,
+    "sha256": "964768d97dd10c77ab144357ed915e7f1f276455583ac0f78e8e75aa6731e8f1",
+    "ano": 2024,
+    "mes": 9
+  },
+  "viagem_regular_10_2024.csv": {
+    "url": "https://dados.antt.gov.br/dataset/a7bcf9d2-3659-4783-8a9d-d91c69204ebb/resource/f03ac3cc-4af9-4e7e-b966-da29c6db4c48/download/viagem_regular_10_2024.csv",
+    "baixado_em": "2026-03-29T18:02:16.839347",
+    "tamanho_bytes": 24552956,
+    "sha256": "4e820c2f15aa2ad807af7459eabe6d41aece91c6891386dcc3ac38d8ba335126",
+    "ano": 2024,
+    "mes": 10
+  },
+  "viagem_regular_11_2024.csv": {
+    "url": "https://dados.antt.gov.br/dataset/a7bcf9d2-3659-4783-8a9d-d91c69204ebb/resource/a4c7d7c8-efbb-4457-bc06-3f4a6cb64093/download/viagem_regular_11_2024.csv",
+    "baixado_em": "2026-03-29T18:02:23.670368",
+    "tamanho_bytes": 18371498,
+    "sha256": "cba6bc5cf5c600f71347a27b1142ae94822396612dc6e31a6ef3082019feec90",
+    "ano": 2024,
+    "mes": 11
+  },
+  "viagem_regular_12_2024.csv": {
+    "url": "https://dados.antt.gov.br/dataset/a7bcf9d2-3659-4783-8a9d-d91c69204ebb/resource/114a1711-b26c-431c-85ee-c996249e2c9a/download/viagem_regular_12_2024.csv",
+    "baixado_em": "2026-03-29T18:02:25.092462",
+    "tamanho_bytes": 2923570,
+    "sha256": "4ac3d4e9cde1dcf814930f83a24a861ccafdeb5bd5953ec2887007d1c644dc62",
+    "ano": 2024,
+    "mes": 12
+  }
+}
