@@ -4,21 +4,38 @@ import os
 import glob
 from pathlib import Path
 import time
+from dotenv import load_dotenv 
+
+# ==========================================
+# 1. MAPEAMENTO DE PASTAS E ARQUIVO .ENV
+# ==========================================
+DIRETORIO_ATUAL = Path(__file__).resolve().parent
+DIRETORIO_RAIZ = DIRETORIO_ATUAL.parent.parent 
+
+# Diz ao Python onde o arquivo .env está escondido (na raiz do projeto)
+CAMINHO_ENV = DIRETORIO_RAIZ / ".env"
+load_dotenv(CAMINHO_ENV)
 
 # ==========================================
 # LISTA DE CHAVES DA API (RODÍZIO)
 # ==========================================
-# Coloque suas chaves originais aqui dentro das aspas
+# Agora as chaves são puxadas com segurança usando os.getenv()
 API_KEYS = [
-    "COLOQUE_SUA_CHAVE_LUD_AQUI",  # Lud
-    "COLOQUE_SUA_CHAVE_ISA_AQUI",  # Isa
-    "COLOQUE_SUA_CHAVE_JULIA_AQUI", # Julia
-    "COLOQUE_SUA_CHAVE_LIGA_AQUI"   # Liga
+    os.getenv("API_KEY_LUD"),
+    os.getenv("API_KEY_ISA"),
+    os.getenv("API_KEY_JULIA"),
+    os.getenv("API_KEY_LIGA")
 ]
+
+# Verifica se alguma chave não foi carregada (ajuda a evitar erros)
+if None in API_KEYS:
+    print("⚠️ ALERTA: Alguma chave de API não foi encontrada no arquivo .env!")
 
 # Variável global para controlar qual chave estamos usando no momento
 indice_chave_atual = 0
 cache_clima = {}
+
+# ... (O resto do seu código obter_clima, pausar_24_horas, etc, continua igualzinho a partir daqui) ...
 
 def obter_clima(lat, lon, data_hora_str):
     """

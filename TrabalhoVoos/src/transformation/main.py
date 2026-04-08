@@ -1,9 +1,9 @@
 from pathlib import Path
-from TrabalhoVoos.src.transformation.clean_aerodromos import clean_airports_data
-from TrabalhoVoos.src.transformation.clean_voos import clean_flights_data
-from TrabalhoVoos.src.transformation.municipios_viagens import processar_todos as processar_municipios
-from TrabalhoVoos.src.transformation.clima_viagens import processar_todos as processar_clima
-from TrabalhoVoos.src.transformation.classificar_atraso import construir_tabela_dashboard
+from transformation.clean_aerodromos import clean_airports_data
+from transformation.clean_voos import clean_flights_data
+from transformation.municipios_viagens import processar_todos as processar_municipios
+from transformation.clima_viagens import processar_todos as processar_clima
+from transformation.classificar_atraso import construir_tabela_dashboard
 
 def main():
     print("Iniciando pipeline de transformacao\n")
@@ -34,7 +34,6 @@ def main():
         # Municipios 
         print("Enriquecendo com municípios")
         processar_municipios()
-
 
         # Clima 
         print("Enriquecendo com clima")
