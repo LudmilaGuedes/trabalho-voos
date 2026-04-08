@@ -1,6 +1,5 @@
-from analytics.analise_viagens_onibus import processar_todos
-from analytics.analise_viagens_voos import analise_voos
-
+from TrabalhoVoos.src.analytics.analise_viagens_onibus import processar_todos
+from TrabalhoVoos.src.analytics.analise_viagens_voos import analise_voos
 
 def main():
     print("Iniciando pipeline de análises\n")

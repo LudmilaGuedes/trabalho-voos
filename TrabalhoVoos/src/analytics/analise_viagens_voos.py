@@ -53,12 +53,8 @@ def analise_voos():
     df["periodo"] = df["hora"].apply(periodo_dia)
 
     # 4. Estatísticas
-    print("\n=== Estatísticas Gerais ===")
+    print("Estatísticas Gerais")
     print(df["Atraso_Saida_Minutos"].describe())
-
-    plt.hist(df["Atraso_Saida_Minutos"], bins=30)
-    plt.title("Distribuição dos atrasos")
-    plt.show()
 
     # 5. Companhia
     ranking = df.groupby("ICAO Empresa Aérea")["Atraso_Saida_Minutos"].mean().sort_values(ascending=False)
@@ -67,8 +63,13 @@ def analise_voos():
     df.boxplot(column="Atraso_Saida_Minutos", by="ICAO Empresa Aérea")
     plt.show()
 
-    sns.violinplot(x="ICAO Empresa Aérea", y="Atraso_Saida_Minutos", data=df)
-    plt.xticks(rotation=90)
+    # 5.1 Heatmap de companhias por atraso
+    companhia_atraso = pd.crosstab(df["ICAO Empresa Aérea"], df["categoria_atraso"])
+    plt.figure(figsize=(10, 6))
+    sns.heatmap(companhia_atraso, annot=True, fmt="d", cmap="YlOrRd")
+    plt.title("Distribuição de atrasos por companhia aérea")
+    plt.ylabel("Companhia")
+    plt.xlabel("Categoria de atraso")
     plt.show()
 
     # 6. Clima
@@ -76,11 +77,7 @@ def analise_voos():
     plt.title("Atraso por clima")
     plt.show()
 
-    # 7. Tempo
-    df.groupby("hora")["Atraso_Saida_Minutos"].mean().plot()
-    plt.show()
-
-    # 8. Correlação
+    # 7. Correlação
     sns.heatmap(df[[
         "Atraso_Saida_Minutos",
         "Clima_Temperatura_C",
@@ -90,7 +87,7 @@ def analise_voos():
 
     plt.show()
 
-    # 9. Regressão
+    # 8. Regressão
     df_reg = df[[
         "Atraso_Saida_Minutos",
         "Clima_Temperatura_C",
