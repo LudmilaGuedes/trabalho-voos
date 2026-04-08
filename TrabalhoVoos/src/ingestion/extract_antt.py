@@ -30,7 +30,8 @@ from bs4 import BeautifulSoup
 # ── Configurações ─────────────────────────────────────────────────────────────
 
 BASE_URL = "https://dados.antt.gov.br/dataset/monitriip-servico-regular-viagens"
-DOWNLOAD_DIR = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/bronze")
+
+DOWNLOAD_DIR = Path(__file__).resolve().parent.parent / "data" / "bronze"
 STATE_FILE = Path("./antt_state.json")   # rastreia arquivos já baixados
 ANO_MINIMO = 2024                        # filtro: apenas arquivos a partir deste ano
 CHECK_INTERVAL_MINUTES = 60             # intervalo de verificação no modo --monitor
@@ -42,6 +43,7 @@ logging.basicConfig(
 )
 log = logging.getLogger("antt_downloader")
 
+#faz o script parecer navegador 
 HEADERS = {
     "User-Agent": (
         "Mozilla/5.0 (compatible; ANTT-Downloader/1.0; "
@@ -53,13 +55,13 @@ HEADERS = {
 
 def carregar_estado() -> dict:
     """Carrega o registro de arquivos já baixados."""
-    if STATE_FILE.exists():
+    if STATE_FILE.exists(): #se o arquivo já tiver sido baixado --> json para dict 
         with open(STATE_FILE, "r", encoding="utf-8") as f:
             return json.load(f)
     return {}
 
 
-def salvar_estado(estado: dict):
+def salvar_estado(estado: dict): #estado atualizado do json
     """Persiste o registro de arquivos baixados."""
     with open(STATE_FILE, "w", encoding="utf-8") as f:
         json.dump(estado, f, indent=2, ensure_ascii=False)
@@ -168,7 +170,7 @@ def baixar_arquivo(info: dict, estado: dict) -> bool:
             DOWNLOAD_DIR.mkdir(parents=True, exist_ok=True)
 
             with open(destino, "wb") as f:
-                for chunk in r.iter_content(chunk_size=131072):  # 128 KB
+                for chunk in r.iter_content(chunk_size=131072):  # baixa os arquivos em blocos de 128 KB
                     f.write(chunk)
                     baixado += len(chunk)
 
@@ -212,36 +214,3 @@ def executar_download(ano_minimo: int = ANO_MINIMO):
 
     log.info(f"Concluído. {novos} arquivo(s) novo(s) baixado(s).")
     log.info(f"Arquivos salvos em: {DOWNLOAD_DIR.resolve()}")
-
-
-# ── CLI ───────────────────────────────────────────────────────────────────────
-def main():
-    global DOWNLOAD_DIR, ANO_MINIMO
-
-    parser = argparse.ArgumentParser(
-        description="Downloader automático de dados de viagens regulares da ANTT."
-    )
-    parser.add_argument(
-        "--ano",
-        type=int,
-        default=ANO_MINIMO,
-        help=f"Ano mínimo para download (padrão: {ANO_MINIMO}).",
-    )
-    parser.add_argument(
-        "--output",
-        type=str,
-        default=str(DOWNLOAD_DIR),
-        help=f"Pasta de destino dos arquivos (padrão: {DOWNLOAD_DIR}).",
-    )
-
-    args = parser.parse_args()
-
-    DOWNLOAD_DIR = Path(args.output)
-    ANO_MINIMO = args.ano
-
-    executar_download(args.ano)
-
-
-if __name__ == "__main__":
-    main()
-
