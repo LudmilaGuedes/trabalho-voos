@@ -8,4 +8,4 @@ print(response.status_code)  # status HTTP
 #resposta em df
 data = response.json()
 df = pd.json_normalize(data)
-df
+print(df)

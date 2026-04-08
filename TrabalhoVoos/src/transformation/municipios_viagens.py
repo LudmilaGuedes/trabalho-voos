@@ -27,8 +27,8 @@ from scipy.spatial import cKDTree
 
 # ── Configurações ─────────────────────────────────────────────────────────────
 
-BRONZE_DIR = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/bronze")
-SILVER_DIR = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/silver")
+BRONZE_DIR = Path("/home/ec2-user/projetocd4/TrabalhoVoos/data/bronze")
+SILVER_DIR = Path("/home/ec2-user/projetocd4/TrabalhoVoos/data/silver")
 URL_GEO          = "https://raw.githubusercontent.com/kelvins/Municipios-Brasileiros/main/csv/municipios.csv"
 DISTANCIA_MAX_KM = 150.0   # acima disso, considera coordenada inválida (GPS ruim)
 RAIO_TERRA_KM    = 6371.0
@@ -80,19 +80,32 @@ def construir_kdtree(df_mun: pd.DataFrame) -> cKDTree:
 
 
 # ── Resolução de municípios via KD-Tree ───────────────────────────────────────
-
 def resolver_municipios(
-    lats: np.ndarray,
-    lons: np.ndarray,
+    lats,
+    lons,
     df_mun: pd.DataFrame,
     tree: cKDTree,
 ) -> pd.DataFrame:
-    """
-    Para cada par (lat, lon), encontra o município mais próximo.
 
-    Retorna DataFrame com colunas:
-      municipio_destino, uf_destino, dist_municipio_km
-    """
+    def para_float(s):
+        if not isinstance(s, np.ndarray) or s.dtype == object:
+            s = pd.to_numeric(
+                pd.Series(s, dtype=str).str.replace(",", ".", regex=False),
+                errors="coerce",
+            ).values
+        return s.astype(np.float64)
+
+    lats = para_float(lats)
+    lons = para_float(lons)
+
+    # diagnóstico — remover depois que funcionar
+    nan_lats = np.isnan(lats).sum()
+    nan_lons = np.isnan(lons).sum()
+    if nan_lats > 0 or nan_lons > 0:
+        log.warning(f"  NaN após conversão: {nan_lats} lats, {nan_lons} lons")
+    else:
+        log.info(f"  Conversão OK — amostra: lat={lats[:3]}, lon={lons[:3]}")
+
     coords_rad = np.radians(np.column_stack([lats, lons]))
     dist_rad, indices = tree.query(coords_rad, k=1, workers=-1)
 
@@ -102,7 +115,6 @@ def resolver_municipios(
     municipios.columns = ["municipio_destino", "uf_destino"]
     municipios["dist_municipio_km"] = np.round(dist_km, 2)
 
-    # Invalida registros com GPS muito distante de qualquer município
     invalidos = dist_km > DISTANCIA_MAX_KM
     if invalidos.sum() > 0:
         log.warning(
@@ -115,23 +127,38 @@ def resolver_municipios(
 
 
 # ── Limpeza das coordenadas ───────────────────────────────────────────────────
-
 def limpar_coordenadas(df: pd.DataFrame) -> pd.DataFrame:
     """
-    O CSV da ANTT usa vírgula como separador decimal nas colunas lat/long.
-    Ex: '-16,638671' → -16.638671
+    Normaliza os nomes das colunas e converte lat/long para float.
+    Lida com vírgula como separador decimal e variações de nome de coluna.
     """
+    # Normaliza todos os nomes de coluna: minúsculo + sem espaços
+    df.columns = df.columns.str.lower().str.strip()
+
+    # Mapeia possíveis variações de nome para o padrão esperado
+    renomear = {}
+    for col in df.columns:
+        if col in ("lat", "latitude", "lat_fim", "latitude_fim", "latitude_destino"):
+            renomear[col] = "latitude"
+        elif col in ("lon", "long", "longitude", "lon_fim", "longitude_fim", "longitude_destino"):
+            renomear[col] = "longitude"
+    df = df.rename(columns=renomear)
+
     for col in ["latitude", "longitude"]:
+        if col not in df.columns:
+            log.warning(f"Coluna '{col}' não encontrada. Colunas disponíveis: {list(df.columns)}")
+            df[col] = np.nan
+            continue
+
         if df[col].dtype == object:
             df[col] = (
                 df[col]
                 .str.strip()
                 .str.replace(",", ".", regex=False)
-                .astype(float)
+                .pipe(pd.to_numeric, errors="coerce")  # NaN em vez de explodir
             )
+
     return df
-
-
 # ── Enriquecimento de um arquivo ──────────────────────────────────────────────
 
 def enriquecer(df: pd.DataFrame, df_mun: pd.DataFrame, tree: cKDTree) -> pd.DataFrame:
@@ -171,31 +198,50 @@ def enriquecer(df: pd.DataFrame, df_mun: pd.DataFrame, tree: cKDTree) -> pd.Data
 
     return df_final
 
+## Separador dos arquivos csv
+
+def detectar_separador(caminho: str) -> str:
+    """Lê as primeiras linhas do arquivo para detectar o separador."""
+    with open(caminho, encoding="latin1") as f:
+        amostra = f.read(4096)
+    return ";" if amostra.count(";") > amostra.count(",") else ","
+
+
+def ler_csv(caminho: str) -> pd.DataFrame:
+    """Lê o CSV detectando automaticamente o separador."""
+    sep = detectar_separador(caminho)
+    log.info(f"  Separador detectado: '{sep}'")
+    return pd.read_csv(
+        caminho,
+        encoding="latin1",
+        sep=sep,
+        on_bad_lines="skip",
+        low_memory=False,
+    )
+
 
 # ── Processamento em lote ─────────────────────────────────────────────────────
-
-def processar_todos():
-    arquivos = sorted(glob.glob(str(BRONZE_DIR / "viagem_regular_*.csv")))
+def processar_todos(bronze_dir: Path = BRONZE_DIR, silver_dir: Path = SILVER_DIR):
+    arquivos = sorted(glob.glob(str(bronze_dir / "viagem_regular_*.csv")))
 
     if not arquivos:
         log.error(
-            f"Nenhum arquivo encontrado em {BRONZE_DIR.resolve()}.\n"
+            f"Nenhum arquivo encontrado em {bronze_dir.resolve()}.\n"
             "Execute o extract_antt.py primeiro."
         )
         return
 
     log.info(f"{len(arquivos)} arquivo(s) encontrado(s) na camada bronze.")
 
-    # Carrega municípios e constrói a KD-Tree uma única vez para todos os arquivos
     df_mun = carregar_municipios()
     tree   = construir_kdtree(df_mun)
 
-    SILVER_DIR.mkdir(parents=True, exist_ok=True)
+    silver_dir.mkdir(parents=True, exist_ok=True)
 
     total_novos = 0
     for caminho in arquivos:
         nome    = Path(caminho).name
-        destino = SILVER_DIR / nome.replace("viagem_regular_", "viagem_enriquecida_")
+        destino = silver_dir / nome.replace("viagem_regular_", "viagem_enriquecida_")
 
         if destino.exists():
             log.info(f"Já processado: {nome} — pulando.")
@@ -203,23 +249,7 @@ def processar_todos():
 
         log.info(f"Processando: {nome}")
         try:
-            df = pd.read_csv(
-                caminho,
-                encoding="latin1",
-                sep=";",
-                on_bad_lines="skip",
-                low_memory=False,
-            )
-
-            # Fallback: tenta vírgula se só veio 1 coluna (separador diferente)
-            if df.shape[1] == 1:
-                df = pd.read_csv(
-                    caminho,
-                    encoding="latin1",
-                    sep=",",
-                    on_bad_lines="skip",
-                    low_memory=False,
-                )
+            df = ler_csv(caminho)  # ← substitui o bloco duplo de leitura
 
             df = enriquecer(df, df_mun, tree)
             df.to_csv(destino, index=False, encoding="utf-8")
@@ -231,8 +261,7 @@ def processar_todos():
             log.error(f"  ✗ Erro ao processar {nome}: {e}", exc_info=True)
 
     log.info(f"Concluído. {total_novos} arquivo(s) novo(s) gerado(s).")
-    log.info(f"Camada silver: {SILVER_DIR.resolve()}")
-
+    log.info(f"Camada silver: {silver_dir.resolve()}")
 
 # ── Execução ──────────────────────────────────────────────────────────────────
 
