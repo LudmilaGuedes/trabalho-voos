@@ -263,7 +263,7 @@ def processar_todos(bronze_dir: Path = BRONZE_DIR, silver_dir: Path = SILVER_DIR
 
 # ── Execução ──────────────────────────────────────────────────────────────────
 
-if __name__ == "__main__":
-    processar_todos()
+#if __name__ == "__main__":
+#    processar_todos()
 
 

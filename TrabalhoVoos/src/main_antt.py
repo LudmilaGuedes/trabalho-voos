@@ -1,10 +1,12 @@
 import argparse
 from pathlib import Path
 from ingestion.extract_antt import executar_download, ANO_MINIMO
-from transformation.municiops_viagens import processar_todos as enriquecer_municipios
 from transformation.clima_viagens_onibus import processar_todos as enriquecer_clima
-from transformation.analise_viagens_onibus import processar_todos as analisar_atrasos
 from transformation.plot_atrasos import gerar_graficos
+from transformation.municipios_viagens import processar_todos as enriquecer_municipios
+from analytics.analise_viagens_onibus import processar_todos as analisar_atrasos
+
+
 
 def main():
     parser = argparse.ArgumentParser(
