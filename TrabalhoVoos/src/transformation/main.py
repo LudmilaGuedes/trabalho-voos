@@ -2,7 +2,7 @@ from pathlib import Path
 from transformation.clean_aerodromos import clean_airports_data
 from transformation.clean_voos import clean_flights_data
 from transformation.municipios_viagens import processar_todos as processar_municipios
-from transformation.clima_viagens import processar_todos as processar_clima
+from transformation.clima_viagens_onibus import processar_todos as processar_clima
 from transformation.classificar_atraso import construir_tabela_dashboard
 
 def main():
@@ -30,14 +30,19 @@ def main():
             str(CAMINHO_SILVER / "aerodromos_publicos.csv"),
             str(CAMINHO_SILVER)
         )
-
-        # Municipios 
+        # Municipios
         print("Enriquecendo com municípios")
-        processar_municipios()
+        processar_municipios(
+            bronze_dir=CAMINHO_BRONZE,
+            silver_dir=CAMINHO_SILVER,
+        )
 
-        # Clima 
+        # Clima
         print("Enriquecendo com clima")
-        processar_clima()
+        processar_clima(
+            silver_dir=CAMINHO_SILVER,
+            gold_dir=CAMINHO_GOLD,
+        )
 
         # Classificacao final 
         print("Classificando atrasos")
