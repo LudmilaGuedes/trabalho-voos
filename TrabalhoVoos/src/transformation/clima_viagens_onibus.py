@@ -34,11 +34,12 @@ import pandas as pd
 import requests
 import requests_cache
 from retry import retry as retry_decorator
+import signal
 
 # ── Configurações ─────────────────────────────────────────────────────────────
 
-SILVER_DIR       = Path(__file__).resolve().parent.parent / "data" / "silver"
-GOLD_DIR         = Path(__file__).resolve().parent.parent / "data" / "gold"
+SILVER_DIR       = Path(__file__).resolve().parent.parent.parent / "data" / "silver"
+GOLD_DIR         = Path(__file__).resolve().parent.parent.parent / "data" / "gold"
 URL_CLIMA        = "https://archive-api.open-meteo.com/v1/archive"
 INTERVALO_MIN_S  = 2.5   # segundos mínimos entre chamadas reais à API
 MAX_TENTATIVAS   = 6
@@ -157,6 +158,7 @@ def coletar_clima_diario(
 
 # ── Enriquecimento climático de um DataFrame ──────────────────────────────────
 def enriquecer_clima(df: pd.DataFrame, destino: Path = None) -> pd.DataFrame:
+
     df = df.copy()
 
     for col in ["latitude", "longitude"]:
@@ -186,6 +188,17 @@ def enriquecer_clima(df: pd.DataFrame, destino: Path = None) -> pd.DataFrame:
     log.info(f"  {total} grupos únicos (lat, lon, mês) para consultar.")
 
     CHECKPOINT_A_CADA = 500  # salva a cada 500 grupos
+   # Handler para salvar ao interromper
+    def salvar_e_sair(sig, frame):
+        if destino:
+            log.warning("Interrupção detectada — salvando checkpoint final...")
+            df_parcial = df.drop(columns=["_data_fim", "_lat_r", "_lon_r", "_mes"], errors="ignore")
+            df_parcial.to_csv(destino, index=False, encoding="utf-8")
+            log.info(f"  💾 Salvo em {destino}")
+        raise SystemExit(0)
+
+    signal.signal(signal.SIGINT, salvar_e_sair)   # Ctrl+C
+    signal.signal(signal.SIGTERM, salvar_e_sair)  # kill
 
     for i, row in grupos.iterrows():
         lat   = row["_lat_r"]
@@ -265,3 +278,7 @@ def processar_todos(silver_dir: Path = SILVER_DIR, gold_dir: Path = GOLD_DIR):
 
     log.info(f"Concluído. {total_novos} arquivo(s) novo(s) gerado(s).")
     log.info(f"Camada gold: {gold_dir.resolve()}")
+
+
+#if __name__ == "__main__":
+#    processar_todos()

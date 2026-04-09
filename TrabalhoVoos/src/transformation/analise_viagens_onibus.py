@@ -43,8 +43,8 @@ import pandas as pd
 
 # ── Configurações ─────────────────────────────────────────────────────────────
 
-GOLD_DIR      = Path(__file__).resolve().parent.parent / "data" / "gold"
-ANALYTICS_DIR = Path(__file__).resolve().parent.parent / "data" / "gold" /"analytics"
+GOLD_DIR      = Path(__file__).resolve().parent.parent.parent / "data" / "gold"
+ANALYTICS_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "gold" /"analytics"
 
 # Thresholds de clima adverso
 LIMIAR_PRECIPITACAO_MM = 5.0
@@ -186,4 +186,9 @@ def processar_todos(gold_dir: Path = GOLD_DIR, analytics_dir: Path = ANALYTICS_D
     log.info(f"  → Logística      : {logist:,}")
     log.info(f"  → Clima          : {clima:,}")
     log.info(f"Salvo em           : {destino}")
+
     log.info("=" * 50)
+
+#Tirei o main daqui por que criei arquivo para rodar tudo de uma vez (main_antt)
+#if __name__ == "__main__":
+# processar_todos()
