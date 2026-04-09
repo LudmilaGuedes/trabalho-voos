@@ -37,8 +37,8 @@ from retry import retry as retry_decorator
 
 # ── Configurações ─────────────────────────────────────────────────────────────
 
-SILVER_DIR       = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/silver")
-GOLD_DIR         = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/gold")
+SILVER_DIR       = Path(__file__).resolve().parent.parent / "data" / "silver"
+GOLD_DIR         = Path(__file__).resolve().parent.parent / "data" / "gold"
 URL_CLIMA        = "https://archive-api.open-meteo.com/v1/archive"
 INTERVALO_MIN_S  = 2.5   # segundos mínimos entre chamadas reais à API
 MAX_TENTATIVAS   = 6
@@ -156,40 +156,25 @@ def coletar_clima_diario(
 
 
 # ── Enriquecimento climático de um DataFrame ──────────────────────────────────
-
-def enriquecer_clima(df: pd.DataFrame) -> pd.DataFrame:
-    """
-    Adiciona colunas climáticas ao DataFrame de viagens.
-
-    Estratégia:
-      1. Converte data_fim_viagem para date
-      2. Agrupa por (lat arredondada, lon arredondada, mês) → 1 chamada por grupo
-      3. Faz join pela data exata → 1 valor climático por viagem
-    """
+def enriquecer_clima(df: pd.DataFrame, destino: Path = None) -> pd.DataFrame:
     df = df.copy()
 
-    # Garante que latitude/longitude são float
     for col in ["latitude", "longitude"]:
         if df[col].dtype == object:
             df[col] = df[col].str.replace(",", ".").astype(float)
 
-    # Extrai a data do fim da viagem
     df["_data_fim"] = pd.to_datetime(
         df["data_fim_viagem"], dayfirst=True, errors="coerce"
     ).dt.normalize()
-
-    # Arredonda coordenadas para reduzir grupos (4 casas ≈ ~11 m de precisão)
     df["_lat_r"] = df["latitude"].round(4)
     df["_lon_r"] = df["longitude"].round(4)
     df["_mes"]   = df["_data_fim"].dt.to_period("M")
 
-    # Inicializa colunas de saída
     df["temp_media_c"]    = np.nan
     df["precipitacao_mm"] = np.nan
     df["chuva_mm"]        = np.nan
     df["vento_max_kmh"]   = np.nan
 
-    # Grupos únicos de (lat, lon, mês) com coordenadas válidas
     grupos = (
         df[df["_data_fim"].notna() & df["_lat_r"].notna()]
         .groupby(["_lat_r", "_lon_r", "_mes"])
@@ -199,6 +184,8 @@ def enriquecer_clima(df: pd.DataFrame) -> pd.DataFrame:
 
     total = len(grupos)
     log.info(f"  {total} grupos únicos (lat, lon, mês) para consultar.")
+
+    CHECKPOINT_A_CADA = 500  # salva a cada 500 grupos
 
     for i, row in grupos.iterrows():
         lat   = row["_lat_r"]
@@ -214,14 +201,12 @@ def enriquecer_clima(df: pd.DataFrame) -> pd.DataFrame:
         if df_clima.empty:
             continue
 
-        # Máscara das viagens deste grupo
         mascara = (
             (df["_lat_r"] == lat) &
             (df["_lon_r"] == lon) &
             (df["_mes"]   == mes)
         )
 
-        # Join pela data exata dentro do grupo
         df_grupo = df[mascara][["_data_fim"]].copy()
         df_grupo = df_grupo.merge(
             df_clima.rename(columns={"date": "_data_fim"}),
@@ -234,34 +219,34 @@ def enriquecer_clima(df: pd.DataFrame) -> pd.DataFrame:
         df.loc[mascara, "chuva_mm"]        = df_grupo["rain_sum"].values
         df.loc[mascara, "vento_max_kmh"]   = df_grupo["wind_speed_10m_max"].values
 
-    # Remove colunas auxiliares
-    df = df.drop(columns=["_data_fim", "_lat_r", "_lon_r", "_mes"])
+        # Checkpoint periódico
+        if destino and (i + 1) % CHECKPOINT_A_CADA == 0:
+            df_parcial = df.drop(columns=["_data_fim", "_lat_r", "_lon_r", "_mes"])
+            df_parcial.to_csv(destino, index=False, encoding="utf-8")
+            log.info(f"  💾 Checkpoint salvo ({i+1}/{total} grupos)")
 
+    df = df.drop(columns=["_data_fim", "_lat_r", "_lon_r", "_mes"])
     return df
 
 
 # ── Processamento em lote ─────────────────────────────────────────────────────
+def processar_todos(silver_dir: Path = SILVER_DIR, gold_dir: Path = GOLD_DIR):
+    arquivos = sorted(glob.glob(str(silver_dir / "viagem_enriquecida_*.csv")))
 
-def processar_todos():
-    arquivos = sorted(glob.glob(str(SILVER_DIR /"viagem_enriquecida_*.csv")))
-                                    #"viagem_enriquecida_01_2024.csv")))
-
-
-                             
     if not arquivos:
         log.error(
-            f"Nenhum arquivo encontrado em {SILVER_DIR.resolve()}.\n"
+            f"Nenhum arquivo encontrado em {silver_dir.resolve()}.\n"
             "Execute o enrich_municipios.py primeiro."
         )
         return
 
     log.info(f"{len(arquivos)} arquivo(s) encontrado(s) na camada silver.")
-    GOLD_DIR.mkdir(parents=True, exist_ok=True)
+    gold_dir.mkdir(parents=True, exist_ok=True)
 
     total_novos = 0
     for caminho in arquivos:
         nome    = Path(caminho).name
-        destino = GOLD_DIR / nome.replace("viagem_enriquecida_", "viagem_clima_")
+        destino = gold_dir / nome.replace("viagem_enriquecida_", "viagem_clima_")
 
         if destino.exists():
             log.info(f"Já processado: {nome} — pulando.")
@@ -270,7 +255,7 @@ def processar_todos():
         log.info(f"Processando: {nome}")
         try:
             df = pd.read_csv(caminho, encoding="utf-8", low_memory=False)
-            df = enriquecer_clima(df)
+            df = enriquecer_clima(df,destino=destino)
             df.to_csv(destino, index=False, encoding="utf-8")
             log.info(f"  ✓ {len(df):,} linhas salvas em {destino.name}")
             total_novos += 1
@@ -279,11 +264,4 @@ def processar_todos():
             log.error(f"  ✗ Erro ao processar {nome}: {e}", exc_info=True)
 
     log.info(f"Concluído. {total_novos} arquivo(s) novo(s) gerado(s).")
-    log.info(f"Camada gold: {GOLD_DIR.resolve()}")
-
-
-# ── Execução ──────────────────────────────────────────────────────────────────
-
-if __name__ == "__main__":
-    processar_todos()
-
+    log.info(f"Camada gold: {gold_dir.resolve()}")

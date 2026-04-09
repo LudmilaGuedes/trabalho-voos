@@ -18,8 +18,8 @@ Lógica de motivo:
 Períodos do dia:
   - manhã     : 05:00 – 11:59
   - tarde     : 12:00 – 17:59
-  - noite     : 18:00 – 00:59
-  - madrugada : 01:00 – 04:59
+  - noite     : 18:00 – 04:59
+
 
 Clima adverso (thresholds ajustáveis):
   - precipitacao_mm > 5
@@ -43,8 +43,8 @@ import pandas as pd
 
 # ── Configurações ─────────────────────────────────────────────────────────────
 
-GOLD_DIR      = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/gold")
-ANALYTICS_DIR = Path("/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/analytics")
+GOLD_DIR      = Path(__file__).resolve().parent.parent / "data" / "gold"
+ANALYTICS_DIR = Path(__file__).resolve().parent.parent / "data" / "gold" /"analytics"
 
 # Thresholds de clima adverso
 LIMIAR_PRECIPITACAO_MM = 5.0
@@ -72,11 +72,9 @@ def classificar_periodo(dt):
         return "manhã"
     elif 12 <= h < 18:
         return "tarde"
-    elif 18 <= h < 24 or 0 <= h < 1:
-        return "noite"
     else:
-        return "madrugada"
-
+        return "noite"
+    
 
 # ── Cálculo de atraso e motivo ────────────────────────────────────────────────
 
@@ -143,21 +141,20 @@ def calcular_atrasos(df: pd.DataFrame) -> pd.DataFrame:
 
 
 # ── Processamento em lote ─────────────────────────────────────────────────────
-
-def processar_todos():
-    arquivos = sorted(glob.glob(str(GOLD_DIR / "viagem_clima_*.csv")))
+def processar_todos(gold_dir: Path = GOLD_DIR, analytics_dir: Path = ANALYTICS_DIR):
+    arquivos = sorted(glob.glob(str(gold_dir / "viagem_clima_*.csv")))
 
     if not arquivos:
         log.error(
-            f"Nenhum arquivo encontrado em {GOLD_DIR.resolve()}.\n"
+            f"Nenhum arquivo encontrado em {gold_dir.resolve()}.\n"
             "Execute o enrich_clima.py primeiro."
         )
         return
 
     log.info(f"{len(arquivos)} arquivo(s) encontrado(s) na camada gold.")
-    ANALYTICS_DIR.mkdir(parents=True, exist_ok=True)
+    analytics_dir.mkdir(parents=True, exist_ok=True)
 
-    destino = ANALYTICS_DIR / "viagens_com_atraso.csv"
+    destino = analytics_dir / "viagens_com_atraso.csv"
 
     fragmentos = []
     for caminho in arquivos:
@@ -178,10 +175,10 @@ def processar_todos():
     df_final = pd.concat(fragmentos, ignore_index=True)
     df_final.to_csv(destino, index=False, encoding="utf-8")
 
-    total    = len(df_final)
-    atrasou  = df_final["houve_atraso"].sum()
-    logist   = (df_final["motivo_atraso"] == "logística").sum()
-    clima    = (df_final["motivo_atraso"] == "clima").sum()
+    total   = len(df_final)
+    atrasou = df_final["houve_atraso"].sum()
+    logist  = (df_final["motivo_atraso"] == "logística").sum()
+    clima   = (df_final["motivo_atraso"] == "clima").sum()
 
     log.info("=" * 50)
     log.info(f"Total de viagens   : {total:,}")
@@ -190,9 +187,3 @@ def processar_todos():
     log.info(f"  → Clima          : {clima:,}")
     log.info(f"Salvo em           : {destino}")
     log.info("=" * 50)
-
-
-# ── Execução ──────────────────────────────────────────────────────────────────
-
-if __name__ == "__main__":
-    processar_todos()

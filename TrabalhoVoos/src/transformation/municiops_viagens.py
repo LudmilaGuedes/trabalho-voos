@@ -27,13 +27,11 @@ from scipy.spatial import cKDTree
 
 # ── Configurações ─────────────────────────────────────────────────────────────
 
-BRONZE_DIR = Path("/home/ec2-user/projetocd4/TrabalhoVoos/data/bronze")
-SILVER_DIR = Path("/home/ec2-user/projetocd4/TrabalhoVoos/data/silver")
+BRONZE_DIR = Path(__file__).resolve().parent.parent / "data" / "bronze"
+SILVER_DIR = Path(__file__).resolve().parent.parent / "data" / "silver"
 URL_GEO          = "https://raw.githubusercontent.com/kelvins/Municipios-Brasileiros/main/csv/municipios.csv"
 DISTANCIA_MAX_KM = 150.0   # acima disso, considera coordenada inválida (GPS ruim)
 RAIO_TERRA_KM    = 6371.0
-
-
 
 logging.basicConfig(
     level=logging.INFO,
