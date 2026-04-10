@@ -4,7 +4,7 @@ from pathlib import Path
 # ==========================================
 # 0. CONFIGURAÇÃO DE CAMINHOS
 # ==========================================
-# Garante que o Python ache as pastas ingestion, transformation e analytics
+
 BASE_DIR = Path(__file__).resolve().parent.parent
 SRC_DIR = BASE_DIR / "src"
 sys.path.append(str(SRC_DIR))
@@ -33,7 +33,7 @@ from analytics.analise_viagens_voos import analise_voos
 
 def rodar_pipeline_completo():
     print("="*60)
-    print(" 🚀 INICIANDO PIPELINE DE DADOS COMPLETO")
+    print(" INICIANDO PIPELINE DE DADOS COMPLETO")
     print("="*60)
 
     try:
@@ -42,14 +42,12 @@ def rodar_pipeline_completo():
         # ---------------------------------------------------------
         print("\n[FASE 1] INGESTÃO DE DADOS...")
         
-        # Pode deixar a ANTT e o Visual Crossing ligados se quiser que ele baixe:
         print("-> Baixando dados da ANTT (Ônibus)...")
         executar_download(download_dir=CAMINHO_BRONZE)
         
         print("-> Buscando clima para Voos (API Visual Crossing)...")
         processar_todos_os_arquivos(pasta_prata=str(CAMINHO_SILVER), pasta_ouro=str(CAMINHO_GOLD))
         
-        # (Não coloque a função baixar_dados_anac() aqui, pois você já fez na mão)
         # ---------------------------------------------------------
         # FASE 2: TRANSFORMAÇÃO (BRONZE -> SILVER -> GOLD)
         # ---------------------------------------------------------
@@ -87,12 +85,12 @@ def rodar_pipeline_completo():
         analise_voos()
 
         print("\n" + "="*60)
-        print(" ✅ PIPELINE FINALIZADO COM SUCESSO! DADOS PRONTOS NA GOLD.")
+        print(" PIPELINE FINALIZADO COM SUCESSO! DADOS PRONTOS NA GOLD.")
         print("="*60)
 
     except Exception as e:
         print("\n" + "="*60)
-        print(f" ❌ ERRO FATAL NO PIPELINE: {e}")
+        print(f" ERRO FATAL NO PIPELINE: {e}")
         print("="*60)
 
 if __name__ == "__main__":
