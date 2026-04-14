@@ -1,5 +1,6 @@
 """
 ====================
+municipios_viagens.py
 Enriquece os CSVs de viagens da ANTT (camada bronze) com o município
 de destino de cada viagem, usando as coordenadas lat/long que representam
 o PONTO DE FIM da viagem.
@@ -260,10 +261,5 @@ def processar_todos(bronze_dir: Path = BRONZE_DIR, silver_dir: Path = SILVER_DIR
 
     log.info(f"Concluído. {total_novos} arquivo(s) novo(s) gerado(s).")
     log.info(f"Camada silver: {silver_dir.resolve()}")
-
-# ── Execução ──────────────────────────────────────────────────────────────────
-
-#if __name__ == "__main__":
-#    processar_todos()
 
 

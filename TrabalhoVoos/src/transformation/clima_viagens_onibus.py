@@ -1,5 +1,5 @@
 """
-enrich_clima.py
+clima_viagens_onibus.py
 ===============
 Terceira etapa do pipeline. Enriquece os CSVs de viagens da camada silver
 com dados climáticos do dia exato de cada viagem, na coordenada do ponto
@@ -278,7 +278,3 @@ def processar_todos(silver_dir: Path = SILVER_DIR, gold_dir: Path = GOLD_DIR):
 
     log.info(f"Concluído. {total_novos} arquivo(s) novo(s) gerado(s).")
     log.info(f"Camada gold: {gold_dir.resolve()}")
-
-
-#if __name__ == "__main__":
-#    processar_todos()

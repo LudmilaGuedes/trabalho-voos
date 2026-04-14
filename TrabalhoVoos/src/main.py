@@ -23,13 +23,17 @@ from ingestion.wether_enrich import processar_todos_os_arquivos
 # 2. Transformation
 from transformation.clean_aerodromos import clean_airports_data
 from transformation.clean_voos import clean_flights_data
+from transformation.classificar_atraso import construir_tabela_dashboard
+#onibus
 from transformation.municipios_viagens import processar_todos as processar_municipios
 from transformation.clima_viagens_onibus import processar_todos as processar_clima_onibus
-from transformation.classificar_atraso import construir_tabela_dashboard
 
 # 3. Analytics
-from analytics.analise_viagens_onibus import processar_todos as analisar_onibus
 from analytics.analise_viagens_voos import analise_voos
+#onibus
+from analytics.analise_viagens_onibus import processar_todos as analisar_onibus
+from analytics.analise_viagens_onibus import analise_visual_onibus
+
 
 def rodar_pipeline_completo():
     print("="*60)
@@ -80,6 +84,8 @@ def rodar_pipeline_completo():
         print("\n[FASE 3] ANALYTICS...")
         print("-> Analisando dados de Ônibus...")
         analisar_onibus()
+        analise_visual_onibus()
+
 
         print("-> Analisando dados de Voos...")
         analise_voos()

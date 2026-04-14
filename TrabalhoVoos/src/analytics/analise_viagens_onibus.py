@@ -1,5 +1,5 @@
 """
-analyze_atrasos.py
+analise_viagens_onibus.py
 ==================
 Quarta etapa do pipeline. Lê todos os arquivos da camada gold (viagens
 enriquecidas com município e clima), calcula atrasos e classifica o
@@ -189,6 +189,182 @@ def processar_todos(gold_dir: Path = GOLD_DIR, analytics_dir: Path = ANALYTICS_D
 
     log.info("=" * 50)
 
-#Tirei o main daqui por que criei arquivo para rodar tudo de uma vez (main_antt)
-#if __name__ == "__main__":
-# processar_todos()
+# ── Análise Visual ────────────────────────────────────────────────────────────
+
+def classificar_clima_grupo(row):
+    """Classifica condição climática com base nos indicadores numéricos."""
+    if pd.notna(row.get("chuva_mm")) and row["chuva_mm"] > 5:
+        return "Chuva"
+    elif pd.notna(row.get("precipitacao_mm")) and row["precipitacao_mm"] > 5:
+        return "Chuva"
+    elif pd.notna(row.get("vento_max_kmh")) and row["vento_max_kmh"] > 35:
+        return "Vento Forte"
+    elif pd.notna(row.get("temp_media_c")) and row["temp_media_c"] > 0:
+        return "Nublado"
+    else:
+        return "Céu Limpo"
+
+
+def analise_visual_onibus(analytics_dir: Path = ANALYTICS_DIR):
+    import matplotlib.pyplot as plt
+    import seaborn as sns
+    import statsmodels.api as sm
+
+    CAMINHO = analytics_dir / "viagens_com_atraso.csv"
+    if not CAMINHO.exists():
+        log.error(f"Arquivo não encontrado: {CAMINHO}. Execute processar_todos() primeiro.")
+        return
+
+    log.info("Carregando dados para análise visual...")
+    df = pd.read_csv(CAMINHO, encoding="utf-8", low_memory=False)
+
+    # ── Preparação de colunas ──────────────────────────────────────────────────
+    df["data_hora_programada"] = pd.to_datetime(df["data_hora_programada"], errors="coerce")
+    df["data_inicio_viagem"]   = pd.to_datetime(df["data_inicio_viagem"],   errors="coerce")
+
+    # Tempo de atraso em minutos (apenas quem atrasou)
+    df["minutos_atraso"] = (
+        (df["data_inicio_viagem"] - df["data_hora_programada"])
+        .dt.total_seconds()
+        .div(60)
+        .clip(lower=0)
+    )
+    df.loc[~df["houve_atraso"], "minutos_atraso"] = np.nan
+
+    # Grupo climático
+    df["clima_grupo"] = df.apply(classificar_clima_grupo, axis=1)
+
+    # Período do dia (garante coluna mesmo se já existir)
+    if "periodo_dia" not in df.columns:
+        df["periodo_dia"] = df["data_inicio_viagem"].apply(classificar_periodo)
+
+    sns.set_theme(style="whitegrid", palette="muted")
+
+    # ── 1. Estatísticas gerais do tempo de atraso ──────────────────────────────
+    log.info("1. Estatísticas gerais")
+    print("\n=== Estatísticas Gerais — Tempo de Atraso (minutos) ===")
+    print(df["minutos_atraso"].describe().round(2).to_string())
+
+    # ── 2. Box plot: linhas vs atraso ──────────────────────────────────────────
+    log.info("2. Box plot linhas vs atraso")
+    top_linhas = (
+        df[df["houve_atraso"]]
+        .groupby("nu_linha")["minutos_atraso"]
+        .median()
+        .nlargest(15)
+        .index
+    )
+    df_box = df[df["nu_linha"].isin(top_linhas)].copy()
+    df_box["nu_linha"] = df_box["nu_linha"].astype(str)
+
+    fig, ax = plt.subplots(figsize=(14, 6))
+    sns.boxplot(
+        data=df_box,
+        x="nu_linha",
+        y="minutos_atraso",
+        order=[str(l) for l in top_linhas],
+        ax=ax,
+        showfliers=False,
+    )
+    ax.set_title("Distribuição do Atraso por Linha (Top 15 medianas)", fontsize=13)
+    ax.set_xlabel("Linha")
+    ax.set_ylabel("Atraso (min)")
+    plt.xticks(rotation=45)
+    plt.tight_layout()
+    #plt.savefig(analytics_dir / "boxplot_linhas_atraso.png", dpi=150)
+    plt.show()
+
+    # ── 3. Atrasos por clima ───────────────────────────────────────────────────
+    log.info("3. Atraso por clima")
+    clima_atraso = (
+        df.groupby("clima_grupo")["minutos_atraso"]
+        .mean()
+        .dropna()
+        .sort_values(ascending=False)
+    )
+
+    fig, ax = plt.subplots(figsize=(8, 5))
+    clima_atraso.plot(kind="bar", ax=ax, color=sns.color_palette("coolwarm", len(clima_atraso)))
+    ax.set_title("Atraso Médio por Condição Climática", fontsize=13)
+    ax.set_xlabel("Condição")
+    ax.set_ylabel("Atraso médio (min)")
+    plt.xticks(rotation=30)
+    plt.tight_layout()
+    #plt.savefig(analytics_dir / "barras_clima_atraso.png", dpi=150)
+    plt.show()
+
+    # ── 4. Atrasos por período do dia ──────────────────────────────────────────
+    log.info("4. Atraso por período do dia")
+    ordem_periodo = ["manhã", "tarde", "noite"]
+    periodo_atraso = (
+        df.groupby("periodo_dia")["minutos_atraso"]
+        .mean()
+        .reindex(ordem_periodo)
+        .dropna()
+    )
+
+    fig, ax = plt.subplots(figsize=(7, 5))
+    periodo_atraso.plot(kind="bar", ax=ax, color=["#4C9BE8", "#F4A261", "#264653"])
+    ax.set_title("Atraso Médio por Período do Dia", fontsize=13)
+    ax.set_xlabel("Período")
+    ax.set_ylabel("Atraso médio (min)")
+    plt.xticks(rotation=0)
+    plt.tight_layout()
+    #plt.savefig(analytics_dir / "barras_periodo_atraso.png", dpi=150)
+    plt.show()
+
+    # ── 5. Matriz de correlação: indicadores climáticos vs atraso ─────────────
+    log.info("5. Matriz de correlação")
+    cols_corr = ["minutos_atraso", "temp_media_c", "precipitacao_mm", "chuva_mm", "vento_max_kmh"]
+    cols_corr = [c for c in cols_corr if c in df.columns]
+    df_corr = df[cols_corr].dropna(how="all")
+
+    corr = df_corr.corr()
+
+    fig, ax = plt.subplots(figsize=(8, 6))
+    sns.heatmap(
+        corr,
+        annot=True,
+        fmt=".2f",
+        cmap="coolwarm",
+        center=0,
+        square=True,
+        ax=ax,
+        linewidths=0.5,
+    )
+    ax.set_title("Matriz de Correlação — Clima vs Atraso", fontsize=13)
+    plt.tight_layout()
+    #plt.savefig(analytics_dir / "heatmap_correlacao.png", dpi=150)
+    plt.show()
+
+    # ── 6. Regressão linear: indicadores climáticos → minutos de atraso ───────
+    log.info("6. Regressão linear")
+    regressores = ["temp_media_c", "precipitacao_mm", "chuva_mm", "vento_max_kmh"]
+    regressores = [c for c in regressores if c in df.columns]
+
+    df_reg = df[["minutos_atraso"] + regressores].dropna()
+
+    if df_reg.empty or df_reg["minutos_atraso"].isna().all():
+        log.warning("Dados insuficientes para regressão (sem viagens com atraso).")
+    else:
+        X = sm.add_constant(df_reg[regressores])
+        y = df_reg["minutos_atraso"]
+        modelo = sm.OLS(y, X).fit()
+
+        print("\n=== Regressão Linear — Indicadores Climáticos → Atraso (min) ===")
+        print(modelo.summary())
+
+        # Gráfico de coeficientes
+        coefs = modelo.params.drop("const")
+        erros = modelo.bse.drop("const")
+
+        fig, ax = plt.subplots(figsize=(8, 5))
+        ax.barh(coefs.index, coefs.values, xerr=erros.values, color="#457B9D", ecolor="#E63946")
+        ax.axvline(0, color="black", linewidth=0.8, linestyle="--")
+        ax.set_title("Coeficientes da Regressão Linear (OLS)", fontsize=13)
+        ax.set_xlabel("Coeficiente (impacto em minutos de atraso)")
+        plt.tight_layout()
+        #plt.savefig(analytics_dir / "regressao_coeficientes.png", dpi=150)
+        plt.show()
+
+    log.info("Análise visual concluída. Gráficos salvos em: %s", analytics_dir)
