@@ -36,12 +36,12 @@ def main():
 
     # ── clima ──────────────────────────────────────────────────────────────
     p_clima = subparsers.add_parser(
-        "clima",
-        help="Enriquece os CSVs da camada silver com dados climáticos (gold).",
+    "clima",
+    help="Enriquece os CSVs da camada silver com dados climáticos (gold).",
     )
-    p_clima.add_argument("--silver", type=str, default="./data/silver",
+    p_clima.add_argument("--silver", type=str, default="/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/silver",
         help="Pasta com os CSVs enriquecidos (padrão: ./data/silver).")
-    p_clima.add_argument("--gold", type=str, default="./data/gold",
+    p_clima.add_argument("--gold", type=str, default="/home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/data/gold",
         help="Pasta de saída dos CSVs com clima (padrão: ./data/gold).")
 
     # ── atrasos ────────────────────────────────────────────────────────────

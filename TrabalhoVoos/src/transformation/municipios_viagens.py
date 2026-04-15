@@ -106,7 +106,9 @@ def resolver_municipios(
         log.info(f"  Conversão OK — amostra: lat={lats[:3]}, lon={lons[:3]}")
 
     coords_rad = np.radians(np.column_stack([lats, lons]))
-    dist_rad, indices = tree.query(coords_rad, k=1, workers=-1)
+    dist_rad, indices = tree.query(coords_rad, k=1, workers=-1) 
+    #-1 quantas threads paralelas serão usadas para executar a busca do vizinho mais próximo: 
+# -1 é = use todos os núcleos de CPU disponíveis na máquina
 
     dist_km = dist_rad * RAIO_TERRA_KM
 
@@ -217,7 +219,6 @@ def ler_csv(caminho: str) -> pd.DataFrame:
         on_bad_lines="skip",
         low_memory=False,
     )
-
 
 # ── Processamento em lote ─────────────────────────────────────────────────────
 def processar_todos(bronze_dir: Path = BRONZE_DIR, silver_dir: Path = SILVER_DIR):

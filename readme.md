@@ -1,5 +1,26 @@
 # Readme - Ônibus 
 
+## Pipeline completo (main.py)
+```
+extract_antt.py
+      ↓
+clean_aerodromos.py 
+      ↓                                  
+clean_voos.py 
+      ↓                                  
+wether_enrich.py                         
+      ↓                                  
+classificar_atraso.py 
+
+municipios_viagens.py
+      ↓
+clima_viagens_onibus.py     ← dados de ônibus
+      ↓
+analise_viagens_onibus.py
+
+analise_viagens_voos.py     ← depende de classificar_atraso.py
+```
+
 ## Ingestion/Extração — ANTT Monitriip Viagens Regulares
 
 ### Descrição
@@ -102,7 +123,33 @@ As principais constantes do script podem ser ajustadas diretamente no arquivo:
 | `DOWNLOAD_DIR` | `data/bronze/` | Diretório de destino dos CSVs |
 | `STATE_FILE` | `./antt_state.json` | Arquivo de controle de downloads |
 | `CHECK_INTERVAL_MINUTES` | `60` | Intervalo do modo `--monitor` (em minutos) |
+## Agendamento automático (Cron Job)
 
+O script de extração da ANTT está configurado para rodar automaticamente **uma vez por ano, todo dia 31 de janeiro às 06:00**, via cron job.
+
+```
+0 6 31 1 * /home/julia/IBMEC/PROJETOSIV/projetocd4/.venv/bin/python /home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/src/ingestion/extract_antt.py >> /home/julia/IBMEC/PROJETOSIV/projetocd4/logs/antt_cron.log 2>&1
+```
+
+### Verificar o cron job
+
+```bash
+crontab -l
+```
+
+### Consultar logs da última execução
+
+```bash
+cat /home/julia/IBMEC/PROJETOSIV/projetocd4/logs/antt_cron.log
+```
+
+### Testar manualmente
+
+```bash
+/home/julia/IBMEC/PROJETOSIV/projetocd4/.venv/bin/python \
+  /home/julia/IBMEC/PROJETOSIV/projetocd4/TrabalhoVoos/src/ingestion/extract_antt.py
+```
+## TRANSFORMATION: 
 ## Enriquecimento — Município de Destino
 
 ### Descrição
@@ -134,13 +181,9 @@ brasileiros como referência. Os arquivos enriquecidos são salvos na camada
 pip install pandas numpy scipy
 ```
 
-> ⚠️ É necessário ter executado o `extract_antt.py` antes, para que existam
+> É necessário ter executado o `extract_antt.py` antes, para que existam
 > arquivos na camada bronze.
 
-**Execução:**
-```bash
-python municipios_viagens.py
-```
 O script varre automaticamente todos os arquivos `viagem_regular_*.csv`
 presentes em `data/bronze/` e gera os correspondentes em `data/silver/`.
 
@@ -188,3 +231,114 @@ presentes em `data/bronze/` e gera os correspondentes em `data/silver/`.
 | `DISTANCIA_MAX_KM` | `150.0` | Distância máxima para considerar uma coordenada válida |
 | `RAIO_TERRA_KM` | `6371.0` | Raio da Terra usado no cálculo Haversine |
 | `URL_GEO` | *(ver acima)* | URL do dataset de municípios brasileiros |
+
+
+
+## Enriquecimento Climático 
+
+Terceira etapa do pipeline. Cruza os dados de viagens da camada **silver** com dados climáticos históricos do dia exato de cada viagem, utilizando as coordenadas do ponto de fim já presentes nos dados da ANTT.
+
+### Fonte de dados
+
+[Open-Meteo Archive API](https://archive-api.open-meteo.com/v1/archive) — gratuita, sem necessidade de chave de API.
+
+### Colunas adicionadas
+
+| Coluna | Descrição |
+|---|---|
+| `temp_media_c` | Temperatura média do dia (°C) |
+| `precipitacao_mm` | Precipitação total do dia (mm) |
+| `chuva_mm` | Chuva total do dia (mm) |
+| `vento_max_kmh` | Velocidade máxima do vento (km/h) |
+
+
+### Estratégia de consulta
+
+Em vez de fazer uma chamada à API por viagem, o script agrupa as viagens por **(latitude, longitude, mês)** e busca os dados climáticos do mês inteiro de uma vez. A data exata de cada viagem é então cruzada com o resultado via join, resultando em um único valor climático por viagem com o mínimo de requisições possível.
+
+### Resiliência
+
+- **Cache em disco** (via `requests_cache`): evita reconsultar a API para grupos já processados, com validade de 1 hora.
+- **Cache em memória**: elimina duplicatas dentro da mesma execução.
+- **Rate limiting**: intervalo mínimo de 2,5s entre chamadas reais à API.
+- **Retry com backoff exponencial**: até 6 tentativas em caso de falha ou erro 429.
+- **Checkpoints automáticos**: o progresso é salvo em disco a cada 500 grupos processados.
+- **Graceful shutdown**: ao interromper a execução (`Ctrl+C`), o estado atual é salvo antes de encerrar.
+
+
+## Análise de Atrasos (`analise_viagens_onibus.py`)
+
+Quarta e última etapa do pipeline. Lê os arquivos da camada **gold**, calcula atrasos por viagem, classifica o motivo de cada atraso e gera análises estatísticas e visuais.
+
+### Lógica de atraso
+
+Uma viagem é considerada atrasada quando sua data/hora real de início é posterior à data/hora programada:
+
+```
+houve_atraso = data_inicio_viagem > data_hora_programada
+```
+
+### Classificação do motivo
+
+O motivo não é avaliado individualmente por viagem, mas pelo **contexto do grupo** (dia + período do dia). A premissa é: se a maioria das viagens de um mesmo período atrasou sem clima adverso, o problema é de ordem operacional.
+
+| Condição | Motivo |
+|---|---|
+| > 65% do grupo atrasou **e** sem clima adverso | `logística` |
+| Atrasou, mas não se enquadra acima | `clima` |
+| Não atrasou | `None` |
+
+**Thresholds de clima adverso** (ajustáveis nas configurações):
+
+| Variável | Limiar |
+|---|---|
+| `precipitacao_mm` | > 5,0 mm |
+| `chuva_mm` | > 5,0 mm |
+| `vento_max_kmh` | > 35,0 km/h |
+
+### Períodos do dia
+
+| Período | Horário |
+|---|---|
+| Manhã | 05:00 – 11:59 |
+| Tarde | 12:00 – 17:59 |
+| Noite | 18:00 – 04:59 |
+
+### Entrada e saída
+
+```
+data/gold/viagem_clima_*.csv  →  data/gold/analytics/viagens_com_atraso.csv
+```
+
+### Como executar
+
+```bash
+# Apenas processar e gerar o CSV
+pip install pandas numpy
+python analise_viagens_onibus.py
+
+# Para gerar os gráficos, instale também
+pip install matplotlib seaborn statsmodels
+```
+
+### Análises visuais
+
+Execute `analise_visual_onibus()` para gerar os seguintes gráficos:
+
+- **Box plot** das 15 linhas com maior mediana de atraso
+- **Barras** de atraso médio por condição climática (chuva, vento forte, nublado, céu limpo)
+- **Barras** de atraso médio por período do dia
+- **Heatmap** de correlação entre variáveis climáticas e tempo de atraso
+- **Regressão linear OLS** com coeficientes de impacto de cada variável climática no atraso em minutos
+
+### Resumo de saída no terminal
+
+Ao final do processamento, o script exibe um resumo consolidado:
+
+```
+Total de viagens   : 00.000
+Com atraso         : 00.000 (00.0%)
+  → Logística      : 00.000
+  → Clima          : 00.000
+Salvo em           : data/gold/analytics/viagens_com_atraso.csv
+```
