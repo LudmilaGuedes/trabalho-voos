@@ -29,7 +29,7 @@ from transformation.municipios_viagens import processar_todos as processar_munic
 from transformation.clima_viagens_onibus import processar_todos as processar_clima_onibus
 
 # 3. Analytics
-from analytics.analise_viagens_voos import analise_voos
+from analytics.analise_viagens_voos import analise_visual_voos
 #onibus
 from analytics.analise_viagens_onibus import processar_todos as analisar_onibus
 from analytics.analise_viagens_onibus import analise_visual_onibus
@@ -88,7 +88,7 @@ def rodar_pipeline_completo():
 
 
         print("-> Analisando dados de Voos...")
-        analise_voos()
+        analise_visual_voos()
 
         print("\n" + "="*60)
         print(" PIPELINE FINALIZADO COM SUCESSO! DADOS PRONTOS NA GOLD.")
