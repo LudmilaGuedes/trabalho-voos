@@ -1,4 +1,5 @@
 """
+extract_antt.py
 ANTT Monitriip - Downloader de Viagens Regulares
 =================================================
 Faz scraping do portal de dados abertos da ANTT e baixa automaticamente
@@ -31,7 +32,7 @@ from bs4 import BeautifulSoup
 
 BASE_URL = "https://dados.antt.gov.br/dataset/monitriip-servico-regular-viagens"
 
-DOWNLOAD_DIR = Path(__file__).resolve().parent.parent / "data" / "bronze"
+DOWNLOAD_DIR = Path(__file__).resolve().parent.parent.parent / "data" / "bronze"
 STATE_FILE = Path("./antt_state.json")   # rastreia arquivos já baixados
 ANO_MINIMO = 2024                        # filtro: apenas arquivos a partir deste ano
 CHECK_INTERVAL_MINUTES = 60             # intervalo de verificação no modo --monitor
