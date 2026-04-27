@@ -1,0 +1,29 @@
+stages:
+- build-dev
+
+push_to_ecr_dev:
+  stage: build-dev
+  image: docker:latest
+  services:
+    - docker:dind
+  variables:
+    # Nome do repositório no ECR
+    REPO_NAME: "nome-do-seu-repositorio "
+    # Tag específica para o ambiente de dev
+    IMAGE_TAG: "dev -$CI_COMMIT_SHORT_SHA"
+  before_script :
+    - apk add --no-cache aws-cli
+  script:
+    # 1. Login no ECR
+    - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin $ECR_REGISTRY
+
+    # 2. Build da imagem
+    - docker build -t $ECR_REGISTRY/$REPO_NAME:$IMAGE_TAG .
+    - docker tag $ECR_REGISTRY/$REPO_NAME:$IMAGE_TAG $ECR_REGISTRY/$REPO_NAME:dev-latest
+
+    # 3. Push das tags (específica e 'latest' de dev)
+    - docker push $ECR_REGISTRY/$REPO_NAME:$IMAGE_TAG
+    - docker push $ECR_REGISTRY/$REPO_NAME:dev -latest
+  rules:
+    # Só executa se o push for na branch 'dev'
+    - if: $CI_COMMIT_BRANCH == "dev"
