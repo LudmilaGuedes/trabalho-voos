@@ -13,7 +13,6 @@ Modos de uso:
 Dependências:
   pip install requests beautifulsoup4 schedule
 """
-##teste do CICD 
 import os
 import re
 import time
