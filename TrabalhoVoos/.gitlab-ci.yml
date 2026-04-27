@@ -17,5 +17,3 @@ push_to_ecr_dev:
     - docker tag $ECR_REGISTRY/$REPO_NAME:$IMAGE_TAG $ECR_REGISTRY/$REPO_NAME:dev-latest
     - docker push $ECR_REGISTRY/$REPO_NAME:$IMAGE_TAG
     - docker push $ECR_REGISTRY/$REPO_NAME:dev-latest
-  rules:
-    - if: $CI_COMMIT_BRANCH == "dev"
