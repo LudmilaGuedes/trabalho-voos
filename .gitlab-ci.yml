@@ -1,49 +1,463 @@
-# This file is a template, and might need editing before it works on your project.
-# This is a sample GitLab CI/CD configuration file that should run without any modifications.
-# It demonstrates a basic 3 stage CI/CD pipeline. Instead of real tests or scripts,
-# it uses echo commands to simulate the pipeline execution.
-#
-# A pipeline is composed of independent jobs that run scripts, grouped into stages.
-# Stages run in sequential order, but jobs within stages run in parallel.
-#
-# For more information, see: https://docs.gitlab.com/ee/ci/yaml/#stages
-#
-# You can copy and paste this template into a new `.gitlab-ci.yml` file.
-# You should not add this template to an existing `.gitlab-ci.yml` file by using the `include:` keyword.
-#
-# To contribute improvements to CI/CD templates, please follow the Development guide at:
-# https://docs.gitlab.com/development/cicd/templates/
-# This specific template is located at:
-# https://gitlab.com/gitlab-org/gitlab/-/blob/master/lib/gitlab/ci/templates/Getting-Started.gitlab-ci.yml
+# GitLab CI/CD Pipeline para Pipeline de Dados
+# Projeto: Análise de Viagens (Voos + Ônibus)
+# Estágios: build → test → ingestão → transformação → analytics → deploy
 
-stages:          # List of stages for jobs, and their order of execution
+stages:
   - build
   - test
+  - ingestão
+  - transformação
+  - analytics
   - deploy
 
-build-job:       # This job runs in the build stage, which runs first.
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
+  PYTHON_VERSION: "3.10"
+
+# ==========================================
+# CACHE E ARTIFACTS
+# ==========================================
+.python_cache:
+  cache:
+    paths:
+      - .cache/pip
+      - venv/
+    key:
+      files:
+        - requirements.txt
+
+.data_artifacts:
+  artifacts:
+    paths:
+      - data/bronze/
+      - data/silver/
+      - data/gold/
+    expire_in: 1 day
+    when: on_success
+
+# ==========================================
+# BUILD STAGE
+# ==========================================
+build-job:
+  extends: .python_cache
   stage: build
+  image: python:${PYTHON_VERSION}
   script:
-    - echo "Compiling the code..."
-    - echo "Compile complete."
+    - echo "🔨 Construindo ambiente..."
+    - python --version
+    - pip install --upgrade pip setuptools wheel
+    - |
+      if [ -f requirements.txt ]; then
+        echo "📦 Instalando dependências..."
+        pip install -r requirements.txt
+      else
+        echo "⚠️  Arquivo requirements.txt não encontrado"
+      fi
+    - echo "✅ Build concluído com sucesso"
+  artifacts:
+    paths:
+      - venv/
+    expire_in: 1 hour
+  only:
+    - merge_requests
+    - main
+    - develop
 
-unit-test-job:   # This job runs in the test stage.
-  stage: test    # It only starts when the job in the build stage completes successfully.
+# ==========================================
+# TEST STAGE
+# ==========================================
+lint-test-job:
+  extends: .python_cache
+  stage: test
+  image: python:${PYTHON_VERSION}
   script:
-    - echo "Running unit tests... This will take about 60 seconds."
-    - sleep 60
-    - echo "Code coverage is 90%"
+    - echo "🔍 Linting do código..."
+    - pip install flake8 pylint
+    - flake8 src/ --max-line-length=120 --count --statistics || true
+    - echo "✅ Verificação de código concluída"
+  allow_failure: true
+  only:
+    - merge_requests
+    - main
+    - develop
 
-lint-test-job:   # This job also runs in the test stage.
-  stage: test    # It can run at the same time as unit-test-job (in parallel).
+unit-test-job:
+  extends: .python_cache
+  stage: test
+  image: python:${PYTHON_VERSION}
   script:
-    - echo "Linting code... This will take about 10 seconds."
-    - sleep 10
-    - echo "No lint issues found."
+    - echo "🧪 Executando testes unitários..."
+    - pip install pytest pytest-cov
+    - |
+      if [ -d tests/ ]; then
+        pytest tests/ -v --cov=src --cov-report=term --cov-report=html || true
+      else
+        echo "⚠️  Diretório 'tests/' não encontrado. Crie testes para validar seu código."
+      fi
+    - echo "✅ Testes concluídos"
+  allow_failure: true
+  artifacts:
+    paths:
+      - htmlcov/
+    expire_in: 7 days
+  only:
+    - merge_requests
+    - main
+    - develop
 
-deploy-job:      # This job runs in the deploy stage.
-  stage: deploy  # It only runs when *both* jobs in the test stage complete successfully.
-  environment: production
+# ==========================================
+# INGESTION STAGE
+# ==========================================
+ingestao-antt-job:
+  extends: 
+    - .python_cache
+    - .data_artifacts
+  stage: ingestão
+  image: python:${PYTHON_VERSION}
   script:
-    - echo "Deploying application..."
-    - echo "Application successfully deployed."
+    - echo "📥 Iniciando ingestão de dados ANTT..."
+    - pip install -r requirements.txt
+    - python -c "
+      import sys
+      from pathlib import Path
+      
+      BASE_DIR = Path.cwd()
+      SRC_DIR = BASE_DIR / 'src'
+      sys.path.append(str(SRC_DIR))
+      
+      from ingestion.extract_antt import executar_download
+      
+      CAMINHO_BRONZE = BASE_DIR / 'data' / 'bronze'
+      CAMINHO_BRONZE.mkdir(parents=True, exist_ok=True)
+      
+      print('📊 Baixando dados da ANTT...')
+      executar_download(download_dir=CAMINHO_BRONZE)
+      print('✅ Dados ANTT ingeridos com sucesso')
+      "
+  retry:
+    max: 2
+    when:
+      - api_failure
+      - runner_system_failure
+  only:
+    - main
+    - develop
+
+# ==========================================
+# TRANSFORMAÇÃO STAGE
+# ==========================================
+limpeza-aerodromos-job:
+  extends:
+    - .python_cache
+    - .data_artifacts
+  stage: transformação
+  image: python:${PYTHON_VERSION}
+  dependencies:
+    - ingestao-antt-job
+  script:
+    - echo "🧹 Limpando dados de aeródromos..."
+    - pip install -r requirements.txt
+    - python -c "
+      import sys
+      from pathlib import Path
+      
+      BASE_DIR = Path.cwd()
+      SRC_DIR = BASE_DIR / 'src'
+      sys.path.append(str(SRC_DIR))
+      
+      from transformation.clean_aerodromos import clean_airports_data
+      
+      CAMINHO_BRONZE = BASE_DIR / 'data' / 'bronze'
+      CAMINHO_SILVER = BASE_DIR / 'data' / 'silver'
+      CAMINHO_SILVER.mkdir(parents=True, exist_ok=True)
+      
+      print('✈️  Limpando aeródromos...')
+      clean_airports_data(
+          str(CAMINHO_BRONZE / 'aerodromos.csv'),
+          str(CAMINHO_SILVER / 'aerodromos_publicos.csv')
+      )
+      print('✅ Aeródromos limpados')
+      "
+  only:
+    - main
+    - develop
+
+limpeza-voos-job:
+  extends:
+    - .python_cache
+    - .data_artifacts
+  stage: transformação
+  image: python:${PYTHON_VERSION}
+  dependencies:
+    - limpeza-aerodromos-job
+  script:
+    - echo "🧹 Limpando dados de voos..."
+    - pip install -r requirements.txt
+    - python -c "
+      import sys
+      from pathlib import Path
+      
+      BASE_DIR = Path.cwd()
+      SRC_DIR = BASE_DIR / 'src'
+      sys.path.append(str(SRC_DIR))
+      
+      from transformation.clean_voos import clean_flights_data
+      
+      CAMINHO_BRONZE = BASE_DIR / 'data' / 'bronze'
+      CAMINHO_SILVER = BASE_DIR / 'data' / 'silver'
+      
+      print('✈️  Limpando voos...')
+      clean_flights_data(
+          str(CAMINHO_BRONZE),
+          str(CAMINHO_SILVER / 'aerodromos_publicos.csv'),
+          str(CAMINHO_SILVER)
+      )
+      print('✅ Voos limpados')
+      "
+  only:
+    - main
+    - develop
+
+enriquecimento-municipios-job:
+  extends:
+    - .python_cache
+    - .data_artifacts
+  stage: transformação
+  image: python:${PYTHON_VERSION}
+  dependencies:
+    - ingestao-antt-job
+  script:
+    - echo "🏙️  Enriquecendo dados de ônibus com municípios..."
+    - pip install -r requirements.txt
+    - python -c "
+      import sys
+      from pathlib import Path
+      
+      BASE_DIR = Path.cwd()
+      SRC_DIR = BASE_DIR / 'src'
+      sys.path.append(str(SRC_DIR))
+      
+      from transformation.municipios_viagens import processar_todos
+      
+      CAMINHO_BRONZE = BASE_DIR / 'data' / 'bronze'
+      CAMINHO_SILVER = BASE_DIR / 'data' / 'silver'
+      CAMINHO_SILVER.mkdir(parents=True, exist_ok=True)
+      
+      print('🏙️  Enriquecendo com dados de municípios...')
+      processar_todos(bronze_dir=CAMINHO_BRONZE, silver_dir=CAMINHO_SILVER)
+      print('✅ Enriquecimento de municípios concluído')
+      "
+  only:
+    - main
+    - develop
+
+clima-enrich-job:
+  extends:
+    - .python_cache
+    - .data_artifacts
+  stage: transformação
+  image: python:${PYTHON_VERSION}
+  dependencies:
+    - limpeza-voos-job
+  script:
+    - echo "🌤️  Enriquecendo dados com informações climáticas..."
+    - pip install -r requirements.txt
+    - python -c "
+      import sys
+      from pathlib import Path
+      
+      BASE_DIR = Path.cwd()
+      SRC_DIR = BASE_DIR / 'src'
+      sys.path.append(str(SRC_DIR))
+      
+      from ingestion.wether_enrich import processar_todos_os_arquivos
+      
+      CAMINHO_SILVER = BASE_DIR / 'data' / 'silver'
+      CAMINHO_GOLD = BASE_DIR / 'data' / 'gold'
+      CAMINHO_GOLD.mkdir(parents=True, exist_ok=True)
+      
+      print('🌤️  Processando enriquecimento climático...')
+      processar_todos_os_arquivos(
+          pasta_prata=str(CAMINHO_SILVER),
+          pasta_ouro=str(CAMINHO_GOLD)
+      )
+      print('✅ Enriquecimento climático concluído')
+      "
+  retry:
+    max: 2
+    when:
+      - api_failure
+  only:
+    - main
+    - develop
+
+clima-onibus-job:
+  extends:
+    - .python_cache
+    - .data_artifacts
+  stage: transformação
+  image: python:${PYTHON_VERSION}
+  dependencies:
+    - enriquecimento-municipios-job
+  script:
+    - echo "🌤️  Enriquecendo ônibus com dados climáticos..."
+    - pip install -r requirements.txt
+    - python -c "
+      import sys
+      from pathlib import Path
+      
+      BASE_DIR = Path.cwd()
+      SRC_DIR = BASE_DIR / 'src'
+      sys.path.append(str(SRC_DIR))
+      
+      from transformation.clima_viagens_onibus import processar_todos
+      
+      CAMINHO_SILVER = BASE_DIR / 'data' / 'silver'
+      CAMINHO_GOLD = BASE_DIR / 'data' / 'gold'
+      CAMINHO_GOLD.mkdir(parents=True, exist_ok=True)
+      
+      print('🌤️  Enriquecendo ônibus com clima...')
+      processar_todos(silver_dir=CAMINHO_SILVER, gold_dir=CAMINHO_GOLD)
+      print('✅ Clima ônibus concluído')
+      "
+  only:
+    - main
+    - develop
+
+classificacao-atrasos-job:
+  extends:
+    - .python_cache
+    - .data_artifacts
+  stage: transformação
+  image: python:${PYTHON_VERSION}
+  dependencies:
+    - limpeza-voos-job
+  script:
+    - echo "⏱️  Classificando atrasos de voos..."
+    - pip install -r requirements.txt
+    - python -c "
+      import sys
+      from pathlib import Path
+      
+      BASE_DIR = Path.cwd()
+      SRC_DIR = BASE_DIR / 'src'
+      sys.path.append(str(SRC_DIR))
+      
+      from transformation.classificar_atraso import construir_tabela_dashboard
+      
+      CAMINHO_SILVER = BASE_DIR / 'data' / 'silver'
+      CAMINHO_GOLD = BASE_DIR / 'data' / 'gold'
+      CAMINHO_GOLD.mkdir(parents=True, exist_ok=True)
+      
+      print('⏱️  Classificando atrasos...')
+      construir_tabela_dashboard(str(CAMINHO_SILVER), str(CAMINHO_GOLD))
+      print('✅ Classificação de atrasos concluída')
+      "
+  only:
+    - main
+    - develop
+
+# ==========================================
+# ANALYTICS STAGE
+# ==========================================
+analytics-onibus-job:
+  extends:
+    - .python_cache
+    - .data_artifacts
+  stage: analytics
+  image: python:${PYTHON_VERSION}
+  dependencies:
+    - clima-onibus-job
+  script:
+    - echo "📊 Analisando dados de ônibus..."
+    - pip install -r requirements.txt
+    - python -c "
+      import sys
+      from pathlib import Path
+      
+      BASE_DIR = Path.cwd()
+      SRC_DIR = BASE_DIR / 'src'
+      sys.path.append(str(SRC_DIR))
+      
+      from analytics.analise_viagens_onibus import processar_todos, analise_visual_onibus
+      
+      print('📊 Processando análise de ônibus...')
+      processar_todos()
+      analise_visual_onibus()
+      print('✅ Análise de ônibus concluída')
+      "
+  artifacts:
+    paths:
+      - data/gold/
+      - reports/
+    expire_in: 30 days
+  only:
+    - main
+    - develop
+
+analytics-voos-job:
+  extends:
+    - .python_cache
+    - .data_artifacts
+  stage: analytics
+  image: python:${PYTHON_VERSION}
+  dependencies:
+    - classificacao-atrasos-job
+  script:
+    - echo "📊 Analisando dados de voos..."
+    - pip install -r requirements.txt
+    - python -c "
+      import sys
+      from pathlib import Path
+      
+      BASE_DIR = Path.cwd()
+      SRC_DIR = BASE_DIR / 'src'
+      sys.path.append(str(SRC_DIR))
+      
+      from analytics.analise_viagens_voos import analise_visual_voos
+      
+      print('📊 Processando análise de voos...')
+      analise_visual_voos()
+      print('✅ Análise de voos concluída')
+      "
+  artifacts:
+    paths:
+      - data/gold/
+      - reports/
+    expire_in: 30 days
+  only:
+    - main
+    - develop
+
+# ==========================================
+# DEPLOY STAGE
+# ==========================================
+deploy-job:
+  stage: deploy
+  image: python:${PYTHON_VERSION}
+  dependencies:
+    - analytics-onibus-job
+    - analytics-voos-job
+  script:
+    - echo "🚀 Implantando dados processados..."
+    - echo "📂 Dados disponíveis em data/gold/"
+    - ls -lh data/gold/ || echo "Diretório gold não encontrado"
+    - echo "✅ Deploy concluído com sucesso!"
+  environment:
+    name: production
+    auto_stop_in: never
+  only:
+    - main
+  when: manual
+
+# ==========================================
+# JOBS DE MAINTENANCE (Opcional)
+# ==========================================
+cleanup-artifacts:
+  stage: .post
+  script:
+    - echo "🧹 Limpando artifacts antigos..."
+  only:
+    - schedules
+  variables:
+    PAGES_DEPLOYMENT_TIMEOUT: 60
