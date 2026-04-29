@@ -61,7 +61,7 @@ build-job:
   only:
     - merge_requests
     - main
-    - develop
+    - dev
 
 # ==========================================
 # TEST STAGE
