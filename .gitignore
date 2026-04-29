@@ -3,3 +3,103 @@
 .env
 .data
 .cache_clima.sqlite
+
+
+# .gitignore para Pipeline de Dados
+
+# ========== Python ==========
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# ========== Virtual Environment ==========
+venv/
+ENV/
+env/
+.venv
+
+# ========== IDE ==========
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-project
+*.sublime-workspace
+.project
+.pydevproject
+.settings/
+
+# ========== Testing ==========
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.hypothesis/
+*.cover
+
+# ========== Data (Importante!) ==========
+# Descomente se quiser ignorar dados locais (já gerados pelo CI/CD)
+# data/bronze/
+# data/silver/
+# data/gold/
+
+# Mas sempre ignore arquivos temporários:
+*.tmp
+*.temp
+*.log
+*.csv.bak
+
+# ========== Artifacts do GitLab CI ==========
+.cache/
+
+# ========== Environment Variables ==========
+.env
+.env.local
+.env.*.local
+credentials.json
+secrets.yaml
+api_keys.txt
+
+# ========== OS Files ==========
+.DS_Store
+Thumbs.db
+.directory
+
+# ========== Notebooks (se usar Jupyter) ==========
+.ipynb_checkpoints/
+*.ipynb
+
+# ========== Build/Dist ==========
+*.tar.gz
+*.zip
+dist/
+build/
+
+# ========== Misc ==========
+*.bak
+*.orig
+*.swp
+*~
+.#*
