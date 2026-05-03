@@ -12,3 +12,4 @@ scikit-learn
 PyYAML
 python-dateutil
 requests-cache
+retry
