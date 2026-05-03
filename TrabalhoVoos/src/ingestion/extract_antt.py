@@ -13,7 +13,6 @@ Modos de uso:
 Dependências:
   pip install requests beautifulsoup4 schedule
 """
-
 import os
 import re
 import time
