@@ -1,19 +1,15 @@
-FROM python:3.12-slim 
+FROM python:3.12-slim
 
 WORKDIR /TrabalhoVoos
 
-COPY requirements.txt .
+# COPY requirements.txt. 
 
-RUN pip install --no-cache-dir -r requirements.txt 
+# RUN pip install --no-cache-dir requirements.txt. 
 
-COPY . . 
+COPY . /TrabalhoVoos
+
+RUN pip install --no-cache-dir flask pandas numpy matplotlib seaborn requests beautifulsoup4 python-dotenv requests-cache retry statsmodels
 
 EXPOSE 8000
 
-CMD ["python", "src/main.py"]
-
-
-
-
-
-
+CMD ["python", "app.py"]
