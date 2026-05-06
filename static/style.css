@@ -1,0 +1,96 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f8fb;
+  color: #082b4c;
+}
+
+header {
+  background: white;
+  padding: 18px 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+header img {
+  height: 70px;
+}
+
+nav a {
+  margin-left: 28px;
+  text-decoration: none;
+  color: #082b4c;
+  font-weight: bold;
+}
+
+.hero {
+  min-height: 430px;
+  display: flex;
+  align-items: center;
+  padding: 60px;
+  background: linear-gradient(135deg, #0b4f8a, #1bb3d8);
+  color: white;
+}
+
+.hero h1 {
+  font-size: 44px;
+  max-width: 700px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  max-width: 650px;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+button {
+  background: #ffc928;
+  color: #082b4c;
+  border: none;
+  padding: 15px 28px;
+  border-radius: 30px;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 50px 60px;
+}
+
+.card {
+  background: white;
+  border-radius: 18px;
+  padding: 30px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.card h2 {
+  font-size: 34px;
+  color: #0b77bd;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #4b5b6b;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  background: #082b4c;
+  color: white;
+}

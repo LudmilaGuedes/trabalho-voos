@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>SemAtraso.com</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <header>
+    <img src="/static/logo_sematraso.png" alt="Logo SemAtraso">
+    <nav>
+      <a href="#">Início</a>
+      <a href="#">Voos</a>
+      <a href="#">Ônibus</a>
+      <a href="/health">Status</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Previsão e análise de atrasos em viagens</h1>
+      <p>
+        Plataforma inteligente para analisar atrasos em voos e ônibus,
+        cruzando dados operacionais, clima e histórico de viagens.
+      </p>
+      <button onclick="carregarResumo()">Ver resumo</button>
+    </div>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <h2 id="voos">--</h2>
+      <p>Voos analisados</p>
+    </div>
+
+    <div class="card">
+      <h2 id="onibus">--</h2>
+      <p>Viagens de ônibus analisadas</p>
+    </div>
+
+    <div class="card">
+      <h2 id="atrasos">--</h2>
+      <p>Atrasos detectados</p>
+    </div>
+
+    <div class="card">
+      <h2 id="motivo">--</h2>
+      <p>Principal motivo</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>SemAtraso.com © 2026 — Projeto de Ciência de Dados</p>
+  </footer>
+
+  <script>
+    async function carregarResumo() {
+      const resposta = await fetch('/api/resumo');
+      const dados = await resposta.json();
+
+      document.getElementById('voos').innerText = dados.voos_analisados;
+      document.getElementById('onibus').innerText = dados.onibus_analisados;
+      document.getElementById('atrasos').innerText = dados.atrasos_detectados;
+      document.getElementById('motivo').innerText = dados.principal_motivo;
+    }
+
+    carregarResumo();
+  </script>
+
+</body>
+</html>
