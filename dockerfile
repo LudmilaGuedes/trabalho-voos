@@ -2,7 +2,7 @@ FROM python:3.12-slim
 
 WORKDIR /TrabalhoVoos
 
-# COPY requirements.txt. 
+# COPY requirements.txt  /TrabalhoVoos/
 
 # RUN pip install --no-cache-dir requirements.txt. 
 
