@@ -203,7 +203,7 @@ def processar_todos_os_arquivos(pasta_prata: str, pasta_ouro: str):
         print(f"\n [V] SUCESSO! {nome_arquivo} foi finalizado!\n")
 
     print("==================================================")
-    print(" 🎉 TODOS OS ARQUIVOS FORAM PROCESSADOS COM SUCESSO! 🎉")
+    print(" TODOS OS ARQUIVOS FORAM PROCESSADOS COM SUCESSO! ")
     print("==================================================")
 
 if __name__ == "__main__":
