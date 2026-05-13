@@ -35,7 +35,7 @@ def converter_dms_para_decimal(coordenada_str):
 
 def clean_flights_data(input_path_voos: str, input_path_aerodromos: str, output_folder: str):
     """
-    Lê arquivos de voos, limpa, calcula atrasos, filtra > 60 min,
+    Lê arquivos de voos, limpa, calcula atrasos (transformando negativos em 0),
     cruza com aeródromos e salva um dataset separado para cias com mais de 100 voos.
     """
     # ==========================================
@@ -85,26 +85,25 @@ def clean_flights_data(input_path_voos: str, input_path_aerodromos: str, output_
             df['Partida Prevista'] = pd.to_datetime(df['Partida Prevista'], errors='coerce')
             df['Partida Real'] = pd.to_datetime(df['Partida Real'], errors='coerce')
 
+            # Calcula o atraso bruto em minutos
             df['Atraso_Saida_Minutos'] = (df['Partida Real'] - df['Partida Prevista']).dt.total_seconds() / 60
             df['Atraso_Saida_Minutos'] = df['Atraso_Saida_Minutos'].round(2)
+            
+            # NORMALIZAÇÃO: Se saiu adiantado (negativo), transforma em 0
+            df['Atraso_Saida_Minutos'] = df['Atraso_Saida_Minutos'].clip(lower=0)
 
         dataframes.append(df)
 
     print("\nConcatenando todos os meses...")
     df_completo = pd.concat(dataframes, ignore_index=True)
 
-    # ==========================================
-    # 3. FILTRAR APENAS VOOS MUITO ATRASADOS (> 60 MIN)
-    # ==========================================
-    print("Filtrando voos com mais de 1 hora de atraso (> 60 minutos)...")
-    total_antes = len(df_completo)
-    df_completo = df_completo[df_completo['Atraso_Saida_Minutos'] > 60]
-    print(f"-> Redução: de {total_antes} voos no total para {len(df_completo)} voos muito atrasados!")
+    # REMOVIDO: O bloco que filtrava apenas voos com > 60 min de atraso.
+    # Agora a variável df_completo carrega 100% dos voos válidos.
 
     # ==========================================
-    # 4. CRUZAMENTO DAS COORDENADAS (MERGE)
+    # 3. CRUZAMENTO DAS COORDENADAS (MERGE)
     # ==========================================
-    print("Enriquecendo dados com Latitude e Longitude...")
+    print(f"Enriquecendo {len(df_completo)} voos com Latitude e Longitude...")
     df_completo = pd.merge(df_completo, aero_origem, how='left', left_on='ICAO Aeródromo Origem', right_on='OACI_Join_Origem')
     df_completo = df_completo.drop(columns=['OACI_Join_Origem'])
 
@@ -112,7 +111,7 @@ def clean_flights_data(input_path_voos: str, input_path_aerodromos: str, output_
     df_completo = df_completo.drop(columns=['OACI_Join_Destino'])
 
     # ==========================================
-    # 5. DIVIDIR E SALVAR POR COMPANHIA AÉREA (> 100 VOOS)
+    # 4. DIVIDIR E SALVAR POR COMPANHIA AÉREA (> 100 VOOS NO TOTAL)
     # ==========================================
     os.makedirs(output_folder, exist_ok=True)
     
@@ -126,17 +125,17 @@ def clean_flights_data(input_path_voos: str, input_path_aerodromos: str, output_
     for empresa, df_empresa in grupos_empresas:
         qtd_voos = len(df_empresa)
         
-        # O NOVO FILTRO AQUI:
+        # Mantivemos a regra de salvar apenas empresas com histórico relevante (> 100 voos totais)
         if qtd_voos < 100:
-            print(f" [X] Ignorado: {empresa} (Apenas {qtd_voos} voos atrasados - Menos que 100)")
-            continue # Pula para a próxima empresa sem salvar
+            print(f" [X] Ignorado: {empresa} (Apenas {qtd_voos} voos no total - Menos que 100)")
+            continue 
             
         empresa_limpa = str(empresa).strip().replace("/", "_")
-        nome_arquivo = f"voos_atrasados_{empresa_limpa}.csv"
+        nome_arquivo = f"voos_atrasados_{empresa_limpa}.csv" # Mantive o nome do arquivo, mas agora tem todos os voos
         caminho_saida = os.path.join(output_folder, nome_arquivo)
         
         df_empresa.to_csv(caminho_saida, index=False, sep=';', encoding='utf-8')
-        print(f" [V] Salvo: {nome_arquivo} ({qtd_voos} voos atrasados)")
+        print(f" [V] Salvo: {nome_arquivo} ({qtd_voos} voos processados)")
 
     print("\nTodo o processo foi concluído com sucesso!")
 
