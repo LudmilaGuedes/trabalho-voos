@@ -1,9 +1,9 @@
 from pathlib import Path
-from transformation.clean_aerodromos import clean_airports_data
-from transformation.clean_voos import clean_flights_data
-from transformation.municipios_viagens import processar_todos as processar_municipios
-from transformation.clima_viagens_onibus import processar_todos as processar_clima
-from transformation.classificar_atraso import construir_tabela_dashboard
+from clean_aerodromos import clean_airports_data
+from clean_voos import clean_flights_data
+from municipios_viagens import processar_todos as processar_municipios
+from clima_viagens_onibus import processar_todos as processar_clima
+from classificar_atraso import construir_tabela_dashboard
 
 def main():
     print("Iniciando pipeline de transformacao\n")
@@ -59,3 +59,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+

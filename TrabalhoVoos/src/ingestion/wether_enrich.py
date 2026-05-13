@@ -183,9 +183,15 @@ def processar_todos_os_arquivos(pasta_prata: str, pasta_ouro: str):
         df.to_csv(caminho_ouro, index=False, sep=';', encoding='utf-8')
         print(f"\n [V] SUCESSO! {nome_arquivo} finalizado!\n")
 
+<<<<<<< HEAD
     print("="*50)
     print(" 🎉 TODOS OS ARQUIVOS FORAM PROCESSADOS! 🎉")
     print("="*50)
+=======
+    print("==================================================")
+    print(" TODOS OS ARQUIVOS FORAM PROCESSADOS COM SUCESSO! ")
+    print("==================================================")
+>>>>>>> db0837132d2b7cc0627fa62e336b0929ac7e2aa1
 
 if __name__ == "__main__":
     DIRETORIO_ATUAL = Path(__file__).resolve().parent 
