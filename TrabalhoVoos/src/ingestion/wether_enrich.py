@@ -5,6 +5,7 @@ import glob
 from pathlib import Path
 import time
 from dotenv import load_dotenv 
+import numpy as np
 
 # ==========================================
 # 1. MAPEAMENTO DE PASTAS E ARQUIVO .ENV
@@ -23,8 +24,11 @@ API_KEYS = [
     os.getenv("API_KEY_ISA"),
     os.getenv("API_KEY_JULIA"),
     os.getenv("API_KEY_LIGA"),
-    os.getenv("API_KEY_NOVA")
+    os.getenv("API_KEY_NOVA"),
+    os.getenv("API_KEY_IBMEC_LUD"),
+    os.getenv("API_KEY_DANI")
 ]
+
 if None in API_KEYS:
     print("⚠️ ALERTA: Alguma chave de API não foi encontrada no arquivo .env!")
 
@@ -117,19 +121,47 @@ def processar_todos_os_arquivos(pasta_prata: str, pasta_ouro: str):
         print(f" PROCESSANDO: {nome_arquivo}")
         print("="*50)
         
-        # AQUI ESTÁ O SEGREDO DO RESUME SEGURO:
+        # 1. CARREGAMENTO E TIPAGEM
         if os.path.exists(caminho_ouro):
             print(f" -> Retomando progresso de uma execução que parou no meio...")
             df = pd.read_csv(caminho_ouro, sep=';', encoding='utf-8')
+            
+            # --- CAÇA FANTASMAS ---
+            colunas_limpar = ['Clima_Temperatura_C', 'Clima_Precipitacao_mm', 'Clima_Vento_kmh', 'Clima_Condicao']
+            for col in colunas_limpar:
+                if col in df.columns:
+                    df[col] = df[col].replace(['', ' ', 'None', 'NaN', 'nan'], np.nan)
+            
+            # Garante que o Pandas sabe que a Condição é Texto (object)
+            if 'Clima_Condicao' in df.columns:
+                df['Clima_Condicao'] = df['Clima_Condicao'].astype(object)
+
         else:
             print(f" -> Lendo base limpa original pela primeira vez...")
             df = pd.read_csv(caminho_arquivo, sep=';', encoding='utf-8')
-            # Criando colunas (Atenção ao 'C' maiúsculo em Temperatura)
-            df['Clima_Temperatura_C'] = None
-            df['Clima_Precipitacao_mm'] = None
-            df['Clima_Vento_kmh'] = None
-            df['Clima_Condicao'] = None
+            
+            # Colunas numéricas recebem NaN padrão (float)
+            df['Clima_Temperatura_C'] = np.nan
+            df['Clima_Precipitacao_mm'] = np.nan
+            df['Clima_Vento_kmh'] = np.nan
+            
+            # Coluna de texto recebe NaN forçado como 'object' (A grande correção!)
+            df['Clima_Condicao'] = pd.Series(np.nan, index=df.index, dtype=object)
 
+        # 2. FILTRO DE VOOS CANCELADOS
+        if 'Situação Voo' in df.columns:
+            total_antes = len(df)
+            # Mantém apenas os voos REALIZADOS
+            df = df[df['Situação Voo'].str.upper() == 'REALIZADO']
+            total_depois = len(df)
+            removidos = total_antes - total_depois
+            if removidos > 0:
+                print(f" -> Filtro: {removidos} voos cancelados/não realizados foram descartados.")
+        
+        # Reseta o index após os filtros
+        df = df.reset_index(drop=True)
+
+        # 3. VERIFICAÇÃO DE PENDÊNCIAS
         voos_faltantes = df['Clima_Temperatura_C'].isna().sum()
         print(f" -> Voos pendentes de clima: {voos_faltantes}")
 
@@ -137,6 +169,7 @@ def processar_todos_os_arquivos(pasta_prata: str, pasta_ouro: str):
             print(f" [V] 100% completo! Pulando...\n")
             continue
 
+        # 4. LOOP DE CONSULTA À API
         consultas_feitas_agora = 0
         indices = df.index.tolist()
         i = 0
@@ -145,7 +178,7 @@ def processar_todos_os_arquivos(pasta_prata: str, pasta_ouro: str):
             idx = indices[i]
             row = df.loc[idx]
             
-            # Se já tem clima, pula a linha (é assim que ele não gasta API a toa)
+            # Pula se a linha já tem clima
             if not pd.isna(row['Clima_Temperatura_C']):
                 i += 1
                 continue
@@ -156,18 +189,21 @@ def processar_todos_os_arquivos(pasta_prata: str, pasta_ouro: str):
             
             t, p, w, c = obter_clima(lat, lon, data_hora)
             
+            # Se bateu no limite da cota diária
             if t == "LIMITE":
                 print(f"\n [ALERTA] Chave {indice_chave_atual + 1} esgotada ou inválida!")
                 indice_chave_atual += 1 
                 
+                # Se todas as chaves acabaram
                 if indice_chave_atual >= len(API_KEYS):
                     print(" -> Salvando progresso seguro antes de hibernar...")
                     df.to_csv(caminho_ouro, index=False, sep=';', encoding='utf-8')
                     pausar_24_horas()
                     indice_chave_atual = 0 
                 
-                continue # Tenta a mesma linha com a nova chave
+                continue # Tenta a mesma linha com a chave nova
 
+            # Injeta os dados na tabela
             df.at[idx, 'Clima_Temperatura_C'] = t
             df.at[idx, 'Clima_Precipitacao_mm'] = p
             df.at[idx, 'Clima_Vento_kmh'] = w
@@ -176,10 +212,12 @@ def processar_todos_os_arquivos(pasta_prata: str, pasta_ouro: str):
             consultas_feitas_agora += 1
             i += 1
 
+            # Salva de 100 em 100 consultas para garantir
             if consultas_feitas_agora % 100 == 0:
                 print(f"    -> Salvamento automático: {consultas_feitas_agora} voos consultados...")
                 df.to_csv(caminho_ouro, index=False, sep=';', encoding='utf-8')
 
+        # Salva o final da companhia aérea
         df.to_csv(caminho_ouro, index=False, sep=';', encoding='utf-8')
         print(f"\n [V] SUCESSO! {nome_arquivo} finalizado!\n")
 
@@ -192,6 +230,6 @@ if __name__ == "__main__":
     DIRETORIO_RAIZ = DIRETORIO_ATUAL.parent.parent 
     
     CAMINHO_SILVER = DIRETORIO_RAIZ / "data" / "silver"
-    CAMINHO_OURO = DIRETORIO_RAIZ / "data" / "silver"  # Salva os _final na própria silver
+    CAMINHO_OURO = DIRETORIO_RAIZ / "data" / "silver"  
     
     processar_todos_os_arquivos(str(CAMINHO_SILVER), str(CAMINHO_OURO))
