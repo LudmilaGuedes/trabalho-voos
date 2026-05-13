@@ -9,7 +9,6 @@ DIRETORIO_RAIZ = Path(__file__).resolve().parent.parent
 CAMINHO_MODELO = DIRETORIO_RAIZ / "data" / "gold" / "modelo_atrasos.pkl"
 
 def buscar_clima_api(lat, lon, data_hora):
-    # (Mantive sua lógica de busca no Open-Meteo, ela é excelente!)
     url = "https://api.open-meteo.com/v1/forecast"
     params = {
         "latitude": lat, "longitude": lon,
