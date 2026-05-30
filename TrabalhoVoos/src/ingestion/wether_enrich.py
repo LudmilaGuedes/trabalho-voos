@@ -26,7 +26,9 @@ API_KEYS = [
     os.getenv("API_KEY_LIGA"),
     os.getenv("API_KEY_NOVA"),
     os.getenv("API_KEY_IBMEC_LUD"),
-    os.getenv("API_KEY_DANI")
+    os.getenv("API_KEY_DANI"),
+    os.getenv("API_KEY_IBMEC_ISA"),
+    os.getenv("API_KEY_ISA2")
 ]
 
 if None in API_KEYS:
@@ -222,7 +224,7 @@ def processar_todos_os_arquivos(pasta_prata: str, pasta_ouro: str):
         print(f"\n [V] SUCESSO! {nome_arquivo} finalizado!\n")
 
     print("="*50)
-    print(" 🎉 TODOS OS ARQUIVOS FORAM PROCESSADOS! 🎉")
+    print(" TODOS OS ARQUIVOS FORAM PROCESSADOS! 🎉")
     print("="*50)
 
 if __name__ == "__main__":
