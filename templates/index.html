@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>SemAtraso.com</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+<header>
+  <img src="/static/logo_sematraso.png" alt="Logo SemAtraso">
+
+  <nav>
+    <a href="#">Início</a>
+    <a href="#previsao">Previsão</a>
+    <a href="/health">Status</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Preveja atrasos em voos com dados reais de clima</h1>
+    <p>
+      Informe companhia aérea, origem, destino, data e horário para estimar
+      o atraso previsto.
+    </p>
+
+    <a class="btn" href="#previsao">Fazer previsão</a>
+  </div>
+</section>
+
+<section class="form-section" id="previsao">
+  <div class="form-card">
+
+    <h2>Previsão de atraso de voo</h2>
+
+    <form id="formPrevisao">
+
+      <label for="companhia">Companhia aérea</label>
+      <select id="companhia" required>
+        <option value="">Carregando companhias...</option>
+      </select>
+
+      <label for="origemBusca">Aeroporto de origem</label>
+      <input 
+        list="listaAeroportos" 
+        id="origemBusca" 
+        placeholder="Digite aeroporto..." 
+        required
+      >
+
+      <label for="destinoBusca">Aeroporto de destino</label>
+      <input 
+        list="listaAeroportos" 
+        id="destinoBusca" 
+        placeholder="Digite aeroporto..." 
+        required
+      >
+
+      <datalist id="listaAeroportos"></datalist>
+
+      <div class="grid-2">
+        <div>
+          <label for="data">Data do voo</label>
+          <input type="date" id="data" required>
+        </div>
+
+        <div>
+          <label for="hora">Horário do voo</label>
+          <input type="time" id="hora" required>
+        </div>
+      </div>
+
+      <button type="submit">Prever atraso</button>
+
+    </form>
+
+    <div id="resultado" class="resultado oculto"></div>
+
+  </div>
+</section>
+
+<footer>
+  <p>SemAtraso.com © 2026 — Projeto de Ciência de Dados</p>
+</footer>
+
+<script>
+let aeroportosGlobais = [];
+
+async function carregarCompanhias() {
+  const select = document.getElementById('companhia');
+
+  try {
+    const resposta = await fetch('/api/companhias');
+    const companhias = await resposta.json();
+
+    select.innerHTML = '<option value="">Selecione a companhia</option>';
+
+    companhias.forEach(cia => {
+      select.innerHTML += `
+        <option value="${cia.codigo}">
+          ${cia.nome}
+        </option>
+      `;
+    });
+
+  } catch (erro) {
+    select.innerHTML = '<option value="">Erro ao carregar companhias</option>';
+    console.error('Erro ao carregar companhias:', erro);
+  }
+}
+
+async function carregarAeroportos() {
+  const lista = document.getElementById('listaAeroportos');
+
+  try {
+    const resposta = await fetch('/api/aeroportos');
+    const aeroportos = await resposta.json();
+
+    aeroportosGlobais = aeroportos;
+    lista.innerHTML = '';
+
+    aeroportos.forEach(aero => {
+      lista.innerHTML += `
+        <option value="${aero.nome}"></option>
+      `;
+    });
+
+  } catch (erro) {
+    console.error('Erro ao carregar aeroportos:', erro);
+  }
+}
+
+function obterCodigoAeroporto(nomeDigitado) {
+  const aeroporto = aeroportosGlobais.find(a => a.nome === nomeDigitado);
+  return aeroporto ? aeroporto.codigo : '';
+}
+
+document.getElementById('formPrevisao').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const resultado = document.getElementById('resultado');
+  resultado.classList.remove('oculto');
+  resultado.innerHTML = 'Calculando previsão...';
+
+  const origemCodigo = obterCodigoAeroporto(
+    document.getElementById('origemBusca').value
+  );
+
+  const destinoCodigo = obterCodigoAeroporto(
+    document.getElementById('destinoBusca').value
+  );
+
+  if (!origemCodigo || !destinoCodigo) {
+    resultado.innerHTML = `
+      <strong>Erro:</strong> selecione um aeroporto válido da lista.
+    `;
+    return;
+  }
+
+  const dados = {
+    companhia: document.getElementById('companhia').value,
+    origem: origemCodigo,
+    destino: destinoCodigo,
+    data: document.getElementById('data').value,
+    hora: document.getElementById('hora').value
+  };
+
+  try {
+    const resposta = await fetch('/api/prever', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(dados)
+    });
+
+    const retorno = await resposta.json();
+
+    if (!resposta.ok) {
+      resultado.innerHTML = `
+        <strong>Erro:</strong> ${retorno.erro}
+      `;
+      return;
+    }
+
+    resultado.innerHTML = `
+      <h3>${retorno.status}</h3>
+
+      <p>
+        <strong>Atraso estimado:</strong>
+        ${Math.round(retorno.atraso_minutos)} minutos
+      </p>
+
+      <p>
+        <strong>Clima na origem:</strong>
+        ${retorno.clima.temp}°C,
+        chuva ${retorno.clima.chuva} mm,
+        vento ${retorno.clima.vento} km/h
+      </p>
+
+      <p>
+        <strong>Rota:</strong>
+        ${retorno.origem} → ${retorno.destino}
+      </p>
+    `;
+
+  } catch (erro) {
+    resultado.innerHTML = `
+      <strong>Erro ao conectar com a API.</strong><br>
+      Detalhe: ${erro.message}
+    `;
+    console.error('Erro na previsão:', erro);
+  }
+});
+
+carregarCompanhias();
+carregarAeroportos();
+</script>
+
+</body>
+</html>
