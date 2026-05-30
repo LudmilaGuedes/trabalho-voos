@@ -13,3 +13,9 @@ PyYAML
 python-dateutil
 requests-cache
 retry
+flask
+flask
+pandas
+joblib
+requests
+numpy
