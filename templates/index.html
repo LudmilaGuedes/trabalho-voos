@@ -10,7 +10,6 @@
 
 <header>
   <img src="/static/logo_sematraso.png" alt="Logo SemAtraso">
-
   <nav>
     <a href="#">Início</a>
     <a href="#previsao">Previsão</a>
@@ -20,12 +19,11 @@
 
 <section class="hero">
   <div>
-    <h1>Preveja atrasos em voos com dados reais de clima</h1>
+    <h1>Preveja atrasos em voos e ônibus com dados reais de clima</h1>
     <p>
-      Informe companhia aérea, origem, destino, data e horário para estimar
-      o atraso previsto.
+      Informe o tipo de transporte, origem, destino, data e horário para
+      estimar o atraso previsto.
     </p>
-
     <a class="btn" href="#previsao">Fazer previsão</a>
   </div>
 </section>
@@ -33,47 +31,88 @@
 <section class="form-section" id="previsao">
   <div class="form-card">
 
-    <h2>Previsão de atraso de voo</h2>
+    <h2>Previsão de atraso</h2>
 
-    <form id="formPrevisao">
+    <!-- Toggle de transporte -->
+    <div class="toggle-transporte">
+      <button type="button" class="toggle-btn ativo" id="btnVoo" onclick="alternarTransporte('voo')">
+        ✈ Voo
+      </button>
+      <button type="button" class="toggle-btn" id="btnOnibus" onclick="alternarTransporte('onibus')">
+        🚌 Ônibus
+      </button>
+    </div>
 
+    <!-- Formulário de voos -->
+    <form id="formVoo">
       <label for="companhia">Companhia aérea</label>
       <select id="companhia" required>
         <option value="">Carregando companhias...</option>
       </select>
 
       <label for="origemBusca">Aeroporto de origem</label>
-      <input 
-        list="listaAeroportos" 
-        id="origemBusca" 
-        placeholder="Digite aeroporto..." 
-        required
-      >
+      <input list="listaAeroportos" id="origemBusca" placeholder="Digite aeroporto..." required>
 
       <label for="destinoBusca">Aeroporto de destino</label>
-      <input 
-        list="listaAeroportos" 
-        id="destinoBusca" 
-        placeholder="Digite aeroporto..." 
-        required
-      >
+      <input list="listaAeroportos" id="destinoBusca" placeholder="Digite aeroporto..." required>
 
       <datalist id="listaAeroportos"></datalist>
 
       <div class="grid-2">
         <div>
-          <label for="data">Data do voo</label>
-          <input type="date" id="data" required>
+          <label for="dataVoo">Data do voo</label>
+          <input type="date" id="dataVoo" required>
         </div>
-
         <div>
-          <label for="hora">Horário do voo</label>
-          <input type="time" id="hora" required>
+          <label for="horaVoo">Horário do voo</label>
+          <input type="time" id="horaVoo" required>
         </div>
       </div>
 
       <button type="submit">Prever atraso</button>
+    </form>
 
+    <!-- Formulário de ônibus -->
+    <form id="formOnibus" class="oculto">
+
+      <div class="grid-2">
+        <div>
+          <label for="origemCidade">Cidade de origem</label>
+          <input type="text" id="origemCidade" placeholder="Ex: São Paulo" required>
+        </div>
+        <div>
+          <label for="origemUF">UF de origem</label>
+          <select id="origemUF" required>
+            <option value="">UF</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="destinoCidade">Cidade de destino</label>
+          <input type="text" id="destinoCidade" placeholder="Ex: Campinas" required>
+        </div>
+        <div>
+          <label for="destinoUF">UF de destino</label>
+          <select id="destinoUF" required>
+            <option value="">UF</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <label for="dataOnibus">Data da viagem</label>
+          <input type="date" id="dataOnibus" required>
+        </div>
+        <div>
+          <label for="horaOnibus">Horário de saída</label>
+          <input type="time" id="horaOnibus" required>
+        </div>
+      </div>
+
+      <button type="submit">Prever atraso</button>
     </form>
 
     <div id="resultado" class="resultado oculto"></div>
@@ -86,135 +125,174 @@
 </footer>
 
 <script>
+const UFS = [
+  "AC","AL","AM","AP","BA","CE","DF","ES","GO",
+  "MA","MG","MS","MT","PA","PB","PE","PI","PR",
+  "RJ","RN","RO","RR","RS","SC","SE","SP","TO"
+];
+
 let aeroportosGlobais = [];
+let transporteAtual = 'voo';
+
+// ── Toggle de transporte ───────────────────────────────────────────────────
+
+function alternarTransporte(tipo) {
+  transporteAtual = tipo;
+  const resultado = document.getElementById('resultado');
+  resultado.classList.add('oculto');
+  resultado.innerHTML = '';
+
+  document.getElementById('formVoo').classList.toggle('oculto', tipo !== 'voo');
+  document.getElementById('formOnibus').classList.toggle('oculto', tipo !== 'onibus');
+  document.getElementById('btnVoo').classList.toggle('ativo', tipo === 'voo');
+  document.getElementById('btnOnibus').classList.toggle('ativo', tipo === 'onibus');
+}
+
+// ── Preenchimento de UFs ───────────────────────────────────────────────────
+
+function preencherUFs() {
+  ['origemUF', 'destinoUF'].forEach(id => {
+    const sel = document.getElementById(id);
+    UFS.forEach(uf => {
+      sel.innerHTML += `<option value="${uf}">${uf}</option>`;
+    });
+  });
+}
+
+// ── Dados de voos ──────────────────────────────────────────────────────────
 
 async function carregarCompanhias() {
   const select = document.getElementById('companhia');
-
   try {
     const resposta = await fetch('/api/companhias');
     const companhias = await resposta.json();
-
     select.innerHTML = '<option value="">Selecione a companhia</option>';
-
     companhias.forEach(cia => {
-      select.innerHTML += `
-        <option value="${cia.codigo}">
-          ${cia.nome}
-        </option>
-      `;
+      select.innerHTML += `<option value="${cia.codigo}">${cia.nome}</option>`;
     });
-
   } catch (erro) {
     select.innerHTML = '<option value="">Erro ao carregar companhias</option>';
-    console.error('Erro ao carregar companhias:', erro);
   }
 }
 
 async function carregarAeroportos() {
   const lista = document.getElementById('listaAeroportos');
-
   try {
     const resposta = await fetch('/api/aeroportos');
     const aeroportos = await resposta.json();
-
     aeroportosGlobais = aeroportos;
-    lista.innerHTML = '';
-
     aeroportos.forEach(aero => {
-      lista.innerHTML += `
-        <option value="${aero.nome}"></option>
-      `;
+      lista.innerHTML += `<option value="${aero.nome}"></option>`;
     });
-
   } catch (erro) {
     console.error('Erro ao carregar aeroportos:', erro);
   }
 }
 
 function obterCodigoAeroporto(nomeDigitado) {
-  const aeroporto = aeroportosGlobais.find(a => a.nome === nomeDigitado);
-  return aeroporto ? aeroporto.codigo : '';
+  const a = aeroportosGlobais.find(a => a.nome === nomeDigitado);
+  return a ? a.codigo : '';
 }
 
-document.getElementById('formPrevisao').addEventListener('submit', async function(e) {
-  e.preventDefault();
+// ── Submit voo ─────────────────────────────────────────────────────────────
 
+document.getElementById('formVoo').addEventListener('submit', async function(e) {
+  e.preventDefault();
   const resultado = document.getElementById('resultado');
   resultado.classList.remove('oculto');
   resultado.innerHTML = 'Calculando previsão...';
 
-  const origemCodigo = obterCodigoAeroporto(
-    document.getElementById('origemBusca').value
-  );
-
-  const destinoCodigo = obterCodigoAeroporto(
-    document.getElementById('destinoBusca').value
-  );
+  const origemCodigo  = obterCodigoAeroporto(document.getElementById('origemBusca').value);
+  const destinoCodigo = obterCodigoAeroporto(document.getElementById('destinoBusca').value);
 
   if (!origemCodigo || !destinoCodigo) {
-    resultado.innerHTML = `
-      <strong>Erro:</strong> selecione um aeroporto válido da lista.
-    `;
+    resultado.innerHTML = '<strong>Erro:</strong> selecione um aeroporto válido da lista.';
     return;
   }
 
   const dados = {
     companhia: document.getElementById('companhia').value,
-    origem: origemCodigo,
-    destino: destinoCodigo,
-    data: document.getElementById('data').value,
-    hora: document.getElementById('hora').value
+    origem:    origemCodigo,
+    destino:   destinoCodigo,
+    data:      document.getElementById('dataVoo').value,
+    hora:      document.getElementById('horaVoo').value,
   };
 
   try {
     const resposta = await fetch('/api/prever', {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(dados)
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dados),
     });
-
     const retorno = await resposta.json();
 
     if (!resposta.ok) {
-      resultado.innerHTML = `
-        <strong>Erro:</strong> ${retorno.erro}
-      `;
+      resultado.innerHTML = `<strong>Erro:</strong> ${retorno.erro}`;
       return;
     }
 
     resultado.innerHTML = `
       <h3>${retorno.status}</h3>
-
-      <p>
-        <strong>Atraso estimado:</strong>
-        ${Math.round(retorno.atraso_minutos)} minutos
-      </p>
-
-      <p>
-        <strong>Clima na origem:</strong>
-        ${retorno.clima.temp}°C,
-        chuva ${retorno.clima.chuva} mm,
-        vento ${retorno.clima.vento} km/h
-      </p>
-
-      <p>
-        <strong>Rota:</strong>
-        ${retorno.origem} → ${retorno.destino}
-      </p>
+      <p><strong>Atraso estimado:</strong> ${Math.round(retorno.atraso_minutos)} minutos</p>
+      <p><strong>Clima na origem:</strong> ${retorno.clima.temp}°C,
+         chuva ${retorno.clima.chuva} mm, vento ${retorno.clima.vento} km/h</p>
+      <p><strong>Rota:</strong> ${retorno.origem} → ${retorno.destino}</p>
     `;
-
   } catch (erro) {
-    resultado.innerHTML = `
-      <strong>Erro ao conectar com a API.</strong><br>
-      Detalhe: ${erro.message}
-    `;
-    console.error('Erro na previsão:', erro);
+    resultado.innerHTML = `<strong>Erro ao conectar com a API.</strong><br>${erro.message}`;
   }
 });
 
+// ── Submit ônibus ──────────────────────────────────────────────────────────
+
+document.getElementById('formOnibus').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const resultado = document.getElementById('resultado');
+  resultado.classList.remove('oculto');
+  resultado.innerHTML = 'Calculando previsão...';
+
+  const dados = {
+    origem_nome:  document.getElementById('origemCidade').value.trim(),
+    origem_uf:    document.getElementById('origemUF').value,
+    destino_nome: document.getElementById('destinoCidade').value.trim(),
+    destino_uf:   document.getElementById('destinoUF').value,
+    data:         document.getElementById('dataOnibus').value,
+    hora:         document.getElementById('horaOnibus').value,
+  };
+
+  try {
+    const resposta = await fetch('/api/prever-onibus', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(dados),
+    });
+    const retorno = await resposta.json();
+
+    if (!resposta.ok) {
+      resultado.innerHTML = `<strong>Erro:</strong> ${retorno.erro}`;
+      return;
+    }
+
+    const climaHtml = retorno.clima
+      ? `<p><strong>Clima na origem:</strong> ${retorno.clima.temp}°C,
+           chuva ${retorno.clima.chuva} mm, vento ${retorno.clima.vento} km/h</p>`
+      : `<p><strong>Clima:</strong> médias históricas (dados em tempo real indisponíveis)</p>`;
+
+    resultado.innerHTML = `
+      <h3>${retorno.status}</h3>
+      <p><strong>Atraso estimado:</strong> ${Math.round(retorno.atraso_minutos)} minutos</p>
+      <p><strong>Rota:</strong> ${retorno.origem} → ${retorno.destino}
+         (${retorno.distancia_km} km · ${retorno.periodo_dia})</p>
+      ${climaHtml}
+    `;
+  } catch (erro) {
+    resultado.innerHTML = `<strong>Erro ao conectar com a API.</strong><br>${erro.message}`;
+  }
+});
+
+// ── Inicialização ──────────────────────────────────────────────────────────
+
+preencherUFs();
 carregarCompanhias();
 carregarAeroportos();
 </script>

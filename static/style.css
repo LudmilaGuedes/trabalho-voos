@@ -100,8 +100,33 @@ button, .btn {
 }
 
 .form-card h2 {
-  margin-bottom: 25px;
+  margin-bottom: 20px;
   color: #082b4c;
+}
+
+.toggle-transporte {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 28px;
+}
+
+.toggle-btn {
+  flex: 1;
+  padding: 12px;
+  border-radius: 12px;
+  border: 2px solid #cbd8e3;
+  background: #f4f8fb;
+  color: #082b4c;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.toggle-btn.ativo {
+  background: #0b4f8a;
+  color: white;
+  border-color: #0b4f8a;
 }
 
 label {
