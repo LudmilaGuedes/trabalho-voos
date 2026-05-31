@@ -144,15 +144,29 @@ def carregar_aeroportos():
 
 
 def buscar_clima_api(lat, lon, data_hora):
-    url = "https://api.open-meteo.com/v1/forecast"
+    from datetime import date
+
+    hoje = date.today()
+    data_alvo = data_hora.date()
+    dias_diff = (data_alvo - hoje).days
+
+    if dias_diff > 16:
+        return None  # fora da janela de previsão — sem dados disponíveis
+
+    if dias_diff < 0:
+        # data passada → API de histórico
+        url = "https://archive-api.open-meteo.com/v1/archive"
+    else:
+        # data futura dentro da janela → API de previsão
+        url = "https://api.open-meteo.com/v1/forecast"
 
     params = {
-        "latitude": lat,
-        "longitude": lon,
-        "hourly": "temperature_2m,precipitation,wind_speed_10m",
-        "start_date": data_hora.strftime("%Y-%m-%d"),
-        "end_date": data_hora.strftime("%Y-%m-%d"),
-        "timezone": "auto"
+        "latitude":   lat,
+        "longitude":  lon,
+        "hourly":     "temperature_2m,precipitation,wind_speed_10m",
+        "start_date": data_alvo.strftime("%Y-%m-%d"),
+        "end_date":   data_alvo.strftime("%Y-%m-%d"),
+        "timezone":   "auto",
     }
 
     r = requests.get(url, params=params, timeout=15)
@@ -162,9 +176,9 @@ def buscar_clima_api(lat, lon, data_hora):
     hora_alvo = data_hora.hour
 
     return {
-        "temp": dados["hourly"]["temperature_2m"][hora_alvo],
+        "temp":  dados["hourly"]["temperature_2m"][hora_alvo],
         "chuva": dados["hourly"]["precipitation"][hora_alvo],
-        "vento": dados["hourly"]["wind_speed_10m"][hora_alvo]
+        "vento": dados["hourly"]["wind_speed_10m"][hora_alvo],
     }
 
 
