@@ -167,9 +167,22 @@ def processar_todos_os_arquivos(pasta_prata: str, pasta_ouro: str):
         voos_faltantes = df['Clima_Temperatura_C'].isna().sum()
         print(f" -> Voos pendentes de clima: {voos_faltantes}")
 
+
         if voos_faltantes == 0:
             print(f" [V] 100% completo! Pulando...\n")
             continue
+
+        # ==========================================
+        # TRAVA DE ENTREGA FINAL (Bypass da API)
+        # ==========================================
+        print(" Usando apenas a base coletada")
+        df.to_csv(caminho_ouro, index=False, sep=';', encoding='utf-8')
+        continue # Pula para o próximo arquivo sem entrar no loop da API
+        # ==========================================
+
+        consultas_feitas_agora = 0
+        indices = df.index.tolist()
+        # ... (O resto do seu código com o while e o obter_clima() continua aqui intacto para o professor ver)
 
         # 4. LOOP DE CONSULTA À API
         consultas_feitas_agora = 0

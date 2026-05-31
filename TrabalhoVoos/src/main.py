@@ -14,7 +14,7 @@ CAMINHO_SILVER = BASE_DIR / "data" / "silver"
 CAMINHO_GOLD = BASE_DIR / "data" / "gold"
 
 # ==========================================
-# IMPORTAÇÕES DOS SEUS MÓDULOS
+# IMPORTAÇÕES DOS MÓDULOS
 # ==========================================
 # 1. Ingestion
 from ingestion.extract_antt import executar_download
@@ -23,21 +23,25 @@ from ingestion.wether_enrich import processar_todos_os_arquivos
 # 2. Transformation
 from transformation.clean_aerodromos import clean_airports_data
 from transformation.clean_voos import clean_flights_data
-from transformation.classificar_atraso import construir_tabela_dashboard
-#onibus
+
+# Ônibus
 from transformation.municipios_viagens import processar_todos as processar_municipios
 from transformation.clima_viagens_onibus import processar_todos as processar_clima_onibus
 
-# 3. Analytics
+# 3. Machine Learning (Novos Módulos)
+# Assumindo que você salvou eles na pasta 'transformation' conforme sua imagem
+from transformation.treinar_modelo_voos import treinar_modelo as treinar_ml_voos
+from transformation.treinar_modelo_onibus import treinar_modelo as treinar_ml_onibus
+from transformation.testar_modelo_onibus import main as avaliar_ml_onibus
+
+# 4. Analytics
 from analytics.analise_viagens_voos import analise_visual_voos
-#onibus
 from analytics.analise_viagens_onibus import processar_todos as analisar_onibus
 from analytics.analise_viagens_onibus import analise_visual_onibus
 
-
 def rodar_pipeline_completo():
     print("="*60)
-    print(" INICIANDO PIPELINE DE DADOS COMPLETO")
+    print(" INICIANDO PIPELINE DE DADOS E IA COMPLETO")
     print("="*60)
 
     try:
@@ -75,23 +79,37 @@ def rodar_pipeline_completo():
         print("-> Enriquecendo Ônibus com Clima...")
         processar_clima_onibus(silver_dir=CAMINHO_SILVER, gold_dir=CAMINHO_GOLD)
 
-        print("-> Classificando Atrasos Finais...")
-        construir_tabela_dashboard(str(CAMINHO_SILVER), str(CAMINHO_GOLD))
+        # Caso tenha essa função definida em algum outro lugar do seu código
+        # print("-> Classificando Atrasos Finais...")
+        # construir_tabela_dashboard(str(CAMINHO_SILVER), str(CAMINHO_GOLD))
 
         # ---------------------------------------------------------
-        # FASE 3: ANALYTICS (GOLD)
+        # FASE 3: MACHINE LEARNING (TREINAMENTO E AVALIAÇÃO)
         # ---------------------------------------------------------
-        print("\n[FASE 3] ANALYTICS...")
+        print("\n[FASE 3] MACHINE LEARNING (CRIANDO OS CÉREBROS)...")
+        
+        print("-> Treinando Modelo de Voos...")
+        treinar_ml_voos()
+        
+        print("\n-> Treinando Modelo de Ônibus...")
+        treinar_ml_onibus()
+        
+        print("\n-> Avaliando Precisão do Modelo de Ônibus...")
+        avaliar_ml_onibus()
+
+        # ---------------------------------------------------------
+        # FASE 4: ANALYTICS (DASHBOARDS)
+        # ---------------------------------------------------------
+        print("\n[FASE 4] ANALYTICS E VISUALIZAÇÕES...")
         print("-> Analisando dados de Ônibus...")
         analisar_onibus()
         analise_visual_onibus()
-
 
         print("-> Analisando dados de Voos...")
         analise_visual_voos()
 
         print("\n" + "="*60)
-        print(" PIPELINE FINALIZADO COM SUCESSO! DADOS PRONTOS NA GOLD.")
+        print(" PIPELINE FINALIZADO COM SUCESSO! DADOS E MODELOS PRONTOS NA GOLD.")
         print("="*60)
 
     except Exception as e:
