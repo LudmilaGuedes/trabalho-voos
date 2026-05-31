@@ -342,3 +342,56 @@ Com atraso         : 00.000 (00.0%)
   → Clima          : 00.000
 Salvo em           : data/gold/analytics/viagens_com_atraso.csv
 ```
+
+### Modelos Preditivos de Atraso: 
+#### treinar_modelo_onibus: 
+Lê data/gold/viagens_com_atraso.csv
+Features: nu_linha, tipo_viagem, sentido_linha, uf_destino, dist_municipio_km, periodo_dia + variáveis climáticas
+Clima com 70% de nulos → tratado com SimpleImputer(median) no pipeline
+Remove outliers acima do percentil 95 (> 212 min)
+Treina Random Forest e salva modelo_atrasos_onibus.pkl
+
+#### modelo_preditivo_onibus: 
+Carrega o .pkl e faz previsão interativa
+Inputs simplificados para o usuário:
+
+Município de origem (nome)
+Município de destino (nome)
+Data (AAAA-MM-DD)
+Hora de saída (HH:MM)
+Se a API falhar ou o usuário não querer, usa as médias históricas automaticamente
+
+Campo	Como
+uf_destino	Lookup no dataset de municípios (mesmo do municipios_viagens.py)
+dist_municipio_km	Haversine entre centroides de origem e destino
+periodo_dia	Calculado da hora de saída
+Clima	API Open-Meteo usando lat/lon da origem
+nu_linha, tipo_viagem, sentido_linha	None → SimpleImputer usa mediana do treino
+O modelo usa médias históricas de clima em duas situações:
+
+1. A API falha — quando a requisição à Open-Meteo retorna erro. Isso acontece por:
+
+Data passada (a Open-Meteo é uma API de previsão, não histórico)
+Sem conexão com a internet
+Timeout ou erro HTTP
+2. A API retorna sucesso mas o campo fica None — não acontece nesse código, mas seria tratado da mesma forma.
+
+Como as "médias históricas" funcionam na prática
+Não são médias calculadas por você. São as medianas dos dados de treino, calculadas automaticamente pelo SimpleImputer(strategy="median") dentro do pipeline durante o treinamento.
+
+Quando o modelo foi treinado em treinar_modelo_onibus.py, o SimpleImputer memorizou a mediana de cada coluna climática no conjunto de treino. Quando um valor None chega na previsão, ele substitui por essa mediana salva.
+
+Ou seja: o modelo vai prever como se o clima fosse o clima típico médio dos dados históricos da ANTT — não o clima real do dia da viagem.
+
+Impacto prático
+Olhando os dados do CSV, 70% das linhas não tinham dados climáticos — então o modelo foi treinado majoritariamente sem clima. Isso significa que as variáveis climáticas têm peso relativamente baixo nas previsões, e usar a mediana ou o valor real não vai mudar muito o resultado final. As features mais importantes para esse modelo são provavelmente nu_linha, dist_municipio_km e periodo_dia.
+
+
+Como executar:
+
+
+# 1. Treinar (só precisa rodar uma vez)
+python src/transformation/treinar_modelo_onibus.py
+
+# 2. Prever
+python src/transformation/modelo_preditivo_onibus.py

@@ -2,6 +2,7 @@ from flask import Flask, render_template, jsonify, request
 import pandas as pd
 import joblib
 import requests
+import unicodedata
 from pathlib import Path
 from datetime import datetime
 import math
@@ -9,17 +10,33 @@ import re
 
 app = Flask(__name__)
 
-# Caminho da pasta onde está o app.py: PROJETOCD4
 BASE_DIR = Path(__file__).resolve().parent
 
-# Como a pasta data está dentro de TrabalhoVoos:
-CAMINHO_AERODROMOS = BASE_DIR / "TrabalhoVoos" / "data" / "silver" / "aerodromos_publicos.csv"
-CAMINHO_MODELO = BASE_DIR / "TrabalhoVoos" / "data" / "gold" / "modelo_atrasos.pkl"
+CAMINHO_AERODROMOS    = BASE_DIR / "TrabalhoVoos" / "data" / "silver" / "aerodromos_publicos.csv"
+CAMINHO_MODELO        = BASE_DIR / "TrabalhoVoos" / "data" / "gold" / "modelo_atrasos.pkl"
+CAMINHO_MODELO_ONIBUS = BASE_DIR / "TrabalhoVoos" / "data" / "gold" / "modelo_atrasos_onibus.pkl"
+
+URL_MUNICIPIOS = (
+    "https://raw.githubusercontent.com/kelvins/Municipios-Brasileiros/main/csv/municipios.csv"
+)
+UF_MAP = {
+    11: "RO", 12: "AC", 13: "AM", 14: "RR", 15: "PA",
+    16: "AP", 17: "TO", 21: "MA", 22: "PI", 23: "CE",
+    24: "RN", 25: "PB", 26: "PE", 27: "AL", 28: "SE",
+    29: "BA", 31: "MG", 32: "ES", 33: "RJ", 35: "SP",
+    41: "PR", 42: "SC", 43: "RS", 50: "MS", 51: "MT",
+    52: "GO", 53: "DF",
+}
+RAIO_TERRA = 6371.0
+
+_df_municipios = None  # cache em memória
 
 print("CSV:", CAMINHO_AERODROMOS)
 print("CSV EXISTE?", CAMINHO_AERODROMOS.exists())
-print("MODELO:", CAMINHO_MODELO)
-print("MODELO EXISTE?", CAMINHO_MODELO.exists())
+print("MODELO VOOS:", CAMINHO_MODELO)
+print("MODELO VOOS EXISTE?", CAMINHO_MODELO.exists())
+print("MODELO ONIBUS:", CAMINHO_MODELO_ONIBUS)
+print("MODELO ONIBUS EXISTE?", CAMINHO_MODELO_ONIBUS.exists())
 
 COMPANHIAS = [
     {"codigo": "ABJ", "nome": "ABJ - Abaeté Aviação"},
@@ -31,6 +48,51 @@ COMPANHIAS = [
     {"codigo": "PTB", "nome": "PTB - Voepass Linhas Aéreas"},
     {"codigo": "TAM", "nome": "TAM - LATAM Airlines Brasil"},
 ]
+
+# ── Utilitários de ônibus ─────────────────────────────────────────────────────
+
+def _normalizar(texto: str) -> str:
+    return "".join(
+        c for c in unicodedata.normalize("NFD", texto.lower())
+        if unicodedata.category(c) != "Mn"
+    )
+
+
+def _carregar_municipios() -> pd.DataFrame:
+    global _df_municipios
+    if _df_municipios is None:
+        df = pd.read_csv(URL_MUNICIPIOS)
+        df.columns = df.columns.str.lower().str.strip()
+        df["uf"] = df["codigo_uf"].map(UF_MAP)
+        df = df[["nome", "latitude", "longitude", "uf"]].dropna().copy()
+        df["nome_norm"] = df["nome"].apply(_normalizar)
+        _df_municipios = df.reset_index(drop=True)
+    return _df_municipios
+
+
+def _buscar_municipio(df_mun: pd.DataFrame, nome: str, uf: str):
+    candidatos = df_mun[
+        (df_mun["nome_norm"] == _normalizar(nome)) & (df_mun["uf"] == uf.upper())
+    ]
+    return candidatos.iloc[0] if not candidatos.empty else None
+
+
+def _haversine_km(lat1, lon1, lat2, lon2) -> float:
+    lat1, lon1, lat2, lon2 = map(math.radians, [lat1, lon1, lat2, lon2])
+    dlat, dlon = lat2 - lat1, lon2 - lon1
+    a = math.sin(dlat / 2) ** 2 + math.cos(lat1) * math.cos(lat2) * math.sin(dlon / 2) ** 2
+    return 2 * RAIO_TERRA * math.asin(math.sqrt(a))
+
+
+def _classificar_periodo(hora: int) -> str:
+    if 5 <= hora < 12:
+        return "manhã"
+    if 12 <= hora < 18:
+        return "tarde"
+    return "noite"
+
+
+# ── Utilitários de voos ───────────────────────────────────────────────────────
 
 def converter_grau_decimal(valor):
     if pd.isna(valor):
@@ -195,6 +257,83 @@ def prever():
             "atraso_minutos": round(atraso, 1),
             "status": status,
             "clima": clima
+        })
+
+    except Exception as e:
+        return jsonify({"erro": str(e)}), 500
+
+
+@app.route("/api/prever-onibus", methods=["POST"])
+def prever_onibus():
+    try:
+        dados = request.get_json()
+
+        origem_nome  = (dados.get("origem_nome")  or "").strip()
+        origem_uf    = (dados.get("origem_uf")    or "").strip().upper()
+        destino_nome = (dados.get("destino_nome") or "").strip()
+        destino_uf   = (dados.get("destino_uf")   or "").strip().upper()
+        data         = dados.get("data")
+        hora         = dados.get("hora")
+
+        if not all([origem_nome, origem_uf, destino_nome, destino_uf, data, hora]):
+            return jsonify({"erro": "Preencha todos os campos."}), 400
+
+        data_hora = datetime.strptime(f"{data} {hora}", "%Y-%m-%d %H:%M")
+
+        df_mun  = _carregar_municipios()
+        origem  = _buscar_municipio(df_mun, origem_nome,  origem_uf)
+        destino = _buscar_municipio(df_mun, destino_nome, destino_uf)
+
+        if origem is None:
+            return jsonify({"erro": f"Município '{origem_nome}/{origem_uf}' não encontrado."}), 404
+        if destino is None:
+            return jsonify({"erro": f"Município '{destino_nome}/{destino_uf}' não encontrado."}), 404
+
+        dist_km     = _haversine_km(origem["latitude"], origem["longitude"],
+                                    destino["latitude"], destino["longitude"])
+        periodo_dia = _classificar_periodo(data_hora.hour)
+
+        clima = None
+        try:
+            clima = buscar_clima_api(origem["latitude"], origem["longitude"], data_hora)
+        except Exception:
+            pass
+
+        if not CAMINHO_MODELO_ONIBUS.exists():
+            return jsonify({"erro": f"Modelo de ônibus não encontrado em {CAMINHO_MODELO_ONIBUS}"}), 500
+
+        modelo = joblib.load(CAMINHO_MODELO_ONIBUS)
+
+        input_df = pd.DataFrame([{
+            "nu_linha":          None,
+            "tipo_viagem":       None,
+            "sentido_linha":     None,
+            "uf_destino":        destino_uf,
+            "dist_municipio_km": round(dist_km, 2),
+            "periodo_dia":       periodo_dia,
+            "temp_media_c":      clima["temp"]   if clima else None,
+            "precipitacao_mm":   clima["chuva"]  if clima else None,
+            "chuva_mm":          clima["chuva"]  if clima else None,
+            "vento_max_kmh":     clima["vento"]  if clima else None,
+        }])
+
+        atraso = max(0, float(modelo.predict(input_df)[0]))
+
+        if atraso < 10:
+            status = "Baixo risco de atraso"
+        elif atraso < 30:
+            status = "Atenção: possível atraso moderado"
+        else:
+            status = "Alto risco de atraso"
+
+        return jsonify({
+            "origem":          f"{origem['nome']}/{origem_uf}",
+            "destino":         f"{destino['nome']}/{destino_uf}",
+            "distancia_km":    round(dist_km, 1),
+            "periodo_dia":     periodo_dia,
+            "atraso_minutos":  round(atraso, 1),
+            "status":          status,
+            "clima":           clima,
         })
 
     except Exception as e:
