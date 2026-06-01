@@ -103,3 +103,5 @@ build/
 *.swp
 *~
 .#*
+*.pkl 
+*.csv 
