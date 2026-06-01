@@ -4,7 +4,7 @@ import joblib
 import requests
 import unicodedata
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, date, timedelta
 import math
 import re
 
@@ -19,6 +19,7 @@ CAMINHO_MODELO_ONIBUS = BASE_DIR / "TrabalhoVoos" / "data" / "gold" / "modelo_at
 URL_MUNICIPIOS = (
     "https://raw.githubusercontent.com/kelvins/Municipios-Brasileiros/main/csv/municipios.csv"
 )
+
 UF_MAP = {
     11: "RO", 12: "AC", 13: "AM", 14: "RR", 15: "PA",
     16: "AP", 17: "TO", 21: "MA", 22: "PI", 23: "CE",
@@ -27,9 +28,10 @@ UF_MAP = {
     41: "PR", 42: "SC", 43: "RS", 50: "MS", 51: "MT",
     52: "GO", 53: "DF",
 }
-RAIO_TERRA = 6371.0
 
-_df_municipios = None  # cache em memória
+RAIO_TERRA = 6371.0
+_df_municipios = None
+
 
 print("CSV:", CAMINHO_AERODROMOS)
 print("CSV EXISTE?", CAMINHO_AERODROMOS.exists())
@@ -37,6 +39,7 @@ print("MODELO VOOS:", CAMINHO_MODELO)
 print("MODELO VOOS EXISTE?", CAMINHO_MODELO.exists())
 print("MODELO ONIBUS:", CAMINHO_MODELO_ONIBUS)
 print("MODELO ONIBUS EXISTE?", CAMINHO_MODELO_ONIBUS.exists())
+
 
 COMPANHIAS = [
     {"codigo": "ABJ", "nome": "ABJ - Abaeté Aviação"},
@@ -49,7 +52,20 @@ COMPANHIAS = [
     {"codigo": "TAM", "nome": "TAM - LATAM Airlines Brasil"},
 ]
 
-# ── Utilitários de ônibus ─────────────────────────────────────────────────────
+
+def validar_data_permitida(data_hora):
+    hoje = date.today()
+    limite = hoje + timedelta(days=15)
+    data_escolhida = data_hora.date()
+
+    if data_escolhida < hoje:
+        return False, "A data não pode ser anterior ao dia de hoje."
+
+    if data_escolhida > limite:
+        return False, "A previsão só pode ser feita até 15 dias para frente."
+
+    return True, None
+
 
 def _normalizar(texto: str) -> str:
     return "".join(
@@ -91,8 +107,6 @@ def _classificar_periodo(hora: int) -> str:
         return "tarde"
     return "noite"
 
-
-# ── Utilitários de voos ───────────────────────────────────────────────────────
 
 def converter_grau_decimal(valor):
     if pd.isna(valor):
@@ -144,29 +158,25 @@ def carregar_aeroportos():
 
 
 def buscar_clima_api(lat, lon, data_hora):
-    from datetime import date
-
     hoje = date.today()
     data_alvo = data_hora.date()
     dias_diff = (data_alvo - hoje).days
 
-    if dias_diff > 16:
-        return None  # fora da janela de previsão — sem dados disponíveis
+    if dias_diff > 15:
+        return None
 
     if dias_diff < 0:
-        # data passada → API de histórico
-        url = "https://archive-api.open-meteo.com/v1/archive"
-    else:
-        # data futura dentro da janela → API de previsão
-        url = "https://api.open-meteo.com/v1/forecast"
+        return None
+
+    url = "https://api.open-meteo.com/v1/forecast"
 
     params = {
-        "latitude":   lat,
-        "longitude":  lon,
-        "hourly":     "temperature_2m,precipitation,wind_speed_10m",
+        "latitude": lat,
+        "longitude": lon,
+        "hourly": "temperature_2m,precipitation,wind_speed_10m",
         "start_date": data_alvo.strftime("%Y-%m-%d"),
-        "end_date":   data_alvo.strftime("%Y-%m-%d"),
-        "timezone":   "auto",
+        "end_date": data_alvo.strftime("%Y-%m-%d"),
+        "timezone": "auto",
     }
 
     r = requests.get(url, params=params, timeout=15)
@@ -176,7 +186,7 @@ def buscar_clima_api(lat, lon, data_hora):
     hora_alvo = data_hora.hour
 
     return {
-        "temp":  dados["hourly"]["temperature_2m"][hora_alvo],
+        "temp": dados["hourly"]["temperature_2m"][hora_alvo],
         "chuva": dados["hourly"]["precipitation"][hora_alvo],
         "vento": dados["hourly"]["wind_speed_10m"][hora_alvo],
     }
@@ -228,6 +238,10 @@ def prever():
 
         data_hora = datetime.strptime(f"{data} {hora}", "%Y-%m-%d %H:%M")
 
+        data_valida, erro_data = validar_data_permitida(data_hora)
+        if not data_valida:
+            return jsonify({"erro": erro_data}), 400
+
         aeroportos_lista = carregar_aeroportos()
         aeroporto_origem = next((a for a in aeroportos_lista if a["codigo"] == origem), None)
 
@@ -244,6 +258,10 @@ def prever():
             return jsonify({"erro": f"Modelo não encontrado em {CAMINHO_MODELO}"}), 500
 
         clima = buscar_clima_api(lat, lon, data_hora)
+
+        if clima is None:
+            return jsonify({"erro": "Não foi possível obter previsão do clima para essa data."}), 400
+
         modelo = joblib.load(CAMINHO_MODELO)
 
         input_df = pd.DataFrame([{
@@ -282,36 +300,45 @@ def prever_onibus():
     try:
         dados = request.get_json()
 
-        origem_nome  = (dados.get("origem_nome")  or "").strip()
-        origem_uf    = (dados.get("origem_uf")    or "").strip().upper()
+        origem_nome = (dados.get("origem_nome") or "").strip()
+        origem_uf = (dados.get("origem_uf") or "").strip().upper()
         destino_nome = (dados.get("destino_nome") or "").strip()
-        destino_uf   = (dados.get("destino_uf")   or "").strip().upper()
-        data         = dados.get("data")
-        hora         = dados.get("hora")
+        destino_uf = (dados.get("destino_uf") or "").strip().upper()
+        data = dados.get("data")
+        hora = dados.get("hora")
 
         if not all([origem_nome, origem_uf, destino_nome, destino_uf, data, hora]):
             return jsonify({"erro": "Preencha todos os campos."}), 400
 
         data_hora = datetime.strptime(f"{data} {hora}", "%Y-%m-%d %H:%M")
 
-        df_mun  = _carregar_municipios()
-        origem  = _buscar_municipio(df_mun, origem_nome,  origem_uf)
+        data_valida, erro_data = validar_data_permitida(data_hora)
+        if not data_valida:
+            return jsonify({"erro": erro_data}), 400
+
+        df_mun = _carregar_municipios()
+        origem = _buscar_municipio(df_mun, origem_nome, origem_uf)
         destino = _buscar_municipio(df_mun, destino_nome, destino_uf)
 
         if origem is None:
             return jsonify({"erro": f"Município '{origem_nome}/{origem_uf}' não encontrado."}), 404
+
         if destino is None:
             return jsonify({"erro": f"Município '{destino_nome}/{destino_uf}' não encontrado."}), 404
 
-        dist_km     = _haversine_km(origem["latitude"], origem["longitude"],
-                                    destino["latitude"], destino["longitude"])
+        dist_km = _haversine_km(
+            origem["latitude"],
+            origem["longitude"],
+            destino["latitude"],
+            destino["longitude"]
+        )
+
         periodo_dia = _classificar_periodo(data_hora.hour)
 
-        clima = None
-        try:
-            clima = buscar_clima_api(origem["latitude"], origem["longitude"], data_hora)
-        except Exception:
-            pass
+        clima = buscar_clima_api(origem["latitude"], origem["longitude"], data_hora)
+
+        if clima is None:
+            return jsonify({"erro": "Não foi possível obter previsão do clima para essa data."}), 400
 
         if not CAMINHO_MODELO_ONIBUS.exists():
             return jsonify({"erro": f"Modelo de ônibus não encontrado em {CAMINHO_MODELO_ONIBUS}"}), 500
@@ -319,16 +346,16 @@ def prever_onibus():
         modelo = joblib.load(CAMINHO_MODELO_ONIBUS)
 
         input_df = pd.DataFrame([{
-            "nu_linha":          None,
-            "tipo_viagem":       None,
-            "sentido_linha":     None,
-            "uf_destino":        destino_uf,
+            "nu_linha": None,
+            "tipo_viagem": None,
+            "sentido_linha": None,
+            "uf_destino": destino_uf,
             "dist_municipio_km": round(dist_km, 2),
-            "periodo_dia":       periodo_dia,
-            "temp_media_c":      clima["temp"]   if clima else None,
-            "precipitacao_mm":   clima["chuva"]  if clima else None,
-            "chuva_mm":          clima["chuva"]  if clima else None,
-            "vento_max_kmh":     clima["vento"]  if clima else None,
+            "periodo_dia": periodo_dia,
+            "temp_media_c": clima["temp"],
+            "precipitacao_mm": clima["chuva"],
+            "chuva_mm": clima["chuva"],
+            "vento_max_kmh": clima["vento"],
         }])
 
         atraso = max(0, float(modelo.predict(input_df)[0]))
@@ -341,13 +368,13 @@ def prever_onibus():
             status = "Alto risco de atraso"
 
         return jsonify({
-            "origem":          f"{origem['nome']}/{origem_uf}",
-            "destino":         f"{destino['nome']}/{destino_uf}",
-            "distancia_km":    round(dist_km, 1),
-            "periodo_dia":     periodo_dia,
-            "atraso_minutos":  round(atraso, 1),
-            "status":          status,
-            "clima":           clima,
+            "origem": f"{origem['nome']}/{origem_uf}",
+            "destino": f"{destino['nome']}/{destino_uf}",
+            "distancia_km": round(dist_km, 1),
+            "periodo_dia": periodo_dia,
+            "atraso_minutos": round(atraso, 1),
+            "status": status,
+            "clima": clima,
         })
 
     except Exception as e:
