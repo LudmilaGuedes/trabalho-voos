@@ -8,14 +8,10 @@ seaborn
 plotly
 scipy
 statsmodels
-scikit-learn
+scikit-learn==1.7.2
 PyYAML
 python-dateutil
 requests-cache
 retry
 flask
-flask
-pandas
 joblib
-requests
-numpy
