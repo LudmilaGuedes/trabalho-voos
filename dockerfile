@@ -8,7 +8,7 @@ WORKDIR /TrabalhoVoos
 
 COPY . /TrabalhoVoos
 
-RUN pip install --no-cache-dir flask pandas numpy matplotlib seaborn requests beautifulsoup4 python-dotenv requests-cache retry statsmodels
+RUN pip install --no-cache-dir -r requirements.txt
 
 EXPOSE 8000
 
