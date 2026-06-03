@@ -40,22 +40,24 @@ lint-job:
     - flake8 TrabalhoVoos/src/ --max-line-length=120 || true
   allow_failure: true
 
-deploy-job:
-  stage: deploy
-  image: amazon/aws-cli:latest
-  script:
-    - echo "🚀 Atualizando serviço no ECS..."
-    - >
-      aws ecs update-service
-      --cluster $ECS_CLUSTER
-      --service $ECS_SERVICE
-      --task-definition $ECS_TASK_DEFINITION
-      --force-new-deployment
-      --region $AWS_REGION
-    - >
-      aws ecs wait services-stable
-      --cluster $ECS_CLUSTER
-      --services $ECS_SERVICE
-      --region $AWS_REGION
-  only:
-    - main
+  deploy-job:
+    stage: deploy
+    image:
+      name: amazon/aws-cli:latest
+      entrypoint: [""]   # 👈 sobrescreve o entrypoint, liberando o shell
+    script:
+      - echo "🚀 Atualizando serviço no ECS..."
+      - >
+        aws ecs update-service
+        --cluster $ECS_CLUSTER
+        --service $ECS_SERVICE
+        --task-definition $ECS_TASK_DEFINITION
+        --force-new-deployment
+        --region $AWS_REGION
+      - >
+        aws ecs wait services-stable
+        --cluster $ECS_CLUSTER
+        --services $ECS_SERVICE
+        --region $AWS_REGION
+    only:
+      - main
