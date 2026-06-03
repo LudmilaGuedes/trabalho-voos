@@ -395,3 +395,6 @@ python src/transformation/treinar_modelo_onibus.py
 
 # 2. Prever
 python src/transformation/modelo_preditivo_onibus.py
+
+
+# Arquitetura do modelo: 
