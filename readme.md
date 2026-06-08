@@ -1,4 +1,6 @@
-# Readme - Ônibus 
+# Readme
+# Arquitetura do modelo: 
+![Arquitetura AWS](arquitetura.png)
 
 ## Pipeline completo (main.py)
 ```
@@ -397,4 +399,4 @@ python src/transformation/treinar_modelo_onibus.py
 python src/transformation/modelo_preditivo_onibus.py
 
 
-# Arquitetura do modelo: 
+
