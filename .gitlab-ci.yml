@@ -1,15 +1,10 @@
 stages:
   - build
   - test
-  - deploy
 
 variables:
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
   PYTHON_VERSION: "3.10"
-  AWS_REGION: "us-east-2"
-  ECS_CLUSTER: "sematraso"
-  ECS_SERVICE: "app_sematraso-service-2"
-  ECS_TASK_DEFINITION: "app_sematraso"
 
 .python_cache:
   cache:
@@ -24,7 +19,7 @@ build-job:
   stage: build
   image: python:${PYTHON_VERSION}
   script:
-    - echo "Instalando dependências para teste..."
+    - echo " Instalando dependências para teste..."
     - pip install -r TrabalhoVoos/requirements.txt || true
   only:
     - main
@@ -39,25 +34,3 @@ lint-job:
     - pip install flake8
     - flake8 TrabalhoVoos/src/ --max-line-length=120 || true
   allow_failure: true
-
-deploy-job:              # 👈 sem indentação extra, mesmo nível dos outros jobs
-  stage: deploy
-  image:
-    name: amazon/aws-cli:latest
-    entrypoint: [""]
-  script:
-    - echo "🚀 Atualizando serviço no ECS..."
-    - >
-      aws ecs update-service
-      --cluster $ECS_CLUSTER
-      --service $ECS_SERVICE
-      --task-definition $ECS_TASK_DEFINITION
-      --force-new-deployment
-      --region $AWS_REGION
-    - >
-      aws ecs wait services-stable
-      --cluster $ECS_CLUSTER
-      --services $ECS_SERVICE
-      --region $AWS_REGION
-  only:
-    - main
